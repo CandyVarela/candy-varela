@@ -1447,7 +1447,7 @@
 </aside>
 <main>
 
-  <!-- MONSTER EUROPEAS NEON + PROMO x4 -->
+  <!-- MONSTER EUROPEAS NEON + PROMO 4 + la 5ª al 50% -->
   <style>
   .meu-sec{position:relative;overflow:hidden;background:#07060c;border-radius:22px;padding:26px 14px 22px;margin-bottom:32px;border:2px solid #ff3fa4;animation:meuBorde 6s linear infinite;scroll-margin-top:120px}
   @keyframes meuBorde{0%,100%{border-color:#ff3fa4;box-shadow:0 0 14px #ff3fa4,0 0 40px rgba(255,63,164,.45),inset 0 0 22px rgba(255,63,164,.18)}25%{border-color:#c6ff00;box-shadow:0 0 14px #c6ff00,0 0 40px rgba(198,255,0,.45),inset 0 0 22px rgba(198,255,0,.18)}50%{border-color:#ff9b5e;box-shadow:0 0 14px #ff9b5e,0 0 40px rgba(255,155,94,.45),inset 0 0 22px rgba(255,155,94,.18)}75%{border-color:#ff2b3a;box-shadow:0 0 14px #ff2b3a,0 0 40px rgba(255,43,58,.45),inset 0 0 22px rgba(255,43,58,.18)}}
@@ -1495,11 +1495,11 @@
       <p class="meu-sub">Sabores que no llegan a Argentina · stock limitado ⚡</p>
     </div>
     <div class="meu-promo">
-      <div class="meu-promo-t">Llevate las 4 y una sale <b>50% OFF</b></div>
-      <div class="meu-promo-p"><s>$60.000</s> → <strong>$52.500</strong> · ahorrás $7.500</div>
-      <div class="meu-prog" id="meuProg"><i style="--c:#ff9b5e"></i><i style="--c:#c6ff00"></i><i style="--c:#ff3fa4"></i><i style="--c:#ff2b3a"></i></div>
-      <div class="meu-prog-txt" id="meuProgTxt">Sumá las 4 al carrito y el descuento se aplica solo</div>
-      <button class="meu-pack" onclick="agregarPackMeu(this)">🛒 Agregar las 4 · $52.500</button>
+      <div class="meu-promo-t">Llevando 4, la 5ª sale <b>50% OFF</b></div>
+      <div class="meu-promo-p"><s>$75.000</s> → <strong>$67.500</strong> las 5 · ahorrás $7.500</div>
+      <div class="meu-prog" id="meuProg"><i style="--c:#ff9b5e"></i><i style="--c:#c6ff00"></i><i style="--c:#ff3fa4"></i><i style="--c:#ff2b3a"></i><i style="--c:#ffffff"></i></div>
+      <div class="meu-prog-txt" id="meuProgTxt">Combiná los sabores que quieras · al sumar la 5ª el descuento se aplica solo</div>
+      <button class="meu-pack" onclick="agregarPackMeu(this)">🛒 Agregar 1 de cada (4) · $60.000</button>
     </div>
     <div class="meu-grid">
       <div class="meu-card meu-peach" style="--c:#ff9b5e" data-nombre="Monster Europea Juiced Monarch">
@@ -1543,20 +1543,21 @@
   }
   function agregarPackMeu(btn){
     MEU_NOMBRES.forEach(meuSumar); updateCartUI();
-    const t = btn.textContent; btn.textContent = '✓ ¡Pack agregado con 50% en una!';
+    const t = btn.textContent; btn.textContent = '✓ ¡Agregadas! Sumá 1 más y sale al 50%';
     setTimeout(()=>{ btn.textContent = t; }, 1800);
   }
-  // Descuento: por cada juego de las 4, una lata al 50%
-  function meuPacks(){ return Math.min(...MEU_NOMBRES.map(n => cartItems[n] ? cartItems[n].cantidad : 0)); }
+  // Descuento: por cada 5 latas europeas (cualquier sabor), la 5ª al 50%
+  function meuLatas(){ return MEU_NOMBRES.reduce((a,n) => a + (cartItems[n] ? cartItems[n].cantidad : 0), 0); }
+  function meuPacks(){ return Math.floor(meuLatas() / 5); }
   function promoMeuDescuento(){ return meuPacks() * MEU_PRECIO / 2; }
   function totalFinal(){ return cartTotal - promoMeuDescuento(); }
   function meuActualizar(){
     const prog = document.getElementById('meuProg'); if (!prog) return;
-    const tiene = MEU_NOMBRES.map(n => !!cartItems[n]);
-    prog.querySelectorAll('i').forEach((el,i)=> el.classList.toggle('on', tiene[i]));
-    const c = tiene.filter(Boolean).length, txt = document.getElementById('meuProgTxt');
-    txt.classList.toggle('ok', c === 4);
-    txt.textContent = c === 4 ? '✅ ¡Promo activada! Una lata al 50% en tu carrito' : c === 0 ? 'Sumá las 4 al carrito y el descuento se aplica solo' : `Tenés ${c} de 4 · te ${4-c===1?'falta 1':'faltan '+(4-c)} para el 50% OFF`;
+    const n = meuLatas(), packs = Math.floor(n / 5), c = packs ? 5 : n;
+    prog.querySelectorAll('i').forEach((el,i)=> el.classList.toggle('on', i < c));
+    const txt = document.getElementById('meuProgTxt');
+    txt.classList.toggle('ok', packs > 0);
+    txt.textContent = packs > 0 ? `✅ ¡Promo activada! ${packs === 1 ? 'Una lata' : packs + ' latas'} al 50% en tu carrito` : n === 0 ? 'Combiná los sabores que quieras · al sumar la 5ª el descuento se aplica solo' : n === 4 ? '🔥 ¡Sumá 1 más y la 5ª sale al 50%!' : `Tenés ${n} de 5 · te ${5-n===1?'falta 1':'faltan '+(5-n)} para la 5ª al 50%`;
   }
   // Auto F1 recorriendo el borde de la Lando
   (function(){
@@ -6615,7 +6616,7 @@
     }
 
     html += `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid rgba(0,0,0,0.08);">
-      <span>${promoMeuDescuento()?`<span style="display:block;color:#16a34a;font-weight:800;font-size:.85rem;margin-bottom:3px;">⚡ Promo 4 Monster Europeas: −$${promoMeuDescuento().toLocaleString('es-AR')}</span>`:''}<strong style="font-size:1.05rem;">Total: $${totalFinal().toLocaleString('es-AR')}</strong></span>
+      <span>${promoMeuDescuento()?`<span style="display:block;color:#16a34a;font-weight:800;font-size:.85rem;margin-bottom:3px;">⚡ Promo Monster Europeas (5ª al 50%): −$${promoMeuDescuento().toLocaleString('es-AR')}</span>`:''}<strong style="font-size:1.05rem;">Total: $${totalFinal().toLocaleString('es-AR')}</strong></span>
     </div>
     <div class="cart-pago">
       <div class="cart-pago-tit">💳 Pagá ahora por transferencia</div>
@@ -6651,7 +6652,7 @@
     for (const [nombre, info] of Object.entries(cartItems)) items += `<li><span>${nombre} x${info.cantidad}</span></li>`;
     document.getElementById('pagoNro').textContent = '#' + pedidoNro;
     document.getElementById('pagoItems').innerHTML = items;
-    if (promoMeuDescuento()) items += `<li><span>⚡ Promo 4 Monster Europeas −$${promoMeuDescuento().toLocaleString('es-AR')}</span></li>`;
+    if (promoMeuDescuento()) items += `<li><span>⚡ Promo Monster Europeas (5ª al 50%) −$${promoMeuDescuento().toLocaleString('es-AR')}</span></li>`;
     document.getElementById('pagoTotal').textContent = '$' + totalFinal().toLocaleString('es-AR');
     try { cerrarCarrito(); } catch(e) {}
     document.getElementById('modalPago').classList.add('open');
@@ -6686,7 +6687,7 @@
     let waWin = null;
     let detalle = `🛒 *Pedido #${pedidoNro}*\n\n`;
     for (const [nombre, info] of Object.entries(cartItems)) detalle += `▪ ${nombre} x${info.cantidad}\n`;
-    if (promoMeuDescuento()) detalle += `⚡ Promo 4 Monster Europeas (1 al 50%): −$${promoMeuDescuento().toLocaleString('es-AR')}\n`;
+    if (promoMeuDescuento()) detalle += `⚡ Promo Monster Europeas (5ª al 50%): −$${promoMeuDescuento().toLocaleString('es-AR')}\n`;
     detalle += `\n💰 *Total: $${totalFinal().toLocaleString('es-AR')}*\n\n`;
     if (metodo === 'transferencia') detalle += `🏪 Retiro en el local\n✅ Ya transferí al alias *${PAGO.alias}*. Te adjunto el comprobante 👇`;
     else if (metodo === 'envio') detalle += `📦 Quiero envío por Correo Argentino.\nMi código postal es: `;
