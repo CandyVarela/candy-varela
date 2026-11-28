@@ -1447,6 +1447,152 @@
 </aside>
 <main>
 
+  <!-- MONSTER EUROPEAS NEON + PROMO x4 -->
+  <style>
+  .meu-sec{position:relative;overflow:hidden;background:#07060c;border-radius:22px;padding:26px 14px 22px;margin-bottom:32px;border:2px solid #ff3fa4;animation:meuBorde 6s linear infinite;scroll-margin-top:120px}
+  @keyframes meuBorde{0%,100%{border-color:#ff3fa4;box-shadow:0 0 14px #ff3fa4,0 0 40px rgba(255,63,164,.45),inset 0 0 22px rgba(255,63,164,.18)}25%{border-color:#c6ff00;box-shadow:0 0 14px #c6ff00,0 0 40px rgba(198,255,0,.45),inset 0 0 22px rgba(198,255,0,.18)}50%{border-color:#ff9b5e;box-shadow:0 0 14px #ff9b5e,0 0 40px rgba(255,155,94,.45),inset 0 0 22px rgba(255,155,94,.18)}75%{border-color:#ff2b3a;box-shadow:0 0 14px #ff2b3a,0 0 40px rgba(255,43,58,.45),inset 0 0 22px rgba(255,43,58,.18)}}
+  .meu-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 18%,rgba(255,63,164,.22),transparent 40%),radial-gradient(circle at 88% 20%,rgba(198,255,0,.18),transparent 40%),radial-gradient(circle at 20% 95%,rgba(255,155,94,.16),transparent 45%),radial-gradient(circle at 85% 95%,rgba(255,43,58,.18),transparent 45%);pointer-events:none}
+  .meu-head{position:relative;text-align:center;margin-bottom:16px}
+  .meu-tag{display:inline-block;border:1px solid #fff;color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 14px;border-radius:50px;box-shadow:0 0 8px rgba(255,255,255,.6),inset 0 0 6px rgba(255,255,255,.3);margin-bottom:10px}
+  .meu-title{margin:0;font-family:'Poppins',sans-serif;font-weight:900;font-size:1.9rem;line-height:1.05;color:#fff;letter-spacing:.03em;text-shadow:0 0 4px #fff,0 0 12px #ff3fa4,0 0 26px #ff3fa4,0 0 48px #ff3fa4;animation:meuFlicker 5s infinite}
+  .meu-title span{display:block;color:#c6ff00;text-shadow:0 0 4px #fff,0 0 12px #c6ff00,0 0 26px #c6ff00,0 0 48px #c6ff00;animation:meuFlicker 3.7s infinite .8s}
+  @keyframes meuFlicker{0%,17%,21%,60%,63%,100%{opacity:1}19%,61.5%{opacity:.4}}
+  .meu-sub{color:#e8e2ff;font-family:'Nunito',sans-serif;font-weight:700;font-size:.82rem;margin:8px 0 0;opacity:.9}
+  .meu-promo{position:relative;max-width:520px;margin:0 auto 18px;border:2px dashed #c6ff00;border-radius:16px;padding:12px 14px;text-align:center;background:rgba(198,255,0,.06);box-shadow:0 0 16px rgba(198,255,0,.25)}
+  .meu-promo-t{font-family:'Poppins',sans-serif;font-weight:900;color:#c6ff00;font-size:1.08rem;text-shadow:0 0 10px rgba(198,255,0,.7);line-height:1.2}
+  .meu-promo-t b{display:inline-block;background:#c6ff00;color:#07060c;padding:0 8px;border-radius:6px;text-shadow:none;animation:meuLatido 1.4s ease-in-out infinite}
+  @keyframes meuLatido{50%{transform:scale(1.08)}}
+  .meu-promo-p{color:#fff;font-family:'Nunito',sans-serif;font-weight:700;font-size:.82rem;margin-top:5px}
+  .meu-promo-p s{opacity:.55} .meu-promo-p strong{color:#c6ff00;font-size:1rem}
+  .meu-prog{display:flex;justify-content:center;gap:6px;margin:9px 0 2px}
+  .meu-prog i{width:30px;height:8px;border-radius:6px;background:#2a2733;transition:all .3s}
+  .meu-prog i.on{background:var(--c);box-shadow:0 0 8px var(--c)}
+  .meu-prog-txt{color:#d8d3e8;font-family:'Nunito',sans-serif;font-weight:800;font-size:.72rem}
+  .meu-prog-txt.ok{color:#c6ff00;text-shadow:0 0 8px rgba(198,255,0,.7)}
+  .meu-pack{margin-top:9px;background:#c6ff00;color:#07060c;border:none;border-radius:50px;font-family:'Poppins',sans-serif;font-weight:900;font-size:.86rem;padding:10px 20px;cursor:pointer;box-shadow:0 0 14px rgba(198,255,0,.7)}
+  .meu-pack:active{transform:scale(.96)}
+  .meu-grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:760px;margin:0 auto}
+  .meu-card{position:relative;background:#0e0c16;border:2px solid var(--c);border-radius:16px;padding:12px 10px 12px;text-align:center;display:flex;flex-direction:column;box-shadow:0 0 10px var(--c),0 0 24px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 12px color-mix(in srgb,var(--c) 25%,transparent);transition:transform .2s}
+  .meu-card:hover{transform:translateY(-4px)}
+  .meu-img{background:#fff;border-radius:11px;padding:6px 0}
+  .meu-img img{width:100%;height:170px;object-fit:contain;display:block}
+  .meu-name{color:#fff;font-family:'Poppins',sans-serif;font-weight:800;font-size:.84rem;margin:9px 0 2px;text-shadow:0 0 8px var(--c)}
+  .meu-price{color:var(--c);font-family:'Baloo 2',cursive;font-weight:800;font-size:1.25rem;text-shadow:0 0 10px var(--c);margin-top:auto}
+  .meu-add{margin-top:6px;width:100%;background:var(--c);color:#07060c;border:none;border-radius:50px;font-weight:900;font-size:.78rem;padding:8px 0;cursor:pointer;box-shadow:0 0 10px var(--c)}
+  .meu-add.ok{background:#fff}
+  .meu-lando{border-style:dashed;z-index:1}
+  .meu-pista{position:absolute;inset:5px;border:1.5px dashed rgba(198,255,0,.3);border-radius:12px;pointer-events:none}
+  .meu-auto{position:absolute;left:0;top:0;width:30px;height:13px;margin:-6.5px 0 0 -15px;pointer-events:none;z-index:4;will-change:transform;filter:drop-shadow(0 0 4px rgba(198,255,0,.8))}
+  .meu-auto svg{width:100%;height:100%;display:block}
+  .meu-flag{position:absolute;top:-12px;right:-8px;font-size:1.3rem;z-index:5;transform:rotate(12deg)}
+  @media(max-width:700px){.meu-grid{grid-template-columns:repeat(2,1fr);gap:16px}.meu-title{font-size:1.5rem}.meu-img img{height:150px}}
+  @media(prefers-reduced-motion:reduce){.meu-sec,.meu-title,.meu-title span,.meu-promo-t b{animation:none}}
+  </style>
+  <section class="meu-sec" id="monsterEuropeas">
+    <div class="meu-head">
+      <span class="meu-tag">🇪🇺 Importadas de Europa · 500 ml</span>
+      <h2 class="meu-title">MONSTER <span>EUROPEAS</span></h2>
+      <p class="meu-sub">Sabores que no llegan a Argentina · stock limitado ⚡</p>
+    </div>
+    <div class="meu-promo">
+      <div class="meu-promo-t">Llevate las 4 y una sale <b>50% OFF</b></div>
+      <div class="meu-promo-p"><s>$60.000</s> → <strong>$52.500</strong> · ahorrás $7.500</div>
+      <div class="meu-prog" id="meuProg"><i style="--c:#ff9b5e"></i><i style="--c:#c6ff00"></i><i style="--c:#ff3fa4"></i><i style="--c:#ff2b3a"></i></div>
+      <div class="meu-prog-txt" id="meuProgTxt">Sumá las 4 al carrito y el descuento se aplica solo</div>
+      <button class="meu-pack" onclick="agregarPackMeu(this)">🛒 Agregar las 4 · $52.500</button>
+    </div>
+    <div class="meu-grid">
+      <div class="meu-card meu-peach" style="--c:#ff9b5e" data-nombre="Monster Europea Juiced Monarch">
+        <div class="meu-img"><img src="img/productos/monster-eu-monarch.jpg" alt="Monster Europea Juiced Monarch 500ml" loading="lazy"></div>
+        <div class="meu-name">Juiced Monarch</div>
+        <div class="meu-price">$15.000</div>
+        <button class="meu-add" onclick="agregarMeu(this,'Monster Europea Juiced Monarch')">+ Agregar</button>
+      </div>
+      <div class="meu-card meu-lando" style="--c:#c6ff00" data-nombre="Monster Europea Lando Norris Zero Sugar"><div class="meu-auto" aria-hidden="true"><svg viewBox="0 0 46 20"><rect x="9" y="0" width="8" height="5" rx="1.5" fill="#111"/><rect x="9" y="15" width="8" height="5" rx="1.5" fill="#111"/><rect x="31" y="1" width="7" height="4" rx="1.5" fill="#111"/><rect x="31" y="15" width="7" height="4" rx="1.5" fill="#111"/><rect x="1" y="3" width="5" height="14" rx="1" fill="#c6ff00"/><path d="M5 8 L20 6 L34 8 L45 9.3 L45 10.7 L34 12 L20 14 L5 12 Z" fill="#ff8000"/><rect x="40" y="4" width="4" height="12" rx="1" fill="#c6ff00"/><ellipse cx="22" cy="10" rx="4" ry="2.6" fill="#111"/><circle cx="22" cy="10" r="1.6" fill="#c6ff00"/><path d="M10 10 H34" stroke="#c6ff00" stroke-width="1.2"/></svg></div><div class="meu-pista" aria-hidden="true"></div><span class="meu-flag" aria-hidden="true">🏁</span>
+        <div class="meu-img"><img src="img/productos/monster-eu-lando.jpg" alt="Monster Europea Lando Norris Zero Sugar 500ml" loading="lazy"></div>
+        <div class="meu-name">Lando Norris</div>
+        <div class="meu-price">$15.000</div>
+        <button class="meu-add" onclick="agregarMeu(this,'Monster Europea Lando Norris Zero Sugar')">+ Agregar</button>
+      </div>
+      <div class="meu-card meu-rosa" style="--c:#ff3fa4" data-nombre="Monster Europea Ultra Rosá">
+        <div class="meu-img"><img src="img/productos/monster-eu-ultra-rosa.jpg" alt="Monster Europea Ultra Rosá 500ml" loading="lazy"></div>
+        <div class="meu-name">Ultra Rosá</div>
+        <div class="meu-price">$15.000</div>
+        <button class="meu-add" onclick="agregarMeu(this,'Monster Europea Ultra Rosá')">+ Agregar</button>
+      </div>
+      <div class="meu-card meu-apple" style="--c:#ff2b3a" data-nombre="Monster Europea Juice Bad Apple">
+        <div class="meu-img"><img src="img/productos/monster-eu-bad-apple.jpg" alt="Monster Europea Juice Bad Apple 500ml" loading="lazy"></div>
+        <div class="meu-name">Bad Apple</div>
+        <div class="meu-price">$15.000</div>
+        <button class="meu-add" onclick="agregarMeu(this,'Monster Europea Juice Bad Apple')">+ Agregar</button>
+      </div>
+    </div>
+  </section>
+  <script>
+  const MEU_NOMBRES = ['Monster Europea Juiced Monarch', 'Monster Europea Lando Norris Zero Sugar', 'Monster Europea Ultra Rosá', 'Monster Europea Juice Bad Apple'].slice();
+  const MEU_PRECIO = 15000;
+  function meuSumar(nombre){
+    cartCount++; cartTotal += MEU_PRECIO;
+    if (!cartItems[nombre]) cartItems[nombre] = { cantidad:0, precio:MEU_PRECIO };
+    cartItems[nombre].cantidad++;
+  }
+  function agregarMeu(btn, nombre){
+    meuSumar(nombre); updateCartUI();
+    btn.classList.add('ok'); btn.textContent = '✓ Agregado';
+    setTimeout(()=>{ btn.classList.remove('ok'); btn.textContent = '+ Agregar'; }, 1400);
+  }
+  function agregarPackMeu(btn){
+    MEU_NOMBRES.forEach(meuSumar); updateCartUI();
+    const t = btn.textContent; btn.textContent = '✓ ¡Pack agregado con 50% en una!';
+    setTimeout(()=>{ btn.textContent = t; }, 1800);
+  }
+  // Descuento: por cada juego de las 4, una lata al 50%
+  function meuPacks(){ return Math.min(...MEU_NOMBRES.map(n => cartItems[n] ? cartItems[n].cantidad : 0)); }
+  function promoMeuDescuento(){ return meuPacks() * MEU_PRECIO / 2; }
+  function totalFinal(){ return cartTotal - promoMeuDescuento(); }
+  function meuActualizar(){
+    const prog = document.getElementById('meuProg'); if (!prog) return;
+    const tiene = MEU_NOMBRES.map(n => !!cartItems[n]);
+    prog.querySelectorAll('i').forEach((el,i)=> el.classList.toggle('on', tiene[i]));
+    const c = tiene.filter(Boolean).length, txt = document.getElementById('meuProgTxt');
+    txt.classList.toggle('ok', c === 4);
+    txt.textContent = c === 4 ? '✅ ¡Promo activada! Una lata al 50% en tu carrito' : c === 0 ? 'Sumá las 4 al carrito y el descuento se aplica solo' : `Tenés ${c} de 4 · te ${4-c===1?'falta 1':'faltan '+(4-c)} para el 50% OFF`;
+  }
+  // Auto F1 recorriendo el borde de la Lando
+  (function(){
+    const card = document.querySelector('.meu-lando'), car = card && card.querySelector('.meu-auto');
+    if (!card || !car) return;
+    const I=5, R=12, VEL=120; let s=0, last=0, visible=true;
+    function pos(W,H,d){
+      const w=W-2*I-2*R, h=H-2*I-2*R, arc=Math.PI*R/2, L=2*w+2*h+4*arc;
+      d=((d%L)+L)%L;
+      const segs=[[w,'r'],[arc,'c1'],[h,'d'],[arc,'c2'],[w,'l'],[arc,'c3'],[h,'u'],[arc,'c4']];
+      for (const [len,k] of segs){
+        if (d<=len){
+          const t=len?d/len:0, a=t*Math.PI/2;
+          switch(k){
+            case 'r': return [I+R+d, I, 0];
+            case 'c1': return [W-I-R+R*Math.sin(a), I+R-R*Math.cos(a), a];
+            case 'd': return [W-I, I+R+d, Math.PI/2];
+            case 'c2': return [W-I-R+R*Math.cos(a), H-I-R+R*Math.sin(a), Math.PI/2+a];
+            case 'l': return [W-I-R-d, H-I, Math.PI];
+            case 'c3': return [I+R-R*Math.sin(a), H-I-R+R*Math.cos(a), Math.PI+a];
+            case 'u': return [I, H-I-R-d, 1.5*Math.PI];
+            case 'c4': return [I+R-R*Math.cos(a), I+R-R*Math.sin(a), 1.5*Math.PI+a];
+          }
+        }
+        d-=len;
+      }
+      return [I+R, I, 0];
+    }
+    function dibujar(){ const p=pos(card.clientWidth, card.clientHeight, s); car.style.transform='translate('+p[0]+'px,'+p[1]+'px) rotate('+p[2]+'rad)'; }
+    function loop(t){ if(last) s+=Math.min(t-last,50)/1000*VEL; last=t; dibujar(); if(visible) requestAnimationFrame(loop); else last=0; }
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ s=30; dibujar(); window.addEventListener('resize',dibujar); return; }
+    if ('IntersectionObserver' in window) new IntersectionObserver(e=>{ const v=e[0].isIntersecting; if(v&&!visible){visible=true;requestAnimationFrame(loop);} visible=v; }).observe(card);
+    requestAnimationFrame(loop);
+  })();
+  </script>
+
   <!-- MINI BANNER VASO COCA-COLA -->
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
   <div class="vaso-banner" id="vasococa" style="margin:0 0 28px;">
@@ -1766,151 +1912,6 @@
     <div style="text-align:center;margin-top:14px;"><a href="#monster" class="mxn-btn">Ver todas ⚡</a></div>
   </div>
 
-  <!-- MONSTER EUROPEAS NEON + PROMO x4 -->
-  <style>
-  .meu-sec{position:relative;overflow:hidden;background:#07060c;border-radius:22px;padding:26px 14px 22px;margin-bottom:32px;border:2px solid #ff3fa4;animation:meuBorde 6s linear infinite;scroll-margin-top:120px}
-  @keyframes meuBorde{0%,100%{border-color:#ff3fa4;box-shadow:0 0 14px #ff3fa4,0 0 40px rgba(255,63,164,.45),inset 0 0 22px rgba(255,63,164,.18)}25%{border-color:#c6ff00;box-shadow:0 0 14px #c6ff00,0 0 40px rgba(198,255,0,.45),inset 0 0 22px rgba(198,255,0,.18)}50%{border-color:#ff9b5e;box-shadow:0 0 14px #ff9b5e,0 0 40px rgba(255,155,94,.45),inset 0 0 22px rgba(255,155,94,.18)}75%{border-color:#ff2b3a;box-shadow:0 0 14px #ff2b3a,0 0 40px rgba(255,43,58,.45),inset 0 0 22px rgba(255,43,58,.18)}}
-  .meu-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 18%,rgba(255,63,164,.22),transparent 40%),radial-gradient(circle at 88% 20%,rgba(198,255,0,.18),transparent 40%),radial-gradient(circle at 20% 95%,rgba(255,155,94,.16),transparent 45%),radial-gradient(circle at 85% 95%,rgba(255,43,58,.18),transparent 45%);pointer-events:none}
-  .meu-head{position:relative;text-align:center;margin-bottom:16px}
-  .meu-tag{display:inline-block;border:1px solid #fff;color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 14px;border-radius:50px;box-shadow:0 0 8px rgba(255,255,255,.6),inset 0 0 6px rgba(255,255,255,.3);margin-bottom:10px}
-  .meu-title{margin:0;font-family:'Poppins',sans-serif;font-weight:900;font-size:1.9rem;line-height:1.05;color:#fff;letter-spacing:.03em;text-shadow:0 0 4px #fff,0 0 12px #ff3fa4,0 0 26px #ff3fa4,0 0 48px #ff3fa4;animation:meuFlicker 5s infinite}
-  .meu-title span{display:block;color:#c6ff00;text-shadow:0 0 4px #fff,0 0 12px #c6ff00,0 0 26px #c6ff00,0 0 48px #c6ff00;animation:meuFlicker 3.7s infinite .8s}
-  @keyframes meuFlicker{0%,17%,21%,60%,63%,100%{opacity:1}19%,61.5%{opacity:.4}}
-  .meu-sub{color:#e8e2ff;font-family:'Nunito',sans-serif;font-weight:700;font-size:.82rem;margin:8px 0 0;opacity:.9}
-  .meu-promo{position:relative;max-width:520px;margin:0 auto 18px;border:2px dashed #c6ff00;border-radius:16px;padding:12px 14px;text-align:center;background:rgba(198,255,0,.06);box-shadow:0 0 16px rgba(198,255,0,.25)}
-  .meu-promo-t{font-family:'Poppins',sans-serif;font-weight:900;color:#c6ff00;font-size:1.08rem;text-shadow:0 0 10px rgba(198,255,0,.7);line-height:1.2}
-  .meu-promo-t b{display:inline-block;background:#c6ff00;color:#07060c;padding:0 8px;border-radius:6px;text-shadow:none;animation:meuLatido 1.4s ease-in-out infinite}
-  @keyframes meuLatido{50%{transform:scale(1.08)}}
-  .meu-promo-p{color:#fff;font-family:'Nunito',sans-serif;font-weight:700;font-size:.82rem;margin-top:5px}
-  .meu-promo-p s{opacity:.55} .meu-promo-p strong{color:#c6ff00;font-size:1rem}
-  .meu-prog{display:flex;justify-content:center;gap:6px;margin:9px 0 2px}
-  .meu-prog i{width:30px;height:8px;border-radius:6px;background:#2a2733;transition:all .3s}
-  .meu-prog i.on{background:var(--c);box-shadow:0 0 8px var(--c)}
-  .meu-prog-txt{color:#d8d3e8;font-family:'Nunito',sans-serif;font-weight:800;font-size:.72rem}
-  .meu-prog-txt.ok{color:#c6ff00;text-shadow:0 0 8px rgba(198,255,0,.7)}
-  .meu-pack{margin-top:9px;background:#c6ff00;color:#07060c;border:none;border-radius:50px;font-family:'Poppins',sans-serif;font-weight:900;font-size:.86rem;padding:10px 20px;cursor:pointer;box-shadow:0 0 14px rgba(198,255,0,.7)}
-  .meu-pack:active{transform:scale(.96)}
-  .meu-grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:760px;margin:0 auto}
-  .meu-card{position:relative;background:#0e0c16;border:2px solid var(--c);border-radius:16px;padding:12px 10px 12px;text-align:center;display:flex;flex-direction:column;box-shadow:0 0 10px var(--c),0 0 24px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 12px color-mix(in srgb,var(--c) 25%,transparent);transition:transform .2s}
-  .meu-card:hover{transform:translateY(-4px)}
-  .meu-img{background:#fff;border-radius:11px;padding:6px 0}
-  .meu-img img{width:100%;height:170px;object-fit:contain;display:block}
-  .meu-name{color:#fff;font-family:'Poppins',sans-serif;font-weight:800;font-size:.84rem;margin:9px 0 2px;text-shadow:0 0 8px var(--c)}
-  .meu-price{color:var(--c);font-family:'Baloo 2',cursive;font-weight:800;font-size:1.25rem;text-shadow:0 0 10px var(--c);margin-top:auto}
-  .meu-add{margin-top:6px;width:100%;background:var(--c);color:#07060c;border:none;border-radius:50px;font-weight:900;font-size:.78rem;padding:8px 0;cursor:pointer;box-shadow:0 0 10px var(--c)}
-  .meu-add.ok{background:#fff}
-  .meu-lando{border-style:dashed;z-index:1}
-  .meu-pista{position:absolute;inset:5px;border:1.5px dashed rgba(198,255,0,.3);border-radius:12px;pointer-events:none}
-  .meu-auto{position:absolute;left:0;top:0;width:30px;height:13px;margin:-6.5px 0 0 -15px;pointer-events:none;z-index:4;will-change:transform;filter:drop-shadow(0 0 4px rgba(198,255,0,.8))}
-  .meu-auto svg{width:100%;height:100%;display:block}
-  .meu-flag{position:absolute;top:-12px;right:-8px;font-size:1.3rem;z-index:5;transform:rotate(12deg)}
-  @media(max-width:700px){.meu-grid{grid-template-columns:repeat(2,1fr);gap:16px}.meu-title{font-size:1.5rem}.meu-img img{height:150px}}
-  @media(prefers-reduced-motion:reduce){.meu-sec,.meu-title,.meu-title span,.meu-promo-t b{animation:none}}
-  </style>
-  <section class="meu-sec" id="monsterEuropeas">
-    <div class="meu-head">
-      <span class="meu-tag">🇪🇺 Importadas de Europa · 500 ml</span>
-      <h2 class="meu-title">MONSTER <span>EUROPEAS</span></h2>
-      <p class="meu-sub">Sabores que no llegan a Argentina · stock limitado ⚡</p>
-    </div>
-    <div class="meu-promo">
-      <div class="meu-promo-t">Llevate las 4 y una sale <b>50% OFF</b></div>
-      <div class="meu-promo-p"><s>$60.000</s> → <strong>$52.500</strong> · ahorrás $7.500</div>
-      <div class="meu-prog" id="meuProg"><i style="--c:#ff9b5e"></i><i style="--c:#c6ff00"></i><i style="--c:#ff3fa4"></i><i style="--c:#ff2b3a"></i></div>
-      <div class="meu-prog-txt" id="meuProgTxt">Sumá las 4 al carrito y el descuento se aplica solo</div>
-      <button class="meu-pack" onclick="agregarPackMeu(this)">🛒 Agregar las 4 · $52.500</button>
-    </div>
-    <div class="meu-grid">
-      <div class="meu-card meu-peach" style="--c:#ff9b5e" data-nombre="Monster Europea Juiced Monarch">
-        <div class="meu-img"><img src="img/productos/monster-eu-monarch.jpg" alt="Monster Europea Juiced Monarch 500ml" loading="lazy"></div>
-        <div class="meu-name">Juiced Monarch</div>
-        <div class="meu-price">$15.000</div>
-        <button class="meu-add" onclick="agregarMeu(this,'Monster Europea Juiced Monarch')">+ Agregar</button>
-      </div>
-      <div class="meu-card meu-lando" style="--c:#c6ff00" data-nombre="Monster Europea Lando Norris Zero Sugar"><div class="meu-auto" aria-hidden="true"><svg viewBox="0 0 46 20"><rect x="9" y="0" width="8" height="5" rx="1.5" fill="#111"/><rect x="9" y="15" width="8" height="5" rx="1.5" fill="#111"/><rect x="31" y="1" width="7" height="4" rx="1.5" fill="#111"/><rect x="31" y="15" width="7" height="4" rx="1.5" fill="#111"/><rect x="1" y="3" width="5" height="14" rx="1" fill="#c6ff00"/><path d="M5 8 L20 6 L34 8 L45 9.3 L45 10.7 L34 12 L20 14 L5 12 Z" fill="#ff8000"/><rect x="40" y="4" width="4" height="12" rx="1" fill="#c6ff00"/><ellipse cx="22" cy="10" rx="4" ry="2.6" fill="#111"/><circle cx="22" cy="10" r="1.6" fill="#c6ff00"/><path d="M10 10 H34" stroke="#c6ff00" stroke-width="1.2"/></svg></div><div class="meu-pista" aria-hidden="true"></div><span class="meu-flag" aria-hidden="true">🏁</span>
-        <div class="meu-img"><img src="img/productos/monster-eu-lando.jpg" alt="Monster Europea Lando Norris Zero Sugar 500ml" loading="lazy"></div>
-        <div class="meu-name">Lando Norris</div>
-        <div class="meu-price">$15.000</div>
-        <button class="meu-add" onclick="agregarMeu(this,'Monster Europea Lando Norris Zero Sugar')">+ Agregar</button>
-      </div>
-      <div class="meu-card meu-rosa" style="--c:#ff3fa4" data-nombre="Monster Europea Ultra Rosá">
-        <div class="meu-img"><img src="img/productos/monster-eu-ultra-rosa.jpg" alt="Monster Europea Ultra Rosá 500ml" loading="lazy"></div>
-        <div class="meu-name">Ultra Rosá</div>
-        <div class="meu-price">$15.000</div>
-        <button class="meu-add" onclick="agregarMeu(this,'Monster Europea Ultra Rosá')">+ Agregar</button>
-      </div>
-      <div class="meu-card meu-apple" style="--c:#ff2b3a" data-nombre="Monster Europea Juice Bad Apple">
-        <div class="meu-img"><img src="img/productos/monster-eu-bad-apple.jpg" alt="Monster Europea Juice Bad Apple 500ml" loading="lazy"></div>
-        <div class="meu-name">Bad Apple</div>
-        <div class="meu-price">$15.000</div>
-        <button class="meu-add" onclick="agregarMeu(this,'Monster Europea Juice Bad Apple')">+ Agregar</button>
-      </div>
-    </div>
-  </section>
-  <script>
-  const MEU_NOMBRES = ['Monster Europea Juiced Monarch', 'Monster Europea Lando Norris Zero Sugar', 'Monster Europea Ultra Rosá', 'Monster Europea Juice Bad Apple'].slice();
-  const MEU_PRECIO = 15000;
-  function meuSumar(nombre){
-    cartCount++; cartTotal += MEU_PRECIO;
-    if (!cartItems[nombre]) cartItems[nombre] = { cantidad:0, precio:MEU_PRECIO };
-    cartItems[nombre].cantidad++;
-  }
-  function agregarMeu(btn, nombre){
-    meuSumar(nombre); updateCartUI();
-    btn.classList.add('ok'); btn.textContent = '✓ Agregado';
-    setTimeout(()=>{ btn.classList.remove('ok'); btn.textContent = '+ Agregar'; }, 1400);
-  }
-  function agregarPackMeu(btn){
-    MEU_NOMBRES.forEach(meuSumar); updateCartUI();
-    const t = btn.textContent; btn.textContent = '✓ ¡Pack agregado con 50% en una!';
-    setTimeout(()=>{ btn.textContent = t; }, 1800);
-  }
-  // Descuento: por cada juego de las 4, una lata al 50%
-  function meuPacks(){ return Math.min(...MEU_NOMBRES.map(n => cartItems[n] ? cartItems[n].cantidad : 0)); }
-  function promoMeuDescuento(){ return meuPacks() * MEU_PRECIO / 2; }
-  function totalFinal(){ return cartTotal - promoMeuDescuento(); }
-  function meuActualizar(){
-    const prog = document.getElementById('meuProg'); if (!prog) return;
-    const tiene = MEU_NOMBRES.map(n => !!cartItems[n]);
-    prog.querySelectorAll('i').forEach((el,i)=> el.classList.toggle('on', tiene[i]));
-    const c = tiene.filter(Boolean).length, txt = document.getElementById('meuProgTxt');
-    txt.classList.toggle('ok', c === 4);
-    txt.textContent = c === 4 ? '✅ ¡Promo activada! Una lata al 50% en tu carrito' : c === 0 ? 'Sumá las 4 al carrito y el descuento se aplica solo' : `Tenés ${c} de 4 · te ${4-c===1?'falta 1':'faltan '+(4-c)} para el 50% OFF`;
-  }
-  // Auto F1 recorriendo el borde de la Lando
-  (function(){
-    const card = document.querySelector('.meu-lando'), car = card && card.querySelector('.meu-auto');
-    if (!card || !car) return;
-    const I=5, R=12, VEL=120; let s=0, last=0, visible=true;
-    function pos(W,H,d){
-      const w=W-2*I-2*R, h=H-2*I-2*R, arc=Math.PI*R/2, L=2*w+2*h+4*arc;
-      d=((d%L)+L)%L;
-      const segs=[[w,'r'],[arc,'c1'],[h,'d'],[arc,'c2'],[w,'l'],[arc,'c3'],[h,'u'],[arc,'c4']];
-      for (const [len,k] of segs){
-        if (d<=len){
-          const t=len?d/len:0, a=t*Math.PI/2;
-          switch(k){
-            case 'r': return [I+R+d, I, 0];
-            case 'c1': return [W-I-R+R*Math.sin(a), I+R-R*Math.cos(a), a];
-            case 'd': return [W-I, I+R+d, Math.PI/2];
-            case 'c2': return [W-I-R+R*Math.cos(a), H-I-R+R*Math.sin(a), Math.PI/2+a];
-            case 'l': return [W-I-R-d, H-I, Math.PI];
-            case 'c3': return [I+R-R*Math.sin(a), H-I-R+R*Math.cos(a), Math.PI+a];
-            case 'u': return [I, H-I-R-d, 1.5*Math.PI];
-            case 'c4': return [I+R-R*Math.cos(a), I+R-R*Math.sin(a), 1.5*Math.PI+a];
-          }
-        }
-        d-=len;
-      }
-      return [I+R, I, 0];
-    }
-    function dibujar(){ const p=pos(card.clientWidth, card.clientHeight, s); car.style.transform='translate('+p[0]+'px,'+p[1]+'px) rotate('+p[2]+'rad)'; }
-    function loop(t){ if(last) s+=Math.min(t-last,50)/1000*VEL; last=t; dibujar(); if(visible) requestAnimationFrame(loop); else last=0; }
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ s=30; dibujar(); window.addEventListener('resize',dibujar); return; }
-    if ('IntersectionObserver' in window) new IntersectionObserver(e=>{ const v=e[0].isIntersecting; if(v&&!visible){visible=true;requestAnimationFrame(loop);} visible=v; }).observe(card);
-    requestAnimationFrame(loop);
-  })();
-  </script>
   </div>
 
   <!-- BANNER LETRAS DULCES ESTILO CANDY -->
