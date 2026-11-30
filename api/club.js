@@ -174,7 +174,9 @@ export default async function handler(req, res) {
 
       case 'recientes': {
         if (!esAdmin(b)) return res.status(401).json({ ok: false, error: 'Usuario o contraseña incorrectos' });
-        const tels = (await redis('ZREVRANGE', 'club:clientes', 0, 29)) || [];
+        const desde = Math.max(0, parseInt(b.desde || '0', 10) || 0);
+        const cant = Math.min(200, Math.max(1, parseInt(b.cantidad || '30', 10) || 30));
+        const tels = (await redis('ZREVRANGE', 'club:clientes', desde, desde + cant - 1)) || [];
         const lista = [];
         for (const t of tels) { const c = await cliente(t); if (c) lista.push({ tel: t, ...c }); }
         const total = await redis('ZCARD', 'club:clientes');
