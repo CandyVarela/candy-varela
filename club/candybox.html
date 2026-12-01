@@ -78,6 +78,7 @@ async function cargar(){
   const j=await r.json().catch(()=>({}));
   if(!j.ok) throw new Error(j.error||'No se pudo cargar.');
   miembros=j.lista;
+  const doms=j.domicilios||{};
   const pagos=j.pagos||{}, MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   const mesNom=j.mes?MESES.at(+j.mes.slice(5,7)-1):'este mes';
   $('nPagos').textContent=`${Object.values(pagos).filter(x=>x.estado==='confirmado').length}/${j.lista.filter(c=>c.tel).length}`;
@@ -91,7 +92,7 @@ async function cargar(){
     const monto=(j.precios||{})[c.plan]||0;
     const cobro=encodeURIComponent(`¡Hola ${c.nombre.split(' ')[0]}! 🎁 Ya podés pagar la cuota de ${mesNom} del Club Candy Box ${c.plan==='oro'?'Oro':'Plata'}: $${monto.toLocaleString('es-AR')}.\nPagala acá 👉 https://candyvarela.com.ar/club/cuota.html?tel=${c.tel}\nAl terminar te abre WhatsApp para mandarnos el comprobante 💖`);
     const btnPago=!c.tel?'':pg==='confirmado'?`<button class="cf undo" data-tel="${c.tel}" data-undo="1">Deshacer</button>`:`<button class="cf" data-tel="${c.tel}">Confirmar pago</button>`;
-    return `<div class="row"><div><strong>${esc(c.nombre)}</strong><small>${c.tel||'sin número'} · ${f}</small></div><div class="acc"><span class="pill ${c.plan}">${c.plan==='oro'?'🥇 Oro':'🥈 Plata'}</span>${c.tel?`<span class="pago ${pg||'debe'}">${pgTxt}</span>`:''}${btnPago}<button class="tj" data-i="${miembros.indexOf(c)}">🪪 Tarjeta</button>${c.tel?`<a class="wa cobrar" target="_blank" href="https://wa.me/549${c.tel}?text=${cobro}">💸 Cobrar</a><a class="wa" target="_blank" href="https://wa.me/549${c.tel}?text=${txt}">WhatsApp</a>`:''}</div></div>`;
+    return `<div class="row"><div><strong>${esc(c.nombre)}</strong><small>${c.tel||'sin número'} · ${f}</small>${domHtml(doms[c.tel])}</div><div class="acc"><span class="pill ${c.plan}">${c.plan==='oro'?'🥇 Oro':'🥈 Plata'}</span>${c.tel?`<span class="pago ${pg||'debe'}">${pgTxt}</span>`:''}${btnPago}<button class="tj" data-i="${miembros.indexOf(c)}">🪪 Tarjeta</button>${c.tel?`<a class="wa cobrar" target="_blank" href="https://wa.me/549${c.tel}?text=${cobro}">💸 Cobrar</a><a class="wa" target="_blank" href="https://wa.me/549${c.tel}?text=${txt}">WhatsApp</a>`:''}</div></div>`;
   }).join(''):'<div>Todavía no hay anotados.</div>';
   const esp=j.espera||[]; $('nEsp').textContent=`(${esp.length})`;
   $('espera').innerHTML=esp.length?esp.map(c=>{
@@ -101,6 +102,12 @@ async function cargar(){
   $('login').hidden=true; $('app').hidden=false;
 }
 let miembros=[];
+function domHtml(d){
+  if(!d) return '<small style="color:#c0587f">📍 Sin domicilio cargado</small>';
+  const linea=[d.calle+(d.depto?' '+d.depto:''),d.entre?'entre '+d.entre:'',d.localidad].filter(Boolean).join(', ');
+  const q=encodeURIComponent([d.calle,d.localidad,'Buenos Aires'].join(', '));
+  return `<small>📍 <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" style="color:var(--fucsia)">${esc(linea)}</a>${d.notas?' · '+esc(d.notas):''}</small>`;
+}
 function rr(x,X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r);}
 async function tarjeta(i){
   const c=miembros[i], oro=c.plan==='oro', num=String(i+1).padStart(2,'0');

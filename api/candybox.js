@@ -18,6 +18,13 @@ function mesAR() {
 async function miembros() {
   return ((await redis('LRANGE', 'candybox:lista', 0, -1)) || []).map((s) => JSON.parse(s));
 }
+async function domicilios(tels) {
+  if (!tels.length) return {};
+  const vals = (await redis('MGET', ...tels.map((t) => `candybox:dom:${t}`))) || [];
+  const o = {};
+  tels.forEach((t, i) => { if (vals[i]) o[t] = JSON.parse(vals[i]); });
+  return o;
+}
 async function pagosDelMes(mes, tels) {
   if (!tels.length) return {};
   const vals = (await redis('MGET', ...tels.map((t) => `candybox:pago:${mes}:${t}`))) || [];
@@ -124,8 +131,9 @@ export default async function handler(req, res) {
         if (!esAdmin(b)) return res.status(401).json({ ok: false, error: 'Usuario o contraseña incorrectos' });
         const [lista, esp] = await Promise.all([miembros(), redis('LRANGE', 'candybox:espera', 0, -1)]);
         const mes = mesAR();
-        const pagos = await pagosDelMes(mes, lista.map((c) => c.tel).filter(Boolean));
-        return res.json({ ok: true, lista, espera: (esp || []).map((s) => JSON.parse(s)), quedan: await quedan(), cupos: CUPOS, mes, pagos, precios: PRECIOS });
+        const tels = lista.map((c) => c.tel).filter(Boolean);
+        const [pagos, doms] = await Promise.all([pagosDelMes(mes, tels), domicilios(tels)]);
+        return res.json({ ok: true, lista, espera: (esp || []).map((s) => JSON.parse(s)), quedan: await quedan(), cupos: CUPOS, mes, pagos, domicilios: doms, precios: PRECIOS });
       }
 
       case 'cuota': {
@@ -138,7 +146,27 @@ export default async function handler(req, res) {
         const m = (await miembros()).find((c) => c.tel === tel);
         const mes = mesAR();
         const pago = (await pagosDelMes(mes, [tel]))[tel] || null;
-        return res.json({ ok: true, tel, plan, monto: PRECIOS[plan] || 0, mes, nombre: m ? m.nombre.split(/\s+/)[0] : '', estado: pago ? pago.estado : '' });
+        const dom = (await domicilios([tel]))[tel] || null;
+        return res.json({ ok: true, tel, plan, monto: PRECIOS[plan] || 0, mes, nombre: m ? m.nombre.split(/\s+/)[0] : '', estado: pago ? pago.estado : '', domicilio: dom });
+      }
+
+      case 'domicilio': {
+        // El miembro deja (o actualiza) el domicilio donde recibe la box.
+        if (await limite(`candybox:rlc:${ip}`, 30, 600)) return res.status(429).json({ ok: false, error: 'Demasiados intentos. Probá en unos minutos.' });
+        const tel = normTel(b.tel);
+        if (!tel || !(await redis('GET', `candybox:tel:${tel}`))) return res.status(404).json({ ok: false, error: 'Número no encontrado.' });
+        const d = {
+          calle: limpio(b.calle).slice(0, 120),
+          depto: limpio(b.depto).slice(0, 40),
+          entre: limpio(b.entre).slice(0, 120),
+          localidad: limpio(b.localidad).slice(0, 60),
+          notas: limpio(b.notas).slice(0, 200),
+          fecha: Date.now(),
+        };
+        if (d.calle.length < 4 || !/\d/.test(d.calle)) return res.status(400).json({ ok: false, error: 'Poné la calle y el número.' });
+        if (d.localidad.length < 3) return res.status(400).json({ ok: false, error: 'Poné la localidad.' });
+        await redis('SET', `candybox:dom:${tel}`, JSON.stringify(d));
+        return res.json({ ok: true, domicilio: d });
       }
 
       case 'avise': {
