@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pagar cuota · Club Candy Box</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#ff5fa8;--fucsia:#d6006b;--vino:#a3104f;--txt:#8a1048;--bg:#fff6f9}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--txt);background:var(--bg);padding:24px 16px 48px;display:flex;justify-content:center}
+.box{width:100%;max-width:440px;display:flex;flex-direction:column;gap:16px}
+.logo{text-align:center}
+.logo small{display:block;font-weight:800;letter-spacing:.14em;font-size:.72rem;color:var(--fucsia)}
+h1{font-family:'Baloo 2',cursive;font-weight:800;color:var(--vino);font-size:2rem;margin:2px 0 0;line-height:1.1}
+.card{background:#fff;border:1px solid #f3d6e3;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 24px rgba(214,0,107,.07)}
+label{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;display:flex;flex-direction:column;gap:6px}
+input{font:inherit;font-size:1.05rem;width:100%;padding:12px 14px;border:2px solid #f3c4da;border-radius:12px;color:var(--vino);background:var(--bg)}
+button,.btn{font:inherit;font-weight:800;border:0;border-radius:50px;padding:14px 16px;cursor:pointer;background:linear-gradient(135deg,var(--rosa),var(--fucsia));color:#fff;text-align:center;text-decoration:none;display:block}
+button:disabled{opacity:.6}
+.wa{background:#25d366}
+.alt{background:#fff;color:var(--fucsia);border:2px solid #f3c4da;padding:10px 14px}
+.err{background:#ffeef0;color:#b3261e;border-radius:12px;padding:10px 12px;font-weight:700}
+.hola{font-family:'Baloo 2',cursive;font-weight:800;font-size:1.4rem;color:var(--vino)}
+.plan{display:inline-block;font-size:.8rem;font-weight:800;padding:4px 12px;border-radius:50px}
+.plan.oro{background:#ffe9b3;color:#7a5200}.plan.plata{background:#eceff3;color:#4a5260}
+.monto{font-family:'Baloo 2',cursive;font-weight:800;font-size:2.6rem;color:var(--vino);line-height:1}
+.monto small{display:block;font-family:'Nunito';font-size:.8rem;color:#a06a85;font-weight:700;margin-top:4px}
+.pg-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #f6e1ea}
+.pg-lbl{display:block;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#a06a85}
+.pg-val{font-weight:800;font-size:1.05rem;color:var(--vino)}
+.copy{padding:8px 14px;font-size:.82rem;background:#fff0f7;color:var(--fucsia)}
+ol{margin:0;padding-left:20px;font-weight:700;line-height:1.6}
+.nota{font-size:.8rem;color:#a06a85;font-weight:700}
+.ok{background:#e8f8ee;color:#1d6b3a;border-radius:14px;padding:12px 14px;font-weight:800}
+.aviso{background:#fff7e0;color:#7a5200;border-radius:14px;padding:10px 12px;font-weight:700;font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="logo"><small>CANDY VARELA</small><h1>🎁 Club Candy Box</h1><div style="font-weight:700;margin-top:4px">Pagá tu cuota del mes</div></div>
+
+  <div class="card" id="paso1">
+    <label>Tu WhatsApp<input id="tel" type="tel" inputmode="tel" placeholder="Ej: 11 2345-6789" autocomplete="tel"></label>
+    <button id="bBuscar">Ver mi cuota</button>
+    <div class="err" id="err" hidden></div>
+  </div>
+
+  <div id="paso2" hidden>
+    <div class="card">
+      <div class="hola" id="hola"></div>
+      <div><span class="plan" id="plan"></span></div>
+      <div class="monto" id="monto"></div>
+      <div class="ok" id="yaPago" hidden>✅ Tu cuota de este mes ya está confirmada. ¡Gracias! 💖</div>
+      <div class="aviso" id="yaAviso" hidden>Ya nos avisaste que transferiste. Si todavía no mandaste el comprobante, mandalo con el botón verde.</div>
+    </div>
+
+    <div class="card" id="datos">
+      <div style="font-weight:800">💸 Transferí a esta cuenta</div>
+      <div class="pg-row" style="border-top:0"><div><span class="pg-lbl">Alias</span><span class="pg-val">candyvarela1</span></div><button class="copy" id="bCopy">Copiar</button></div>
+      <div class="pg-row"><div><span class="pg-lbl">Titular</span><span class="pg-val">Sosa Cristian Ezequiel</span></div></div>
+      <div class="pg-row"><div><span class="pg-lbl">Billetera</span><span class="pg-val">Mercado Pago</span></div></div>
+      <ol>
+        <li>Transferí el monto exacto al alias.</li>
+        <li>Sacale captura al comprobante.</li>
+        <li>Tocá el botón verde y mandanos la captura por WhatsApp.</li>
+      </ol>
+      <a class="btn wa" id="bWa" target="_blank" rel="noopener">✅ Ya transferí · Enviar comprobante</a>
+      <div class="nota">El envío es sin cargo en Florencio Varela. Fuera de Varela, el envío se coordina y se abona aparte.</div>
+    </div>
+    <button class="alt" id="bOtro" style="margin-top:4px;width:100%">Usar otro número</button>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const WA='5491176750220';
+const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const pesos=n=>'$'+Number(n).toLocaleString('es-AR');
+let dato=null;
+function mesTxt(m){const [y,mm]=m.split('-');return `${MESES.at(+mm-1)} ${y}`;}
+async function buscar(){
+  $('err').hidden=true;const b=$('bBuscar');b.disabled=true;b.textContent='Buscando…';
+  try{
+    const r=await fetch('/api/candybox',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'cuota',tel:$('tel').value})});
+    const j=await r.json().catch(()=>({}));
+    if(!j.ok) throw new Error(j.error||'No se pudo buscar. Probá de nuevo.');
+    dato=j; try{localStorage.setItem('cbxTel',$('tel').value);}catch(e){}
+    mostrar();
+  }catch(e){$('err').textContent=e.message;$('err').hidden=false;}
+  b.disabled=false;b.textContent='Ver mi cuota';
+}
+function mostrar(){
+  const oro=dato.plan==='oro', planTxt=oro?'Oro':'Plata', mes=mesTxt(dato.mes);
+  $('hola').textContent=dato.nombre?`¡Hola ${dato.nombre}! 👋`:'¡Hola! 👋';
+  $('plan').className='plan '+dato.plan; $('plan').textContent=oro?'🥇 Miembro Oro':'🥈 Miembro Plata';
+  $('monto').innerHTML=`${pesos(dato.monto)}<small>Cuota de ${mes}</small>`;
+  const confirmado=dato.estado==='confirmado';
+  $('yaPago').hidden=!confirmado; $('datos').hidden=confirmado; $('yaAviso').hidden=dato.estado!=='avisado';
+  const txt=`¡Hola! Soy ${dato.nombre||'miembro'} del Club Candy Box ${planTxt} 🎁\nYa transferí la cuota de ${mes}: *${pesos(dato.monto)}* al alias *candyvarela1*.\nTe adjunto el comprobante 👇`;
+  $('bWa').href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
+  $('paso1').hidden=true;$('paso2').hidden=false;
+}
+$('bBuscar').onclick=buscar;
+$('tel').addEventListener('keydown',e=>{if(e.key==='Enter')buscar();});
+$('bWa').onclick=()=>{ if(!dato) return; try{fetch('/api/candybox',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'avise',tel:dato.tel})});}catch(e){} dato.estado='avisado'; setTimeout(()=>{$('yaAviso').hidden=false;},800); };
+$('bCopy').onclick=async()=>{const b=$('bCopy');try{await navigator.clipboard.writeText('candyvarela1');}catch(e){const t=document.createElement('textarea');t.value='candyvarela1';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1600);};
+$('bOtro').onclick=()=>{dato=null;$('paso2').hidden=true;$('paso1').hidden=false;$('tel').value='';$('tel').focus();};
+try{const t=new URLSearchParams(location.search).get('tel')||localStorage.getItem('cbxTel');if(t){$('tel').value=t;}}catch(e){}
+</script>
+</body>
+</html>

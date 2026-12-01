@@ -9,6 +9,22 @@ const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TO
 // 16 de noviembre de 2026, 17:00 hora Argentina (= 20:00 UTC)
 const APERTURA = Date.UTC(2026, 10, 16, 20, 0, 0);
 const CUPOS = { plata: 5, oro: 5 };
+const PRECIOS = { plata: 20000, oro: 30000 }; // cuota mensual
+
+// Mes actual en Argentina, "2026-12"
+function mesAR() {
+  return new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 7);
+}
+async function miembros() {
+  return ((await redis('LRANGE', 'candybox:lista', 0, -1)) || []).map((s) => JSON.parse(s));
+}
+async function pagosDelMes(mes, tels) {
+  if (!tels.length) return {};
+  const vals = (await redis('MGET', ...tels.map((t) => `candybox:pago:${mes}:${t}`))) || [];
+  const o = {};
+  tels.forEach((t, i) => { if (vals[i]) o[t] = JSON.parse(vals[i]); });
+  return o;
+}
 
 async function redis(...cmd) {
   const r = await fetch(URL_, {
@@ -106,8 +122,45 @@ export default async function handler(req, res) {
 
       case 'lista': {
         if (!esAdmin(b)) return res.status(401).json({ ok: false, error: 'Usuario o contraseña incorrectos' });
-        const [arr, esp] = await Promise.all([redis('LRANGE', 'candybox:lista', 0, -1), redis('LRANGE', 'candybox:espera', 0, -1)]);
-        return res.json({ ok: true, lista: (arr || []).map((s) => JSON.parse(s)), espera: (esp || []).map((s) => JSON.parse(s)), quedan: await quedan(), cupos: CUPOS });
+        const [lista, esp] = await Promise.all([miembros(), redis('LRANGE', 'candybox:espera', 0, -1)]);
+        const mes = mesAR();
+        const pagos = await pagosDelMes(mes, lista.map((c) => c.tel).filter(Boolean));
+        return res.json({ ok: true, lista, espera: (esp || []).map((s) => JSON.parse(s)), quedan: await quedan(), cupos: CUPOS, mes, pagos, precios: PRECIOS });
+      }
+
+      case 'cuota': {
+        // Un miembro busca su cuota del mes con su WhatsApp.
+        if (await limite(`candybox:rlc:${ip}`, 30, 600)) return res.status(429).json({ ok: false, error: 'Demasiados intentos. Probá en unos minutos.' });
+        const tel = normTel(b.tel);
+        if (!tel) return res.status(400).json({ ok: false, error: 'Poné tu WhatsApp completo con código de área.' });
+        const plan = await redis('GET', `candybox:tel:${tel}`);
+        if (!plan) return res.status(404).json({ ok: false, error: 'No encontramos ese número entre los miembros del Club Candy Box. Escribinos por WhatsApp y lo vemos.' });
+        const m = (await miembros()).find((c) => c.tel === tel);
+        const mes = mesAR();
+        const pago = (await pagosDelMes(mes, [tel]))[tel] || null;
+        return res.json({ ok: true, tel, plan, monto: PRECIOS[plan] || 0, mes, nombre: m ? m.nombre.split(/\s+/)[0] : '', estado: pago ? pago.estado : '' });
+      }
+
+      case 'avise': {
+        // El miembro avisa que transfirió (después manda el comprobante por WhatsApp).
+        if (await limite(`candybox:rlc:${ip}`, 30, 600)) return res.status(429).json({ ok: false, error: 'Demasiados intentos. Probá en unos minutos.' });
+        const tel = normTel(b.tel);
+        if (!tel || !(await redis('GET', `candybox:tel:${tel}`))) return res.status(404).json({ ok: false, error: 'Número no encontrado.' });
+        const k = `candybox:pago:${mesAR()}:${tel}`;
+        const act = await redis('GET', k);
+        if (!act || JSON.parse(act).estado !== 'confirmado') await redis('SET', k, JSON.stringify({ estado: 'avisado', fecha: Date.now() }));
+        return res.json({ ok: true });
+      }
+
+      case 'confirmar': {
+        // El admin confirma (o deshace) el pago del mes de un miembro.
+        if (!esAdmin(b)) return res.status(401).json({ ok: false, error: 'Usuario o contraseña incorrectos' });
+        const tel = normTel(b.tel);
+        if (!tel) return res.status(400).json({ ok: false, error: 'Número inválido.' });
+        const k = `candybox:pago:${mesAR()}:${tel}`;
+        if (b.deshacer) await redis('DEL', k);
+        else await redis('SET', k, JSON.stringify({ estado: 'confirmado', fecha: Date.now() }));
+        return res.json({ ok: true });
       }
 
       default:

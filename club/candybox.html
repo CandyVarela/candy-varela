@@ -33,6 +33,13 @@ h2{font-family:'Baloo 2',cursive;font-weight:800;color:var(--vino);font-size:1.2
 .modal img{width:100%;border-radius:14px}
 .modal small{text-align:center;font-size:.78rem}
 .modal .alt{background:#fff;color:var(--fucsia);border:2px solid #f3c4da}
+.row{flex-wrap:wrap}
+.acc{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pago{font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:50px;white-space:nowrap}
+.pago.debe{background:#ffeef0;color:#b3261e}.pago.avisado{background:#fff7e0;color:#7a5200}.pago.confirmado{background:#e8f8ee;color:#1d6b3a}
+.cf{white-space:nowrap;border-radius:50px;padding:7px 12px;font-size:.8rem;box-shadow:none}
+.cf.undo{background:#fff;color:#a06a85;border:1px solid #f3d6e3}
+a.cobrar{background:#fff0f7;color:var(--fucsia)}
 </style>
 </head>
 <body>
@@ -45,7 +52,8 @@ h2{font-family:'Baloo 2',cursive;font-weight:800;color:var(--vino);font-size:1.2
     <div class="err" id="err" hidden></div>
   </div>
   <div id="app" class="app" hidden>
-    <div class="stats"><div><b id="qPlata">–</b>Plata libres</div><div><b id="qOro">–</b>Oro libres</div><div><b id="nTotal">–</b>Anotados</div></div>
+    <div class="stats"><div><b id="qPlata">–</b>Plata libres</div><div><b id="qOro">–</b>Oro libres</div><div><b id="nTotal">–</b>Anotados</div><div><b id="nPagos">–</b><span id="lPagos">Pagaron</span></div></div>
+    <div class="card" style="gap:6px"><strong>💸 Link de pago de cuotas</strong><small style="font-size:.8rem">candyvarela.com.ar/club/cuota.html · cada miembro pone su WhatsApp, ve su monto, transfiere y te manda el comprobante.</small></div>
     <div class="card" id="lista"></div>
     <h2>🔔 Lista de espera <span id="nEsp"></span></h2>
     <div class="card" id="espera"></div>
@@ -70,11 +78,20 @@ async function cargar(){
   const j=await r.json().catch(()=>({}));
   if(!j.ok) throw new Error(j.error||'No se pudo cargar.');
   miembros=j.lista;
+  const pagos=j.pagos||{}, MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const mesNom=j.mes?MESES.at(+j.mes.slice(5,7)-1):'este mes';
+  $('nPagos').textContent=`${Object.values(pagos).filter(x=>x.estado==='confirmado').length}/${j.lista.filter(c=>c.tel).length}`;
+  $('lPagos').textContent='Pagaron '+mesNom;
   $('qPlata').textContent=j.quedan.plata; $('qOro').textContent=j.quedan.oro; $('nTotal').textContent=j.lista.length;
   $('lista').innerHTML=j.lista.length?j.lista.map(c=>{
     const f=new Date(c.fecha).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
     const txt=encodeURIComponent(`¡Hola ${c.nombre.split(' ')[0]}! Te escribimos de Candy Varela 🍬 Reservaste tu lugar en Club Candy Box ${c.plan==='oro'?'Oro':'Plata'}.`);
-    return `<div class="row"><div><strong>${esc(c.nombre)}</strong><small>${c.tel||'sin número'} · ${f}</small></div><span class="pill ${c.plan}">${c.plan==='oro'?'🥇 Oro':'🥈 Plata'}</span><button class="tj" data-i="${miembros.indexOf(c)}">🪪 Tarjeta</button>${c.tel?`<a class="wa" target="_blank" href="https://wa.me/549${c.tel}?text=${txt}">WhatsApp</a>`:''}</div>`;
+    const pg=c.tel?(pagos[c.tel]||{}).estado||'':'';
+    const pgTxt={'':'⏳ Debe',avisado:'💸 Avisó pago',confirmado:'✅ Pagó'}[pg];
+    const monto=(j.precios||{})[c.plan]||0;
+    const cobro=encodeURIComponent(`¡Hola ${c.nombre.split(' ')[0]}! 🎁 Ya podés pagar la cuota de ${mesNom} del Club Candy Box ${c.plan==='oro'?'Oro':'Plata'}: $${monto.toLocaleString('es-AR')}.\nPagala acá 👉 https://candyvarela.com.ar/club/cuota.html?tel=${c.tel}\nAl terminar te abre WhatsApp para mandarnos el comprobante 💖`);
+    const btnPago=!c.tel?'':pg==='confirmado'?`<button class="cf undo" data-tel="${c.tel}" data-undo="1">Deshacer</button>`:`<button class="cf" data-tel="${c.tel}">Confirmar pago</button>`;
+    return `<div class="row"><div><strong>${esc(c.nombre)}</strong><small>${c.tel||'sin número'} · ${f}</small></div><div class="acc"><span class="pill ${c.plan}">${c.plan==='oro'?'🥇 Oro':'🥈 Plata'}</span>${c.tel?`<span class="pago ${pg||'debe'}">${pgTxt}</span>`:''}${btnPago}<button class="tj" data-i="${miembros.indexOf(c)}">🪪 Tarjeta</button>${c.tel?`<a class="wa cobrar" target="_blank" href="https://wa.me/549${c.tel}?text=${cobro}">💸 Cobrar</a><a class="wa" target="_blank" href="https://wa.me/549${c.tel}?text=${txt}">WhatsApp</a>`:''}</div></div>`;
   }).join(''):'<div>Todavía no hay anotados.</div>';
   const esp=j.espera||[]; $('nEsp').textContent=`(${esp.length})`;
   $('espera').innerHTML=esp.length?esp.map(c=>{
@@ -114,6 +131,10 @@ async function tarjeta(i){
   m.querySelector('#tShare').onclick=async()=>{try{const b=await (await fetch(url)).blob(),f=new File([b],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else m.querySelector('#tDl').click();}catch(e){}};
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.tj');if(b)tarjeta(+b.dataset.i);});
+document.addEventListener('click',async e=>{const b=e.target.closest('.cf');if(!b)return;b.disabled=true;b.textContent='…';
+  try{const r=await fetch('/api/candybox',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'confirmar',...cred,tel:b.dataset.tel,deshacer:!!b.dataset.undo})});
+    const j=await r.json().catch(()=>({}));if(!j.ok)throw new Error(j.error||'No se pudo guardar.');await cargar();
+  }catch(err){b.disabled=false;b.textContent=err.message;}});
 function entrar(){ $('err').hidden=true; cargar().then(()=>{try{localStorage.setItem('clubAdmin',JSON.stringify(cred));}catch(e){}}).catch(e=>{$('err').textContent=e.message;$('err').hidden=false;$('app').hidden=true;$('login').hidden=false;}); }
 $('bLogin').onclick=()=>{cred={usuario:$('u').value.trim(),password:$('p').value};entrar();};
 $('bAct').onclick=entrar;
