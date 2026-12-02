@@ -103,7 +103,8 @@ async function cargar(){
 }
 let miembros=[];
 function domHtml(d){
-  if(!d) return '<small style="color:#c0587f">📍 Sin domicilio cargado</small>';
+  if(!d) return '<small style="color:#c0587f">📦 Todavía no eligió cómo recibir la box</small>';
+  if(d.entrega==='local') return '<small>🏪 <b>Retira en el local</b></small>';
   const linea=[d.calle+(d.depto?' '+d.depto:''),d.entre?'entre '+d.entre:'',d.localidad].filter(Boolean).join(', ');
   const q=encodeURIComponent([d.calle,d.localidad,'Buenos Aires'].join(', '));
   return `<small>📍 <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" style="color:var(--fucsia)">${esc(linea)}</a>${d.notas?' · '+esc(d.notas):''}</small>`;

@@ -155,7 +155,13 @@ export default async function handler(req, res) {
         if (await limite(`candybox:rlc:${ip}`, 30, 600)) return res.status(429).json({ ok: false, error: 'Demasiados intentos. Probá en unos minutos.' });
         const tel = normTel(b.tel);
         if (!tel || !(await redis('GET', `candybox:tel:${tel}`))) return res.status(404).json({ ok: false, error: 'Número no encontrado.' });
+        if (b.entrega === 'local') {
+          const d = { entrega: 'local', fecha: Date.now() };
+          await redis('SET', `candybox:dom:${tel}`, JSON.stringify(d));
+          return res.json({ ok: true, domicilio: d });
+        }
         const d = {
+          entrega: 'domicilio',
           calle: limpio(b.calle).slice(0, 120),
           depto: limpio(b.depto).slice(0, 40),
           entre: limpio(b.entre).slice(0, 120),

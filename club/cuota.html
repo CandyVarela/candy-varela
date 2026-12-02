@@ -35,6 +35,11 @@ ol{margin:0;padding-left:20px;font-weight:700;line-height:1.6}
 .nota{font-size:.8rem;color:#a06a85;font-weight:700}
 .ok{background:#e8f8ee;color:#1d6b3a;border-radius:14px;padding:12px 14px;font-weight:800}
 textarea,select{font:inherit;width:100%;padding:12px 14px;border:2px solid #f3c4da;border-radius:12px;color:var(--vino);background:var(--bg)}
+.ent{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ent button{background:#fff;color:var(--vino);border:2px solid #f3c4da;border-radius:14px;padding:12px 8px;font-size:.92rem;line-height:1.25}
+.ent button.on{background:#fff0f7;border-color:var(--fucsia);color:var(--fucsia)}
+.ent small{display:block;font-weight:700;font-size:.72rem;color:#a06a85;margin-top:2px}
+.local{background:#fff7fb;border-radius:12px;padding:10px 12px;font-weight:700;font-size:.9rem;line-height:1.45}
 .dom-ok{background:#e8f8ee;color:#1d6b3a;border-radius:12px;padding:10px 12px;font-weight:700;font-size:.88rem}
 .aviso{background:#fff7e0;color:#7a5200;border-radius:14px;padding:10px 12px;font-weight:700;font-size:.88rem}
 </style>
@@ -71,17 +76,21 @@ textarea,select{font:inherit;width:100%;padding:12px 14px;border:2px solid #f3c4
     </div>
 
     <div class="card" id="dom">
-      <div style="font-weight:800">📍 ¿Dónde te llevamos la box?</div>
+      <div style="font-weight:800">📦 ¿Cómo querés recibir tu box?</div>
+      <div class="ent"><button type="button" id="eLocal">🏪 Retiro en el local<small>Sin costo</small></button><button type="button" id="eDom">🛵 Envío a domicilio<small>Gratis en F. Varela</small></button></div>
       <div class="dom-ok" id="domOk" hidden></div>
+      <div class="local" id="localInfo" hidden>🏪 Retirala en <b>Candy Varela</b>, Bartolomé Mitre 124, Florencio Varela. Te avisamos por WhatsApp cuando tu box esté lista.</div>
+      <div id="domCampos" hidden style="display:flex;flex-direction:column;gap:12px">
       <label>Calle y número<input id="dCalle" autocomplete="street-address" placeholder="Ej: Av. San Martín 1234"></label>
       <label>Piso / depto (opcional)<input id="dDepto" placeholder="Ej: 2° B"></label>
       <label>Entre calles<input id="dEntre" placeholder="Ej: Mitre y Belgrano"></label>
       <label>Localidad<input id="dLoc" list="locs" autocomplete="address-level2" placeholder="Ej: Florencio Varela"></label>
       <datalist id="locs"><option value="Florencio Varela"><option value="Bosques"><option value="Zeballos"><option value="Villa Vatteone"><option value="Ingeniero Allan"><option value="La Capilla"><option value="Berazategui"><option value="Quilmes"></datalist>
       <label>Indicaciones (opcional)<textarea id="dNotas" rows="2" placeholder="Ej: casa con portón negro, tocar timbre"></textarea></label>
-      <button class="alt" id="bDom" style="width:100%">Guardar domicilio</button>
-      <div class="err" id="dErr" hidden></div>
       <div class="nota">El envío es sin cargo en Florencio Varela. Fuera de Varela, el envío se coordina y se abona aparte.</div>
+      </div>
+      <button class="alt" id="bDom" style="width:100%" hidden>Guardar</button>
+      <div class="err" id="dErr" hidden></div>
     </div>
 
     <div class="card" id="fin">
@@ -118,15 +127,17 @@ function mostrar(){
   $('yaPago').hidden=!confirmado; $('datos').hidden=confirmado; $('fin').hidden=confirmado; $('yaAviso').hidden=dato.estado!=='avisado';
   const d=dato.domicilio||{};
   $('dCalle').value=d.calle||''; $('dDepto').value=d.depto||''; $('dEntre').value=d.entre||''; $('dLoc').value=d.localidad||''; $('dNotas').value=d.notas||'';
-  pintarDom(); armarWa();
+  entrega=d.entrega||(d.calle?'domicilio':''); pintarEnt(); pintarDom(); armarWa();
   $('paso1').hidden=true;$('paso2').hidden=false;
 }
-function domForm(){return {calle:$('dCalle').value.trim(),depto:$('dDepto').value.trim(),entre:$('dEntre').value.trim(),localidad:$('dLoc').value.trim(),notas:$('dNotas').value.trim()};}
-function domTxt(d){return [d.calle+(d.depto?' '+d.depto:''),d.entre?'entre '+d.entre:'',d.localidad].filter(Boolean).join(', ');}
-function pintarDom(){const d=dato.domicilio;$('domOk').hidden=!d;if(d)$('domOk').textContent='✅ Domicilio guardado: '+domTxt(d)+'. Si cambió, editalo y guardá de nuevo.';$('bDom').textContent=d?'Actualizar domicilio':'Guardar domicilio';}
+let entrega='';
+function pintarEnt(){$('eLocal').classList.toggle('on',entrega==='local');$('eDom').classList.toggle('on',entrega==='domicilio');$('localInfo').hidden=entrega!=='local';const dc=$('domCampos');dc.hidden=entrega!=='domicilio';dc.style.display=entrega==='domicilio'?'flex':'none';$('bDom').hidden=!entrega;}
+function domForm(){return {entrega,calle:$('dCalle').value.trim(),depto:$('dDepto').value.trim(),entre:$('dEntre').value.trim(),localidad:$('dLoc').value.trim(),notas:$('dNotas').value.trim()};}
+function domTxt(d){if(d.entrega==='local')return 'Retiro en el local';return [d.calle+(d.depto?' '+d.depto:''),d.entre?'entre '+d.entre:'',d.localidad].filter(Boolean).join(', ');}
+function pintarDom(){const d=dato.domicilio;$('domOk').hidden=!d;if(d)$('domOk').textContent=d.entrega==='local'?'✅ Elegiste retirar tu box en el local.':'✅ Domicilio guardado: '+domTxt(d)+'. Si cambió, editalo y guardá de nuevo.';$('bDom').textContent=entrega==='local'?'Confirmar retiro en el local':(d&&d.entrega!=='local'?'Actualizar domicilio':'Guardar domicilio');}
 function armarWa(){
   const planTxt=dato.plan==='oro'?'Oro':'Plata', mes=mesTxt(dato.mes), f=domForm();
-  const dom=f.calle&&f.localidad?`\n📍 Envío a: ${domTxt(f)}${f.notas?' ('+f.notas+')':''}`:'';
+  const dom=entrega==='local'?'\n🏪 La retiro en el local.':(entrega==='domicilio'&&f.calle&&f.localidad?`\n📍 Envío a: ${domTxt(f)}${f.notas?' ('+f.notas+')':''}`:'');
   const txt=`¡Hola! Soy ${dato.nombre||'miembro'} del Club Candy Box ${planTxt} 🎁\nYa transferí la cuota de ${mes}: *${pesos(dato.monto)}* al alias *candyvarela1*.${dom}\nTe adjunto el comprobante 👇`;
   $('bWa').href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
 }
@@ -143,9 +154,11 @@ async function guardarDom(silencioso){
 }
 ['dCalle','dDepto','dEntre','dLoc','dNotas'].forEach(id=>$(id).addEventListener('input',()=>{if(dato)armarWa();}));
 $('bDom').onclick=()=>guardarDom(false);
+$('eLocal').onclick=()=>{entrega='local';pintarEnt();pintarDom();armarWa();};
+$('eDom').onclick=()=>{entrega='domicilio';pintarEnt();pintarDom();armarWa();};
 $('bBuscar').onclick=buscar;
 $('tel').addEventListener('keydown',e=>{if(e.key==='Enter')buscar();});
-$('bWa').onclick=()=>{ if(!dato) return; const f=domForm(); if(f.calle&&f.localidad&&domTxt(f)+f.notas!==(dato.domicilio?domTxt(dato.domicilio)+dato.domicilio.notas:'')) guardarDom(true); try{fetch('/api/candybox',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'avise',tel:dato.tel})});}catch(e){} dato.estado='avisado'; setTimeout(()=>{$('yaAviso').hidden=false;},800); };
+$('bWa').onclick=()=>{ if(!dato) return; const f=domForm(); const prev=dato.domicilio?domTxt(dato.domicilio)+(dato.domicilio.notas||''):''; if((entrega==='local'||(entrega==='domicilio'&&f.calle&&f.localidad))&&domTxt(f)+(entrega==='local'?'':f.notas)!==prev) guardarDom(true); try{fetch('/api/candybox',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'avise',tel:dato.tel})});}catch(e){} dato.estado='avisado'; setTimeout(()=>{$('yaAviso').hidden=false;},800); };
 $('bCopy').onclick=async()=>{const b=$('bCopy');try{await navigator.clipboard.writeText('candyvarela1');}catch(e){const t=document.createElement('textarea');t.value='candyvarela1';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1600);};
 $('bOtro').onclick=()=>{dato=null;$('paso2').hidden=true;$('paso1').hidden=false;$('tel').value='';$('tel').focus();};
 try{const t=new URLSearchParams(location.search).get('tel')||localStorage.getItem('cbxTel');if(t){$('tel').value=t;}}catch(e){}
