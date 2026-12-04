@@ -56,6 +56,17 @@ function normTel(t) {
   if (d.startsWith('0')) d = d.slice(1);
   return d.length >= 8 && d.length <= 13 ? d : null;
 }
+// Busca al miembro aunque haya escrito el número distinto (con 15, sin código de área, etc.):
+// primero exacto y, si no, compara los últimos 8 dígitos.
+async function resolverTel(t) {
+  const tel = normTel(t);
+  if (!tel) return null;
+  if (await redis('GET', `candybox:tel:${tel}`)) return tel;
+  const fin = tel.slice(-8);
+  const cand = [...new Set((await miembros()).map((c) => c.tel).filter((x) => x && x.slice(-8) === fin))];
+  if (cand.length === 1 && (await redis('GET', `candybox:tel:${cand[0]}`))) return cand[0];
+  return tel;
+}
 const esAdmin = (b) =>
   !!limpio(process.env.ADMIN_PASSWORD) &&
   limpio(b.usuario).toLowerCase() === limpio(process.env.ADMIN_USER).toLowerCase() &&
@@ -139,7 +150,7 @@ export default async function handler(req, res) {
       case 'cuota': {
         // Un miembro busca su cuota del mes con su WhatsApp.
         if (await limite(`candybox:rlc:${ip}`, 30, 600)) return res.status(429).json({ ok: false, error: 'Demasiados intentos. Probá en unos minutos.' });
-        const tel = normTel(b.tel);
+        const tel = await resolverTel(b.tel);
         if (!tel) return res.status(400).json({ ok: false, error: 'Poné tu WhatsApp completo con código de área.' });
         const plan = await redis('GET', `candybox:tel:${tel}`);
         if (!plan) return res.status(404).json({ ok: false, error: 'No encontramos ese número entre los miembros del Club Candy Box. Escribinos por WhatsApp y lo vemos.' });
@@ -153,7 +164,7 @@ export default async function handler(req, res) {
       case 'domicilio': {
         // El miembro deja (o actualiza) el domicilio donde recibe la box.
         if (await limite(`candybox:rlc:${ip}`, 30, 600)) return res.status(429).json({ ok: false, error: 'Demasiados intentos. Probá en unos minutos.' });
-        const tel = normTel(b.tel);
+        const tel = await resolverTel(b.tel);
         if (!tel || !(await redis('GET', `candybox:tel:${tel}`))) return res.status(404).json({ ok: false, error: 'Número no encontrado.' });
         if (b.entrega === 'local') {
           const d = { entrega: 'local', fecha: Date.now() };
@@ -178,7 +189,7 @@ export default async function handler(req, res) {
       case 'avise': {
         // El miembro avisa que transfirió (después manda el comprobante por WhatsApp).
         if (await limite(`candybox:rlc:${ip}`, 30, 600)) return res.status(429).json({ ok: false, error: 'Demasiados intentos. Probá en unos minutos.' });
-        const tel = normTel(b.tel);
+        const tel = await resolverTel(b.tel);
         if (!tel || !(await redis('GET', `candybox:tel:${tel}`))) return res.status(404).json({ ok: false, error: 'Número no encontrado.' });
         const k = `candybox:pago:${mesAR()}:${tel}`;
         const act = await redis('GET', k);
