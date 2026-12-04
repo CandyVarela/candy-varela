@@ -3934,14 +3934,14 @@
         var LETRAS='ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
         var GOM=[
           {id:'ositos',n:'🐻 Ositos'},
-          {id:'gusanos',n:'🐛 Gusanitos'},
-          {id:'aros',n:'⭕ Aros'},
-          {id:'corazones',n:'💗 Corazones'},
-          {id:'huevitos',n:'🍳 Huevitos'},
-          {id:'frutillas',n:'🍓 Frutillas'}
+          {id:'moritas',n:'🫐 Moritas'},
+          {id:'frutillas',n:'🍓 Frutillas'},
+          {id:'ladrillitos',n:'🧱 Ladrillitos'},
+          {id:'conitos',n:'🍦 Conitos frutales'},
+          {id:'dientitos',n:'🦷 Dientitos'}
         ];
         var COLORES=['#ff4d6d','#ffb703','#06d6a0','#4cc9f0','#f72585','#ff8c42','#9b5de5','#e63946'];
-        var letra='A', sel={ositos:1,gusanos:1,aros:1}, piezas=[], mask=null;
+        var letra='A', sel={ositos:1,moritas:1,frutillas:1}, piezas=[], mask=null;
         var cv=document.getElementById('armCanvas'); if(!cv) return; var cx=cv.getContext('2d'), W=600;
 
         // selectores
@@ -4013,25 +4013,27 @@
               c.beginPath();c.ellipse(0,8,13,15,0,0,7);c.fill();
               c.beginPath();c.arc(-14,2,5,0,7);c.arc(14,2,5,0,7);c.arc(-8,21,6,0,7);c.arc(8,21,6,0,7);c.fill();
               c.globalAlpha=1;brillo(c,-4,-14,4);brillo(c,-5,4,5);break;
-            case 'gusanos':
-              c.lineCap='round';c.lineWidth=13;c.strokeStyle=p.c;
-              c.beginPath();c.moveTo(-28,0);c.bezierCurveTo(-12,-18,8,18,28,0);c.stroke();
-              c.lineWidth=13;c.strokeStyle=p.c2;c.setLineDash([9,9]);c.stroke();c.setLineDash([]);
-              c.fillStyle='rgba(255,255,255,.8)';for(var i=0;i<7;i++){c.fillRect(rnd(-26,26),rnd(-8,8),2,2);}
+            case 'moritas':
+              c.fillStyle=pick(['#6a0d3b','#3a0ca3','#b5179e','#d00000']);
+              [[0,0],[-8,-6],[8,-6],[-8,6],[8,6],[0,-12],[0,12],[-14,0],[14,0]].forEach(function(q){c.beginPath();c.arc(q[0],q[1],6.5,0,7);c.fill();});
+              c.fillStyle='rgba(255,255,255,.75)';for(var i=0;i<14;i++)c.fillRect(rnd(-16,14),rnd(-16,14),2,2);
               break;
-            case 'aros':
-              c.lineWidth=11;c.strokeStyle=p.c;c.beginPath();c.arc(0,0,15,0,7);c.stroke();
-              c.lineWidth=4;c.strokeStyle=p.c2;c.beginPath();c.arc(0,0,15,0,7);c.stroke();
-              c.fillStyle='rgba(255,255,255,.85)';for(var j=0;j<10;j++){var a=rnd(0,7);c.fillRect(Math.cos(a)*rnd(11,20),Math.sin(a)*rnd(11,20),2,2);}
+            case 'ladrillitos':
+              var cols=[p.c,'#fff6e0',p.c2];
+              for(var f=0;f<3;f++){c.fillStyle=cols[f];c.fillRect(-20,-12+f*8,40,8);}
+              c.strokeRect(-20,-12,40,24);
+              c.fillStyle='rgba(255,255,255,.85)';for(var i2=0;i2<16;i2++)c.fillRect(rnd(-19,17),rnd(-11,10),2,2);
               break;
-            case 'corazones':
-              c.fillStyle=p.c;c.beginPath();c.moveTo(0,16);
-              c.bezierCurveTo(-26,0,-16,-22,0,-9);c.bezierCurveTo(16,-22,26,0,0,16);c.fill();
-              brillo(c,-8,-7,4);break;
-            case 'huevitos':
-              c.fillStyle='#fffaf0';c.beginPath();
-              for(var k=0;k<8;k++){var an=k/8*Math.PI*2, rr=18+((k%2)?-3:3);c.lineTo(Math.cos(an)*rr,Math.sin(an)*rr);}c.closePath();c.fill();c.stroke();
-              c.fillStyle='#ffb703';c.beginPath();c.arc(2,1,9,0,7);c.fill();brillo(c,-1,-2,3);break;
+            case 'conitos':
+              var cc3=[p.c,p.c2,'#fff3b0'];
+              for(var g=0;g<3;g++){c.fillStyle=cc3[g];c.beginPath();var y0=-18+g*12,w0=4+g*6,w1=4+(g+1)*6;
+                c.moveTo(-w0,y0);c.lineTo(w0,y0);c.lineTo(w1,y0+12);c.lineTo(-w1,y0+12);c.closePath();c.fill();}
+              c.fillStyle=p.c;c.beginPath();c.arc(0,-18,4,0,7);c.fill();
+              brillo(c,-3,-6,3);break;
+            case 'dientitos':
+              c.fillStyle='#ff8fab';c.beginPath();c.ellipse(0,4,22,11,0,Math.PI,0,true);c.lineTo(22,4);c.ellipse(0,4,22,7,0,0,Math.PI);c.fill();
+              c.fillStyle='#fffdf7';for(var t=0;t<5;t++){var tx=-16+t*8;c.beginPath();c.moveTo(tx-3.5,0);c.lineTo(tx+3.5,0);c.lineTo(tx+3,-9);c.quadraticCurveTo(tx,-12,tx-3,-9);c.closePath();c.fill();c.stroke();}
+              brillo(c,-10,8,3);break;
             case 'frutillas':
               c.fillStyle='#e63946';c.beginPath();c.moveTo(0,20);c.bezierCurveTo(-22,4,-16,-14,0,-12);c.bezierCurveTo(16,-14,22,4,0,20);c.fill();
               c.fillStyle='#2a9d8f';c.beginPath();c.moveTo(-10,-12);c.lineTo(0,-20);c.lineTo(10,-12);c.lineTo(0,-8);c.fill();
