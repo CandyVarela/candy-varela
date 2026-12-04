@@ -197,6 +197,20 @@ export default async function handler(req, res) {
         return res.json({ ok: true });
       }
 
+      case 'plan': {
+        // El admin pasa a un miembro de Plata a Oro (o al revés).
+        if (!esAdmin(b)) return res.status(401).json({ ok: false, error: 'Usuario o contraseña incorrectos' });
+        const plan = b.plan === 'oro' ? 'oro' : 'plata';
+        const lista = await miembros();
+        const i = parseInt(b.i, 10);
+        const m = lista[i];
+        if (!m || (m.tel || '') !== (b.tel || '')) return res.status(409).json({ ok: false, error: 'La lista cambió, actualizá y probá de nuevo.' });
+        m.plan = plan;
+        await redis('LSET', 'candybox:lista', i, JSON.stringify(m));
+        if (m.tel) await redis('SET', `candybox:tel:${m.tel}`, plan);
+        return res.json({ ok: true });
+      }
+
       case 'confirmar': {
         // El admin confirma (o deshace) el pago del mes de un miembro.
         if (!esAdmin(b)) return res.status(401).json({ ok: false, error: 'Usuario o contraseña incorrectos' });
