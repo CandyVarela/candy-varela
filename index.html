@@ -3890,6 +3890,174 @@
           </div>
         </div>
       </div>
+      <!-- ARMÁ TU LETRA (simulador) -->
+      <style>
+        .armador{background:#fff;border-radius:16px;padding:14px 14px 16px;margin:14px auto 4px;max-width:440px;box-shadow:0 4px 18px rgba(0,0,0,.15);font-family:'Nunito',sans-serif;color:#3f3d38;text-align:center}
+        .armador-tit{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.05rem;color:#e91e8c;margin-bottom:2px}
+        .armador-sub{font-size:.8rem;font-weight:700;color:#8a8580;margin-bottom:10px}
+        .armador-paso{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#b23a72;margin:10px 0 6px;text-align:left}
+        .armador-letras{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+        .armador-letras button{flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:2px solid #f3c4dc;background:#fff;font-family:'Poppins',sans-serif;font-weight:800;font-size:.95rem;color:#3f3d38;cursor:pointer}
+        #armadorLetra .armador-letras button.on{background:#e91e8c!important;border-color:#e91e8c!important;color:#fff!important}
+        .armador-gom{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start}
+        .armador-gom button{border:2px solid #f3c4dc;background:#fff;border-radius:50px;padding:5px 11px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.78rem;color:#3f3d38;cursor:pointer}
+        #armadorLetra .armador-gom button.on{background:#ffe3f2!important;border-color:#e91e8c!important;color:#b0106a!important}
+        #armadorLetra .armador-gom button:not(.on){background:#fff!important;color:#3f3d38!important;border-color:#f3c4dc!important}
+        #armadorLetra .armador-letras button:not(.on){background:#fff!important;color:#3f3d38!important}
+        .armador-lienzo{position:relative;margin:12px auto 6px;width:100%;max-width:300px;aspect-ratio:1/1;border-radius:14px;background:repeating-linear-gradient(45deg,#fff7fb 0 10px,#fff 10px 20px);border:2px dashed #f3c4dc}
+        .armador-lienzo canvas{width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
+        .armador-tip{font-size:.72rem;font-weight:700;color:#a09a94;margin-bottom:10px}
+        .armador-acc{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+        .armador-acc button{border:none;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;padding:9px 16px;cursor:pointer}
+        .armador-mezclar{background:#f4f1ee;color:#3f3d38}
+        .armador-pedir{background:linear-gradient(135deg,#ff5fa8,#ff6b35);color:#fff;box-shadow:0 4px 0 #c2185b}
+        .armador-pedir.agregado{background:#2ecc71;box-shadow:0 4px 0 #1f9d55}
+        .armador-nota{font-size:.68rem;color:#a09a94;margin-top:8px}
+      </style>
+      <div class="armador" id="armadorLetra">
+        <div class="armador-tit">🎨 Armá tu letra</div>
+        <div class="armador-sub">Elegí la letra y las gomitas y mirá cómo quedaría</div>
+        <div class="armador-paso">1 · Tu letra</div>
+        <div class="armador-letras" id="armLetras"></div>
+        <div class="armador-paso">2 · Tus gomitas</div>
+        <div class="armador-gom" id="armGom"></div>
+        <div class="armador-lienzo"><canvas id="armCanvas" width="600" height="600" aria-label="Vista previa de tu letra dulce"></canvas></div>
+        <div class="armador-tip">👆 Tocá la letra para sumar más gomitas</div>
+        <div class="armador-acc">
+          <button class="armador-mezclar" onclick="armMezclar()">🔀 Mezclar</button>
+          <button class="armador-pedir" id="armPedir" onclick="armPedir(this)">🛒 Quiero esta · $8.000</button>
+        </div>
+        <div class="armador-nota">Vista ilustrativa · el armado final puede variar según stock de gomitas</div>
+      </div>
+      <script>
+      (function(){
+        var LETRAS='ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
+        var GOM=[
+          {id:'ositos',n:'🐻 Ositos'},
+          {id:'gusanos',n:'🐛 Gusanitos'},
+          {id:'aros',n:'⭕ Aros'},
+          {id:'corazones',n:'💗 Corazones'},
+          {id:'huevitos',n:'🍳 Huevitos'},
+          {id:'frutillas',n:'🍓 Frutillas'}
+        ];
+        var COLORES=['#ff4d6d','#ffb703','#06d6a0','#4cc9f0','#f72585','#ff8c42','#9b5de5','#e63946'];
+        var letra='A', sel={ositos:1,gusanos:1,aros:1}, piezas=[], mask=null;
+        var cv=document.getElementById('armCanvas'); if(!cv) return; var cx=cv.getContext('2d'), W=600;
+
+        // selectores
+        var cl=document.getElementById('armLetras');
+        LETRAS.forEach(function(L){var b=document.createElement('button');b.textContent=L;if(L===letra)b.className='on';
+          b.onclick=function(){letra=L;[].forEach.call(cl.children,function(x){x.classList.toggle('on',x===b)});armar();};cl.appendChild(b);});
+        var cg=document.getElementById('armGom');
+        GOM.forEach(function(g){var b=document.createElement('button');b.textContent=g.n;if(sel[g.id])b.className='on';
+          b.onclick=function(){ if(sel[g.id]){ if(Object.keys(sel).length===1) return; delete sel[g.id]; } else sel[g.id]=1;
+            b.classList.toggle('on',!!sel[g.id]); armar();};cg.appendChild(b);});
+
+        function rnd(a,b){return a+Math.random()*(b-a)}
+        function pick(a){return a[Math.floor(Math.random()*a.length)]}
+        function fuente(){return '900 540px Poppins, Arial Black, sans-serif'}
+
+        // máscara de la letra (achicada para que las gomitas queden adentro)
+        function hacerMask(){
+          var m=document.createElement('canvas');m.width=m.height=W;var c=m.getContext('2d');
+          c.font=fuente();c.textAlign='center';c.textBaseline='middle';c.fillStyle='#000';c.fillText(letra,W/2,W/2+30);
+          var d=c.getImageData(0,0,W,W).data, ok=new Uint8Array(W*W);
+          for(var i=0;i<W*W;i++) ok[i]=d[i*4+3]>128?1:0;
+          // erosión simple
+          var R=16, er=new Uint8Array(W*W);
+          for(var y=R;y<W-R;y++)for(var x=R;x<W-R;x++){var i2=y*W+x;
+            if(ok[i2]&&ok[i2-R]&&ok[i2+R]&&ok[i2-R*W]&&ok[i2+R*W]&&ok[i2-R*W-R]&&ok[i2+R*W+R]&&ok[i2-R*W+R]&&ok[i2+R*W-R]) er[i2]=1;}
+          mask=er;
+        }
+        function dentro(x,y){x=x|0;y=y|0;return x>=0&&y>=0&&x<W&&y<W&&mask[y*W+x]===1}
+
+        function armar(){
+          hacerMask(); piezas=[];
+          var tipos=Object.keys(sel), paso=36;
+          for(var y=0;y<W;y+=paso)for(var x=0;x<W;x+=paso){
+            var px=x+rnd(-9,9), py=y+rnd(-9,9);
+            if(dentro(px,py)) piezas.push(nueva(pick(tipos),px,py));
+          }
+          // relleno extra para que se vea bien lleno
+          for(var k=0;k<piezas.length*0.35;k++){var px2=rnd(0,W),py2=rnd(0,W);if(dentro(px2,py2))piezas.push(nueva(pick(tipos),px2,py2));}
+          piezas.sort(function(){return Math.random()-.5});
+          dibujar();
+        }
+        function nueva(t,x,y){return {t:t,x:x,y:y,r:rnd(0,Math.PI*2),s:rnd(1.2,1.5),c:pick(COLORES),c2:pick(COLORES)}}
+
+        function dibujar(){
+          cx.clearRect(0,0,W,W);
+          cx.font=fuente();cx.textAlign='center';cx.textBaseline='middle';
+          // caja vacía de la letra
+          cx.save();cx.shadowColor='rgba(178,58,114,.25)';cx.shadowBlur=18;cx.shadowOffsetY=8;
+          cx.fillStyle='#fff';cx.fillText(letra,W/2,W/2+30);cx.restore();
+          cx.lineWidth=10;cx.strokeStyle='#e91e8c';cx.lineJoin='round';cx.strokeText(letra,W/2,W/2+30);
+          // gomitas recortadas a la letra
+          cx.save();cx.beginPath();cx.rect(0,0,W,W);
+          var clip=document.createElement('canvas');clip.width=clip.height=W;var cc=clip.getContext('2d');
+          piezas.forEach(function(p){dib(cc,p)});
+          cc.globalCompositeOperation='destination-in';cc.font=fuente();cc.textAlign='center';cc.textBaseline='middle';cc.fillText(letra,W/2,W/2+30);
+          cx.drawImage(clip,0,0);cx.restore();
+          cx.lineWidth=10;cx.strokeStyle='#e91e8c';cx.strokeText(letra,W/2,W/2+30);
+        }
+
+        function brillo(c,x,y,r){c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.ellipse(x,y,r,r*.55,-.6,0,Math.PI*2);c.fill();}
+        function dib(c,p){
+          c.save();c.translate(p.x,p.y);c.rotate(p.r);c.scale(p.s,p.s);
+          c.strokeStyle='rgba(0,0,0,.12)';c.lineWidth=1.5;
+          switch(p.t){
+            case 'ositos':
+              c.fillStyle=p.c;c.globalAlpha=.92;
+              c.beginPath();c.arc(-9,-19,6,0,7);c.arc(9,-19,6,0,7);c.fill();
+              c.beginPath();c.arc(0,-11,11,0,7);c.fill();
+              c.beginPath();c.ellipse(0,8,13,15,0,0,7);c.fill();
+              c.beginPath();c.arc(-14,2,5,0,7);c.arc(14,2,5,0,7);c.arc(-8,21,6,0,7);c.arc(8,21,6,0,7);c.fill();
+              c.globalAlpha=1;brillo(c,-4,-14,4);brillo(c,-5,4,5);break;
+            case 'gusanos':
+              c.lineCap='round';c.lineWidth=13;c.strokeStyle=p.c;
+              c.beginPath();c.moveTo(-28,0);c.bezierCurveTo(-12,-18,8,18,28,0);c.stroke();
+              c.lineWidth=13;c.strokeStyle=p.c2;c.setLineDash([9,9]);c.stroke();c.setLineDash([]);
+              c.fillStyle='rgba(255,255,255,.8)';for(var i=0;i<7;i++){c.fillRect(rnd(-26,26),rnd(-8,8),2,2);}
+              break;
+            case 'aros':
+              c.lineWidth=11;c.strokeStyle=p.c;c.beginPath();c.arc(0,0,15,0,7);c.stroke();
+              c.lineWidth=4;c.strokeStyle=p.c2;c.beginPath();c.arc(0,0,15,0,7);c.stroke();
+              c.fillStyle='rgba(255,255,255,.85)';for(var j=0;j<10;j++){var a=rnd(0,7);c.fillRect(Math.cos(a)*rnd(11,20),Math.sin(a)*rnd(11,20),2,2);}
+              break;
+            case 'corazones':
+              c.fillStyle=p.c;c.beginPath();c.moveTo(0,16);
+              c.bezierCurveTo(-26,0,-16,-22,0,-9);c.bezierCurveTo(16,-22,26,0,0,16);c.fill();
+              brillo(c,-8,-7,4);break;
+            case 'huevitos':
+              c.fillStyle='#fffaf0';c.beginPath();
+              for(var k=0;k<8;k++){var an=k/8*Math.PI*2, rr=18+((k%2)?-3:3);c.lineTo(Math.cos(an)*rr,Math.sin(an)*rr);}c.closePath();c.fill();c.stroke();
+              c.fillStyle='#ffb703';c.beginPath();c.arc(2,1,9,0,7);c.fill();brillo(c,-1,-2,3);break;
+            case 'frutillas':
+              c.fillStyle='#e63946';c.beginPath();c.moveTo(0,20);c.bezierCurveTo(-22,4,-16,-14,0,-12);c.bezierCurveTo(16,-14,22,4,0,20);c.fill();
+              c.fillStyle='#2a9d8f';c.beginPath();c.moveTo(-10,-12);c.lineTo(0,-20);c.lineTo(10,-12);c.lineTo(0,-8);c.fill();
+              c.fillStyle='#ffe066';for(var m=0;m<6;m++)c.fillRect(rnd(-9,7),rnd(-6,10),2,3);
+              break;
+          }
+          c.restore();
+        }
+
+        cv.addEventListener('click',function(e){
+          var b=cv.getBoundingClientRect(), x=(e.clientX-b.left)/b.width*W, y=(e.clientY-b.top)/b.height*W;
+          for(var i=0;i<4;i++){var px=x+rnd(-18,18),py=y+rnd(-18,18);if(dentro(px,py))piezas.push(nueva(pick(Object.keys(sel)),px,py));}
+          dibujar();
+        });
+
+        window.armMezclar=armar;
+        window.armPedir=function(btn){
+          var nombres=GOM.filter(function(g){return sel[g.id]}).map(function(g){return g.n.replace(/^\S+\s/,'')});
+          agregarKinder(btn,'Letra Dulce Económica · "'+letra+'" ('+nombres.join(', ')+')',8000);
+          setTimeout(function(){btn.textContent='🛒 Quiero esta · $8.000'},1450);
+        };
+
+        var arrancar=function(){armar()};
+        if(document.fonts&&document.fonts.load){document.fonts.load('800 100px Poppins').then(arrancar,arrancar);}else arrancar();
+      })();
+      </script>
       <div class="letras-extra">🎁 ¿Querés sumarle <b>caja</b>, <b>chocolates</b> u <b>otras golosinas</b>? Armala a tu gusto.<br><a href="https://wa.me/5491176750220?text=Hola%20Candy!%20Quiero%20pedir%20presupuesto%20para%20una%20Letra%20Dulce%20personalizada%20%F0%9F%8D%AC" target="_blank" rel="noopener">Consultá por presupuesto 💬</a></div>
       <div class="letras-album">
         <div class="letras-album-title">📸 Nuestros trabajos</div>
