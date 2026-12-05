@@ -440,6 +440,20 @@
   .poke-btn { background:linear-gradient(135deg,#ffcb05,#ffa800); color:#0d2b6b; border:none; border-radius:50px; font-weight:900; font-size:.95rem; padding:12px 22px; cursor:pointer; box-shadow:0 5px 0 #c79a00; transition:transform .15s; }
   .poke-btn:hover { transform:translateY(-2px) scale(1.04); }
   .poke-btn.agregado { background:#2ecc71; color:#fff; box-shadow:0 5px 0 #1f9d55; }
+  .poke-cartas { position:absolute; inset:0; z-index:1; pointer-events:none; }
+  .poke-cartas span { position:absolute; width:46px; height:64px; border-radius:7px; border:3px solid #ffcb05; box-shadow:0 6px 14px rgba(0,0,0,.35);
+    background:linear-gradient(135deg,#ff6ec7,#ffd36e 25%,#6effc3 50%,#6ec8ff 75%,#c86eff); background-size:300% 300%; animation:pokeCarta 4.5s ease-in-out infinite, pokeHolo 2.5s linear infinite; }
+  .poke-cartas span::after { content:"★"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.3rem; text-shadow:0 0 8px rgba(255,255,255,.9); }
+  .poke-cartas span:nth-child(1){ left:4%; top:12%; --r:-18deg; }
+  .poke-cartas span:nth-child(2){ right:5%; top:10%; --r:16deg; animation-delay:1.2s,.4s; width:38px; height:54px; }
+  .poke-cartas span:nth-child(3){ right:9%; bottom:10%; --r:-10deg; animation-delay:2.2s,.9s; }
+  .poke-cartas span:nth-child(4){ left:8%; bottom:12%; --r:12deg; animation-delay:.6s,1.4s; width:34px; height:48px; }
+  .poke-cartas b { position:absolute; font-size:1.6rem; animation:pokeRayo 1.3s ease-in-out infinite; filter:drop-shadow(0 0 8px #ffcb05); }
+  .poke-cartas b:nth-of-type(1){ left:30%; top:8%; } .poke-cartas b:nth-of-type(2){ right:28%; bottom:6%; animation-delay:.65s; font-size:1.3rem; }
+  @keyframes pokeCarta { 0%,100%{ transform:translateY(0) rotate(var(--r)) rotateY(0);} 50%{ transform:translateY(-14px) rotate(calc(var(--r) * -1)) rotateY(180deg);} }
+  @keyframes pokeHolo { 0%{ background-position:0% 50%;} 100%{ background-position:300% 50%;} }
+  @keyframes pokeRayo { 0%,100%{ opacity:.25; transform:scale(.8);} 50%{ opacity:1; transform:scale(1.25) rotate(-8deg);} }
+  @media (max-width:600px){ .poke-cartas span{ width:30px; height:42px; } .poke-cartas span::after{ font-size:.9rem; } .poke-cartas span:nth-child(1){ top:4%; } .poke-cartas span:nth-child(4){ bottom:4%; } }
   @media (max-width:600px) {
     .poke-banner { flex-direction:column; gap:16px; padding:24px 14px 20px; }
     .poke-foto { width:200px; height:200px; }
@@ -1490,6 +1504,7 @@
   <!-- BANNER CARTAS POKÉMON -->
   <div class="poke-banner" id="cartaspokemon" style="margin:0 0 28px;">
     <div class="poke-chispas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="poke-cartas" aria-hidden="true"><span></span><span></span><span></span><span></span><b>⚡</b><b>⚡</b></div>
     <div class="poke-foto">
       <img src="img/productos/pokemon-sobres-banner.jpg" alt="Sobres de cartas Pokémon originales" loading="lazy">
       <div class="poke-sello"><span>¡NUEVO!</span><b>⚡</b></div>
