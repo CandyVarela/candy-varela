@@ -1518,7 +1518,7 @@
       <div class="meu-promo-t">Llevá 2 por <b>$26.000</b></div>
       <div class="meu-promo-p"><s>$30.000</s> → <strong>$26.000</strong> las 2 · ahorrás $4.000</div>
       <div class="meu-prog" id="meuProg"><i style="--c:#ff3fa4"></i><i style="--c:#c6ff00"></i></div>
-      <div class="meu-prog-txt" id="meuProgTxt">Combinalas como quieras · no incluye Lando Norris</div>
+      <div class="meu-prog-txt" id="meuProgTxt">Combinalas como quieras</div>
     </div>
     <div class="meu-grid">
       <div class="meu-card meu-peach" style="--c:#ff9b5e" data-nombre="Monster Europea Juiced Monarch">
@@ -1579,7 +1579,7 @@
     prog.querySelectorAll('i').forEach((el,i)=> el.classList.toggle('on', i < c));
     const txt = document.getElementById('meuProgTxt');
     txt.classList.toggle('ok', packs > 0);
-    txt.textContent = packs > 0 ? `✅ ¡Promo activada! ${packs === 1 ? '2 latas' : packs + ' pares'} a $26.000${n % 2 ? ' · sumá 1 más para otro par' : ''}` : n === 1 ? '🔥 ¡Sumá 1 más y llevás 2 por $26.000!' : 'Combinalas como quieras · no incluye Lando Norris';
+    txt.textContent = packs > 0 ? `✅ ¡Promo activada! ${packs === 1 ? '2 latas' : packs + ' pares'} a $26.000${n % 2 ? ' · sumá 1 más para otro par' : ''}` : n === 1 ? '🔥 ¡Sumá 1 más y llevás 2 por $26.000!' : 'Combinalas como quieras';
   }
   // Auto F1 recorriendo el borde de la Lando
   (function(){
