@@ -407,6 +407,46 @@
   .catalog-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:14px; }
   .cat-card { background:#fff; border-radius:14px; padding:10px; box-shadow:0 2px 10px rgba(0,0,0,0.07); display:flex; flex-direction:column; }
   .cat-card-img { width:100%; aspect-ratio:1/1; object-fit:contain; background:#fff; border-radius:10px; margin-bottom:8px; }
+  /* BANNER CARTAS POKÉMON */
+  .poke-banner { position:relative; max-width:1200px; border-radius:24px; overflow:hidden; scroll-margin-top:120px; isolation:isolate;
+    background:radial-gradient(circle at 20% 30%,#3d7dca 0,transparent 45%),linear-gradient(125deg,#0d2b6b,#2a75bb 40%,#1b4fa0 60%,#0d2b6b); background-size:100% 100%,250% 250%;
+    animation:pokeBg 6s ease-in-out infinite, pokeGlow 2.2s ease-in-out infinite;
+    border:3px solid #ffcb05; display:flex; align-items:center; justify-content:center; gap:40px; padding:22px; }
+  @keyframes pokeBg { 0%,100%{ background-position:0 0,0% 50%;} 50%{ background-position:0 0,100% 50%;} }
+  @keyframes pokeGlow { 0%,100%{ box-shadow:0 0 0 4px #2a75bb,0 10px 30px rgba(255,203,5,0.35);} 50%{ box-shadow:0 0 0 4px #ffcb05,0 10px 46px rgba(255,203,5,0.75);} }
+  .poke-banner::before { content:""; position:absolute; top:0; bottom:0; width:40%; left:-60%; z-index:1; pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,0.4),transparent); transform:skewX(-20deg); animation:vasoShine 3s ease-in-out infinite; }
+  .poke-chispas { position:absolute; inset:0; z-index:0; pointer-events:none; }
+  .poke-chispas i { position:absolute; color:#ffcb05; font-style:normal; font-size:1.1rem; animation:pokeChispa 2.4s ease-in-out infinite; text-shadow:0 0 10px #fff3a0; }
+  .poke-chispas i::before { content:"✦"; }
+  .poke-chispas i:nth-child(1){ left:5%; top:15%; } .poke-chispas i:nth-child(2){ left:18%; top:78%; animation-delay:.6s; font-size:.8rem; }
+  .poke-chispas i:nth-child(3){ left:46%; top:10%; animation-delay:1.2s; } .poke-chispas i:nth-child(4){ left:64%; top:85%; animation-delay:.3s; font-size:.9rem; }
+  .poke-chispas i:nth-child(5){ left:86%; top:18%; animation-delay:1.6s; font-size:1.4rem; } .poke-chispas i:nth-child(6){ left:94%; top:70%; animation-delay:.9s; }
+  @keyframes pokeChispa { 0%,100%{ opacity:.15; transform:scale(.6) rotate(0);} 50%{ opacity:1; transform:scale(1.25) rotate(45deg);} }
+  .poke-foto { position:relative; z-index:2; flex:0 0 auto; width:220px; height:220px; animation:pokeFloat 3s ease-in-out infinite; }
+  .poke-foto img { width:100%; height:100%; object-fit:cover; display:block; border-radius:18px; border:4px solid #ffcb05; box-shadow:0 10px 26px rgba(0,0,0,0.4),0 0 24px rgba(255,203,5,0.45); }
+  @keyframes pokeFloat { 0%,100%{ transform:rotate(3deg) translateY(0);} 50%{ transform:rotate(-2deg) translateY(-8px);} }
+  .poke-sello { position:absolute; top:-14px; left:-14px; width:70px; height:70px; border-radius:50%; background:#e3350d; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:'Poppins',sans-serif; font-weight:900; font-size:.64rem; line-height:1.05; text-align:center; border:3px solid #fff; box-shadow:0 4px 0 #8f1f06,0 6px 14px rgba(0,0,0,.35); transform:rotate(-14deg); animation:pokeSello 1.5s ease-in-out infinite; }
+  .poke-sello b { font-size:1.1rem; }
+  @keyframes pokeSello { 0%,100%{ transform:rotate(-14deg) scale(1);} 50%{ transform:rotate(-6deg) scale(1.12);} }
+  .poke-info { position:relative; z-index:2; color:#fff; text-align:center; }
+  .poke-tag { display:inline-block; background:#ffcb05; color:#0d2b6b; font-family:'Nunito',sans-serif; font-weight:900; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; padding:5px 14px; border-radius:50px; margin-bottom:8px; box-shadow:0 3px 0 #c79a00; }
+  .poke-title { font-family:'Anton','Poppins',sans-serif; font-size:2.7rem; line-height:1; letter-spacing:.03em; text-transform:uppercase; color:#ffcb05; -webkit-text-stroke:2px #0d2b6b; text-shadow:4px 4px 0 #0d2b6b, 0 0 22px rgba(255,203,5,.55); }
+  .poke-sub { font-family:'Nunito',sans-serif; font-weight:800; font-size:.95rem; margin:9px 0 14px; }
+  .poke-sub b { color:#ffcb05; }
+  .poke-row { display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; }
+  .poke-precio { font-family:'Anton','Baloo 2',sans-serif; font-size:2.2rem; color:#0d2b6b; background:#fff; padding:2px 18px; border-radius:14px; box-shadow:0 5px 0 #0a1f4d; transform:rotate(-3deg); animation:vasoPrecio 1.4s ease-in-out infinite; }
+  .poke-btn { background:linear-gradient(135deg,#ffcb05,#ffa800); color:#0d2b6b; border:none; border-radius:50px; font-weight:900; font-size:.95rem; padding:12px 22px; cursor:pointer; box-shadow:0 5px 0 #c79a00; transition:transform .15s; }
+  .poke-btn:hover { transform:translateY(-2px) scale(1.04); }
+  .poke-btn.agregado { background:#2ecc71; color:#fff; box-shadow:0 5px 0 #1f9d55; }
+  @media (max-width:600px) {
+    .poke-banner { flex-direction:column; gap:16px; padding:24px 14px 20px; }
+    .poke-foto { width:200px; height:200px; }
+    .poke-title { font-size:2.15rem; }
+    .poke-sub { font-size:.85rem; margin:6px 0 12px; }
+    .poke-precio { font-size:1.9rem; }
+  }
   /* MINI BANNER VASO COCA-COLA */
   .vaso-banner { position:relative; max-width:1200px; border-radius:24px; overflow:hidden; scroll-margin-top:120px; isolation:isolate;
     background:linear-gradient(120deg,#8e0a12,#e41e2b 30%,#ff3b3b 50%,#e41e2b 70%,#8e0a12); background-size:250% 250%;
@@ -1447,6 +1487,21 @@
 </aside>
 <main>
 
+  <!-- BANNER CARTAS POKÉMON -->
+  <div class="poke-banner" id="cartaspokemon" style="margin:0 0 28px;">
+    <div class="poke-chispas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="poke-foto">
+      <img src="img/productos/pokemon-sobres-banner.jpg" alt="Sobres de cartas Pokémon originales" loading="lazy">
+      <div class="poke-sello"><span>¡NUEVO!</span><b>⚡</b></div>
+    </div>
+    <div class="poke-info">
+      <span class="poke-tag">🃏 100% originales</span>
+      <div class="poke-title">Cartas Pokémon</div>
+      <div class="poke-sub">Sobres de cartas <b>originales</b> ✨ ¿Te tocará una brillante?</div>
+      <div class="poke-row"><span class="poke-precio">$1.500</span><button class="poke-btn" onclick="agregarKinder(this,'Sobre Cartas Pokémon Originales',1500);setTimeout(()=>{this.textContent='⚡ ¡Lo quiero!'},1450)">⚡ ¡Lo quiero!</button></div>
+    </div>
+  </div>
+
   <!-- MINI BANNER VASO COCA-COLA -->
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
   <div class="vaso-banner" id="vasococa" style="margin:0 0 28px;">
@@ -2293,6 +2348,11 @@
         <img class="cat-card-img img-agotado" src="img/productos/coca-cola-cherry-float.jpg" alt="Coca-Cola Cherry Float" loading="lazy" style="opacity:0.45;filter:grayscale(1);">
         <div class="cat-card-nombre">Coca-Cola Cherry Float 🆕</div>
         <div class="cat-card-row"><span class="cat-card-precio" style="color:#aaa;">$7.500</span><button class="cat-card-btn btn-agotado" disabled>Agotado</button></div>
+      </div>
+      <div class="cat-card" data-cat="novedades">
+        <img class="cat-card-img" src="img/productos/pokemon-sobres.jpg" alt="Sobre Cartas Pokémon Originales" loading="lazy">
+        <div class="cat-card-nombre">Sobre Cartas Pokémon Originales 🆕</div>
+        <div class="cat-card-row"><span class="cat-card-precio">$1.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'Sobre Cartas Pokémon Originales',1500)">+ Agregar</button></div>
       </div>
       <div class="cat-card" data-cat="novedades">
         <img class="cat-card-img" src="img/productos/tang-mision-extraterrestre.jpg" alt="Tang Misión Extraterrestre (1 caja + 1 vaso)" loading="lazy">
