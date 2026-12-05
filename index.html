@@ -1500,6 +1500,7 @@
   .meu-add{margin-top:6px;width:100%;background:var(--c);color:#07060c;border:none;border-radius:50px;font-weight:900;font-size:.78rem;padding:8px 0;cursor:pointer;box-shadow:0 0 10px var(--c)}
   .meu-add.ok{background:#fff}
   .meu-lando{border-style:dashed;z-index:1}
+  .meu-nopromo{color:#bdb6cf;font-family:'Nunito',sans-serif;font-weight:700;font-size:.66rem;margin-bottom:2px}
   .meu-pista{position:absolute;inset:5px;border:1.5px dashed rgba(198,255,0,.3);border-radius:12px;pointer-events:none}
   .meu-auto{position:absolute;left:0;top:0;width:30px;height:13px;margin:-6.5px 0 0 -15px;pointer-events:none;z-index:4;will-change:transform;filter:drop-shadow(0 0 4px rgba(198,255,0,.8))}
   .meu-auto svg{width:100%;height:100%;display:block}
@@ -1514,11 +1515,10 @@
       <p class="meu-sub">Sabores que no llegan a Argentina · stock limitado ⚡</p>
     </div>
     <div class="meu-promo">
-      <div class="meu-promo-t">Llevando 4, la 5ª sale <b>50% OFF</b></div>
-      <div class="meu-promo-p"><s>$75.000</s> → <strong>$67.500</strong> las 5 · ahorrás $7.500</div>
-      <div class="meu-prog" id="meuProg"><i style="--c:#ff9b5e"></i><i style="--c:#c6ff00"></i><i style="--c:#ff3fa4"></i><i style="--c:#ff2b3a"></i><i style="--c:#ffffff"></i></div>
-      <div class="meu-prog-txt" id="meuProgTxt">Combiná los sabores que quieras · al sumar la 5ª el descuento se aplica solo</div>
-      <button class="meu-pack" onclick="agregarPackMeu(this)">🛒 Agregar 1 de cada (4) · $60.000</button>
+      <div class="meu-promo-t">Llevá 2 por <b>$26.000</b></div>
+      <div class="meu-promo-p"><s>$30.000</s> → <strong>$26.000</strong> las 2 · ahorrás $4.000</div>
+      <div class="meu-prog" id="meuProg"><i style="--c:#ff3fa4"></i><i style="--c:#c6ff00"></i></div>
+      <div class="meu-prog-txt" id="meuProgTxt">Combinalas como quieras · no incluye Lando Norris</div>
     </div>
     <div class="meu-grid">
       <div class="meu-card meu-peach" style="--c:#ff9b5e" data-nombre="Monster Europea Juiced Monarch">
@@ -1530,6 +1530,7 @@
       <div class="meu-card meu-lando" style="--c:#c6ff00" data-nombre="Monster Europea Lando Norris Zero Sugar"><div class="meu-auto" aria-hidden="true"><svg viewBox="0 0 46 20"><rect x="9" y="0" width="8" height="5" rx="1.5" fill="#111"/><rect x="9" y="15" width="8" height="5" rx="1.5" fill="#111"/><rect x="31" y="1" width="7" height="4" rx="1.5" fill="#111"/><rect x="31" y="15" width="7" height="4" rx="1.5" fill="#111"/><rect x="1" y="3" width="5" height="14" rx="1" fill="#c6ff00"/><path d="M5 8 L20 6 L34 8 L45 9.3 L45 10.7 L34 12 L20 14 L5 12 Z" fill="#ff8000"/><rect x="40" y="4" width="4" height="12" rx="1" fill="#c6ff00"/><ellipse cx="22" cy="10" rx="4" ry="2.6" fill="#111"/><circle cx="22" cy="10" r="1.6" fill="#c6ff00"/><path d="M10 10 H34" stroke="#c6ff00" stroke-width="1.2"/></svg></div><div class="meu-pista" aria-hidden="true"></div><span class="meu-flag" aria-hidden="true">🏁</span>
         <div class="meu-img"><img src="img/productos/monster-eu-lando.jpg" alt="Monster Europea Lando Norris Zero Sugar 500ml" loading="lazy"></div>
         <div class="meu-name">Lando Norris</div>
+        <div class="meu-nopromo">No incluida en la promo</div>
         <div class="meu-price">$15.000</div>
         <button class="meu-add" onclick="agregarMeu(this,'Monster Europea Lando Norris Zero Sugar')">+ Agregar</button>
       </div>
@@ -1565,18 +1566,20 @@
     const t = btn.textContent; btn.textContent = '✓ ¡Agregadas! Sumá 1 más y sale al 50%';
     setTimeout(()=>{ btn.textContent = t; }, 1800);
   }
-  // Descuento: por cada 5 latas europeas (cualquier sabor), la 5ª al 50%
-  function meuLatas(){ return MEU_NOMBRES.reduce((a,n) => a + (cartItems[n] ? cartItems[n].cantidad : 0), 0); }
-  function meuPacks(){ return Math.floor(meuLatas() / 5); }
-  function promoMeuDescuento(){ return meuPacks() * MEU_PRECIO / 2; }
+  // Promo: 2 latas por $26.000 (combinables), excepto Lando Norris
+  const MEU_PROMO = MEU_NOMBRES.filter(n => !/Lando/i.test(n));
+  const MEU_PRECIO_2 = 26000;
+  function meuLatas(){ return MEU_PROMO.reduce((a,n) => a + (cartItems[n] ? cartItems[n].cantidad : 0), 0); }
+  function meuPacks(){ return Math.floor(meuLatas() / 2); }
+  function promoMeuDescuento(){ return meuPacks() * (MEU_PRECIO * 2 - MEU_PRECIO_2); }
   function totalFinal(){ return cartTotal - promoMeuDescuento(); }
   function meuActualizar(){
     const prog = document.getElementById('meuProg'); if (!prog) return;
-    const n = meuLatas(), packs = Math.floor(n / 5), c = packs ? 5 : n;
+    const n = meuLatas(), packs = Math.floor(n / 2), c = packs ? 2 : n % 2;
     prog.querySelectorAll('i').forEach((el,i)=> el.classList.toggle('on', i < c));
     const txt = document.getElementById('meuProgTxt');
     txt.classList.toggle('ok', packs > 0);
-    txt.textContent = packs > 0 ? `✅ ¡Promo activada! ${packs === 1 ? 'Una lata' : packs + ' latas'} al 50% en tu carrito` : n === 0 ? 'Combiná los sabores que quieras · al sumar la 5ª el descuento se aplica solo' : n === 4 ? '🔥 ¡Sumá 1 más y la 5ª sale al 50%!' : `Tenés ${n} de 5 · te ${5-n===1?'falta 1':'faltan '+(5-n)} para la 5ª al 50%`;
+    txt.textContent = packs > 0 ? `✅ ¡Promo activada! ${packs === 1 ? '2 latas' : packs + ' pares'} a $26.000${n % 2 ? ' · sumá 1 más para otro par' : ''}` : n === 1 ? '🔥 ¡Sumá 1 más y llevás 2 por $26.000!' : 'Combinalas como quieras · no incluye Lando Norris';
   }
   // Auto F1 recorriendo el borde de la Lando
   (function(){
@@ -6747,7 +6750,7 @@
     }
 
     html += `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid rgba(0,0,0,0.08);">
-      <span>${promoMeuDescuento()?`<span style="display:block;color:#16a34a;font-weight:800;font-size:.85rem;margin-bottom:3px;">⚡ Promo Monster Europeas (5ª al 50%): −$${promoMeuDescuento().toLocaleString('es-AR')}</span>`:''}<strong style="font-size:1.05rem;">Total: $${totalFinal().toLocaleString('es-AR')}</strong></span>
+      <span>${promoMeuDescuento()?`<span style="display:block;color:#16a34a;font-weight:800;font-size:.85rem;margin-bottom:3px;">⚡ Promo Monster 2x$26.000: −$${promoMeuDescuento().toLocaleString('es-AR')}</span>`:''}<strong style="font-size:1.05rem;">Total: $${totalFinal().toLocaleString('es-AR')}</strong></span>
     </div>
     <div class="cart-pago">
       <div class="cart-pago-tit">💳 Pagá ahora por transferencia</div>
@@ -6783,7 +6786,7 @@
     for (const [nombre, info] of Object.entries(cartItems)) items += `<li><span>${nombre} x${info.cantidad}</span></li>`;
     document.getElementById('pagoNro').textContent = '#' + pedidoNro;
     document.getElementById('pagoItems').innerHTML = items;
-    if (promoMeuDescuento()) items += `<li><span>⚡ Promo Monster Europeas (5ª al 50%) −$${promoMeuDescuento().toLocaleString('es-AR')}</span></li>`;
+    if (promoMeuDescuento()) items += `<li><span>⚡ Promo Monster 2x$26.000 −$${promoMeuDescuento().toLocaleString('es-AR')}</span></li>`;
     document.getElementById('pagoTotal').textContent = '$' + totalFinal().toLocaleString('es-AR');
     try { cerrarCarrito(); } catch(e) {}
     document.getElementById('modalPago').classList.add('open');
@@ -6818,7 +6821,7 @@
     let waWin = null;
     let detalle = `🛒 *Pedido #${pedidoNro}*\n\n`;
     for (const [nombre, info] of Object.entries(cartItems)) detalle += `▪ ${nombre} x${info.cantidad}\n`;
-    if (promoMeuDescuento()) detalle += `⚡ Promo Monster Europeas (5ª al 50%): −$${promoMeuDescuento().toLocaleString('es-AR')}\n`;
+    if (promoMeuDescuento()) detalle += `⚡ Promo Monster 2x$26.000: −$${promoMeuDescuento().toLocaleString('es-AR')}\n`;
     detalle += `\n💰 *Total: $${totalFinal().toLocaleString('es-AR')}*\n\n`;
     if (metodo === 'transferencia') detalle += `🏪 Retiro en el local\n✅ Ya transferí al alias *${PAGO.alias}*. Te adjunto el comprobante 👇`;
     else if (metodo === 'envio') detalle += `📦 Quiero envío por Correo Argentino.\nMi código postal es: `;
