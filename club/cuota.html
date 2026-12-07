@@ -161,7 +161,7 @@ $('tel').addEventListener('keydown',e=>{if(e.key==='Enter')buscar();});
 $('bWa').onclick=()=>{ if(!dato) return; const f=domForm(); const prev=dato.domicilio?domTxt(dato.domicilio)+(dato.domicilio.notas||''):''; if((entrega==='local'||(entrega==='domicilio'&&f.calle&&f.localidad))&&domTxt(f)+(entrega==='local'?'':f.notas)!==prev) guardarDom(true); try{fetch('/api/candybox',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'avise',tel:dato.tel})});}catch(e){} dato.estado='avisado'; setTimeout(()=>{$('yaAviso').hidden=false;},800); };
 $('bCopy').onclick=async()=>{const b=$('bCopy');try{await navigator.clipboard.writeText('candyvarela1');}catch(e){const t=document.createElement('textarea');t.value='candyvarela1';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1600);};
 $('bOtro').onclick=()=>{dato=null;$('paso2').hidden=true;$('paso1').hidden=false;$('tel').value='';$('tel').focus();};
-try{const t=new URLSearchParams(location.search).get('tel')||localStorage.getItem('cbxTel');if(t){$('tel').value=t;}}catch(e){}
+try{const q=new URLSearchParams(location.search).get('tel'),t=q||localStorage.getItem('cbxTel');if(t){$('tel').value=t;if(q)buscar();}}catch(e){}
 </script>
 </body>
 </html>

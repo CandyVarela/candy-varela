@@ -131,7 +131,7 @@ export default async function handler(req, res) {
           return res.status(409).json({ ok: false, error: `Se agotaron los cupos ${plan === 'oro' ? 'Oro' : 'Plata'}.`, quedan: await quedan() });
         }
         await redis('RPUSH', 'candybox:lista', JSON.stringify({ nombre, tel, plan, fecha: Date.now() }));
-        return res.json({ ok: true, plan, quedan: await quedan() });
+        return res.json({ ok: true, plan, tel, quedan: await quedan() });
       }
 
       case 'espera': {

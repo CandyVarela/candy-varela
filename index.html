@@ -1884,8 +1884,10 @@
         if (!j.ok) { msg(j.error || 'No se pudo anotar. Probá de nuevo.', 'err'); }
         else {
           listo = true;
-          msg(`🎉 ¡Listo, ${$('cbxNombre').value.trim().split(' ')[0]}! Reservaste tu lugar en Club Candy Box ${cap(j.plan)}. Te escribimos por WhatsApp para confirmar.`, 'ok');
-          try { localStorage.setItem('cbxAnotado', j.plan); } catch(e) {}
+          const pagoUrl = '/club/cuota.html?tel=' + encodeURIComponent(j.tel || '');
+          msg(`🎉 ¡Listo, ${$('cbxNombre').value.trim().split(' ')[0]}! Reservaste tu lugar en Club Candy Box ${cap(j.plan)}. Para confirmarlo, aboná la cuota por transferencia: te llevamos a la página de pago… 💸`, 'ok');
+          try { localStorage.setItem('cbxAnotado', j.plan); if (j.tel) localStorage.setItem('cbxTel', j.tel); } catch(e) {}
+          setTimeout(() => { location.href = pagoUrl; }, 3000);
         }
       } catch(e) { msg('No se pudo conectar. Revisá tu internet y probá de nuevo.', 'err'); }
       actualizarBtn();
@@ -1905,7 +1907,7 @@
       actualizarBtn();
     }
     try { if (localStorage.getItem('cbxEspera')) { enEspera = true; } } catch(e) {}
-    try { if (localStorage.getItem('cbxAnotado')) { listo = true; msg('✅ Ya reservaste tu lugar en Club Candy Box. Te escribimos por WhatsApp.', 'ok'); } } catch(e) {}
+    try { if (localStorage.getItem('cbxAnotado')) { listo = true; msg('✅ Ya reservaste tu lugar en Club Candy Box. Pagá tu cuota con el botón 💸 Pagá tu cuota.', 'ok'); } } catch(e) {}
     pintarCupos(); tick(); setInterval(tick, 1000);
     fetch('/api/candybox', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action:'estado'})})
       .then(r => r.json()).then(j => { if (!j.ok) return; apertura = j.apertura; offset = j.ahora - Date.now(); quedan = j.quedan; cupos = j.cupos; pintarCupos(); tick(); })
