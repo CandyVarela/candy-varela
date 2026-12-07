@@ -72,6 +72,26 @@ const esAdmin = (b) =>
   limpio(b.usuario).toLowerCase() === limpio(process.env.ADMIN_USER).toLowerCase() &&
   limpio(b.password) === limpio(process.env.ADMIN_PASSWORD);
 
+// Ajuste manual de cupos: cuando cambia "id", la próxima visita lo aplica una sola vez.
+// 2026-12-07: se dio de baja Xiomara (Oro) → se libera 1 cupo Oro en la web.
+const AJUSTE = { id: '2026-12-07-baja-xiomara', usados: { oro: 4 }, baja: { plan: 'oro', nombre: 'xiomara' } };
+const sinAcentos = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+async function sincronizar() {
+  if ((await redis('GET', 'candybox:ajuste')) === AJUSTE.id) return;
+  for (const [p, n] of Object.entries(AJUSTE.usados)) await redis('SET', `candybox:n:${p}`, n);
+  if (AJUSTE.baja) {
+    const lista = (await redis('LRANGE', 'candybox:lista', 0, -1)) || [];
+    const hits = lista.filter((s) => { const m = JSON.parse(s); return m.plan === AJUSTE.baja.plan && sinAcentos(m.nombre).includes(AJUSTE.baja.nombre); });
+    if (hits.length === 1) {
+      const m = JSON.parse(hits[0]);
+      await redis('LREM', 'candybox:lista', 1, hits[0]);
+      if (m.tel) await redis('DEL', `candybox:tel:${m.tel}`);
+      await redis('RPUSH', 'candybox:bajas', JSON.stringify({ ...m, baja: Date.now() }));
+    }
+  }
+  await redis('SET', 'candybox:ajuste', AJUSTE.id);
+}
+
 async function quedan() {
   const [p, o] = await Promise.all([redis('GET', 'candybox:n:plata'), redis('GET', 'candybox:n:oro')]);
   return {
@@ -87,6 +107,7 @@ export default async function handler(req, res) {
   const ip = String(req.headers['x-forwarded-for'] || 'x').split(',')[0].trim();
 
   try {
+    await sincronizar();
     switch (b.action) {
       case 'estado':
         return res.json({ ok: true, apertura: APERTURA, ahora: Date.now(), abierto: Date.now() >= APERTURA, cupos: CUPOS, quedan: await quedan() });
