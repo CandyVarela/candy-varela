@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ventas de la web · Candy Varela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#ff5fa8;--fucsia:#d6006b;--vino:#a3104f;--txt:#8a1048;--suave:#ffe3f0;--menta:#2fbf8f;--bg:#fff6f9}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--txt);background:var(--bg);padding:20px 16px 40px;display:flex;justify-content:center}
+.box{width:100%;max-width:560px;display:flex;flex-direction:column;gap:16px}
+h1{font-family:'Baloo 2',cursive;font-weight:800;color:var(--vino);font-size:1.7rem;margin:0}
+h2{font-family:'Baloo 2',cursive;font-weight:800;color:var(--vino);font-size:1.15rem;margin:0}
+.card{background:#fff;border:1px solid #f3d6e3;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+label{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+input{font:inherit;width:100%;padding:11px 13px;border:2px solid #f3c4da;border-radius:12px;color:var(--vino);background:var(--bg)}
+button{font:inherit;font-weight:800;border:0;border-radius:50px;padding:10px 14px;cursor:pointer;background:var(--suave);color:var(--fucsia)}
+button.pri{background:linear-gradient(135deg,var(--rosa),var(--fucsia));color:#fff;box-shadow:0 4px 0 var(--vino)}
+.err{background:#ffe0e6;color:#b0103f;border-radius:12px;padding:10px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-family:'Baloo 2';font-size:1.6rem;color:var(--vino);line-height:1.1}
+.stat span{font-size:.78rem;font-weight:800}
+.stat small{display:block;font-weight:700;opacity:.8}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button.on{background:var(--fucsia);color:#fff}
+.ped{border:1px solid #f3d6e3;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.ped .top{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.ped ul{margin:0;padding-left:18px;font-size:.88rem}
+.pill{font-size:.72rem;padding:3px 9px;border-radius:50px;background:var(--suave);white-space:nowrap}
+.pill.pagado{background:var(--menta);color:#fff}.pill.anulado{background:#ddd;color:#666}
+.ped.anulado{opacity:.55}
+.acc{display:flex;gap:6px;flex-wrap:wrap}.acc button{font-size:.8rem;padding:7px 12px}
+.top5 div{display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;padding:4px 0;border-bottom:1px dashed #f3d6e3}
+.note{font-size:.8rem;opacity:.8;margin:0}
+a{color:var(--fucsia);font-weight:800}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>📦 Ventas de la web</h1>
+  <a href="/club/admin.html">← Volver al panel</a>
+
+  <div class="card" id="login">
+    <h2>Ingresá</h2>
+    <div><label for="u">Usuario</label><input id="u" autocomplete="username"></div>
+    <div><label for="p">Contraseña</label><input id="p" type="password" autocomplete="current-password"></div>
+    <button class="pri" id="bLogin">Entrar</button>
+    <div class="err" id="loginErr" hidden></div>
+  </div>
+
+  <div id="app" hidden style="display:flex;flex-direction:column;gap:16px">
+    <div class="card">
+      <div class="tabs" id="tabs">
+        <button data-r="hoy">Hoy</button><button data-r="semana">7 días</button><button data-r="mes" class="on">Este mes</button><button data-r="todo">Todo</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="sPed">0</b><span>pedidos</span><small id="sPedPag"></small></div>
+        <div class="stat"><b id="sTot">$0</b><span>en pedidos</span><small id="sTotPag"></small></div>
+        <div class="stat"><b id="sProm">$0</b><span>ticket promedio</span></div>
+      </div>
+      <p class="note">Cuenta los pedidos enviados por WhatsApp desde la web (sin los marcados como "No se concretó"). Marcá cada uno como pagado cuando te llegue el comprobante.</p>
+    </div>
+
+    <div class="card">
+      <h2>Lo más vendido</h2>
+      <div class="top5" id="top"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2>Pedidos</h2><button id="bRef">Actualizar</button></div>
+      <div id="lista" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div class="err" id="appErr" hidden></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let cred=null, pedidos=[], rango='mes';
+try{cred=JSON.parse(localStorage.getItem('clubAdmin')||'null');}catch(e){}
+const plata=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const err=(id,t)=>{$(id).textContent=t;$(id).hidden=!t;};
+const METODO={transferencia:'Transferencia · retiro',envio:'Envío Correo Argentino',efectivo:'Efectivo al retirar'};
+
+async function api(body){
+  const r=await fetch('/api/pedidos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...cred,...body})});
+  let j={}; try{j=await r.json();}catch(e){}
+  if(r.status===401){salir(); throw new Error('Usuario o contraseña incorrectos.');}
+  if(!j.ok) throw new Error(j.error||'Algo salió mal.');
+  return j;
+}
+function salir(){cred=null;try{localStorage.removeItem('clubAdmin');}catch(e){} $('app').hidden=true;$('login').hidden=false;}
+async function cargar(){
+  try{const j=await api({action:'lista'}); pedidos=j.pedidos; $('login').hidden=true; $('app').hidden=false; pintar();}
+  catch(e){ if(!$('login').hidden) err('loginErr',e.message); else err('appErr',e.message); }
+}
+$('bLogin').onclick=()=>{cred={usuario:$('u').value.trim(),password:$('p').value};err('loginErr','');
+  cargar().then(()=>{if(cred)try{localStorage.setItem('clubAdmin',JSON.stringify(cred));}catch(e){}});};
+$('bRef').onclick=cargar;
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;rango=b.dataset.r;[...$('tabs').children].forEach(x=>x.classList.toggle('on',x===b));pintar();};
+
+function desde(){
+  const d=new Date();
+  if(rango==='hoy'){d.setHours(0,0,0,0);return d.getTime();}
+  if(rango==='semana') return Date.now()-7*864e5;
+  if(rango==='mes'){d.setDate(1);d.setHours(0,0,0,0);return d.getTime();}
+  return 0;
+}
+function pintar(){
+  const t0=desde();
+  const enRango=pedidos.filter(p=>p.fecha>=t0);
+  const validos=enRango.filter(p=>p.estado!=='anulado');
+  const pagados=validos.filter(p=>p.estado==='pagado');
+  const tot=validos.reduce((a,p)=>a+p.total,0), totPag=pagados.reduce((a,p)=>a+p.total,0);
+  $('sPed').textContent=validos.length; $('sPedPag').textContent=pagados.length+' pagados';
+  $('sTot').textContent=plata(tot); $('sTotPag').textContent=plata(totPag)+' cobrado';
+  $('sProm').textContent=validos.length?plata(tot/validos.length):'$0';
+  const cuenta={};
+  for(const p of validos) for(const it of p.items) cuenta[it.n]=(cuenta[it.n]||0)+it.c;
+  const top=Object.entries(cuenta).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  $('top').innerHTML=top.length?top.map(([n,c])=>`<div><span>${esc(n)}</span><span>${c} u.</span></div>`).join(''):'<p class="note">Todavía no hay ventas en este período.</p>';
+  $('lista').innerHTML=enRango.length?enRango.map(p=>{
+    const f=new Date(p.fecha).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+    const est={pendiente:'Pendiente',pagado:'Pagado',anulado:'No se concretó'}[p.estado]||p.estado;
+    return `<div class="ped ${p.estado}"><div class="top"><span>#${esc(p.id)} · ${f}</span><span>${plata(p.total)}</span></div>
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="note">${METODO[p.metodo]||''}</span><span class="pill ${p.estado}">${est}</span></div>
+      <ul>${p.items.map(it=>`<li>${esc(it.n)} x${it.c}</li>`).join('')}</ul>
+      <div class="acc">${p.estado!=='pagado'?`<button data-id="${esc(p.id)}" data-e="pagado">✓ Pagado</button>`:''}${p.estado!=='anulado'?`<button data-id="${esc(p.id)}" data-e="anulado">No se concretó</button>`:''}${p.estado!=='pendiente'?`<button data-id="${esc(p.id)}" data-e="pendiente">Volver a pendiente</button>`:''}</div></div>`;
+  }).join(''):'<p class="note">No hay pedidos en este período.</p>';
+}
+$('lista').onclick=async e=>{
+  const b=e.target.closest('button[data-id]'); if(!b) return;
+  b.disabled=true; err('appErr','');
+  try{const j=await api({action:'estado',id:b.dataset.id,estado:b.dataset.e}); const i=pedidos.findIndex(p=>p.id===j.pedido.id); if(i>=0) pedidos[i]=j.pedido; pintar();}
+  catch(x){err('appErr',x.message); b.disabled=false;}
+};
+if(cred) cargar();
+</script>
+</body>
+</html>

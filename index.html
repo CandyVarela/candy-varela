@@ -6984,6 +6984,10 @@
     else if (metodo === 'envio') detalle += `📦 Quiero envío por Correo Argentino.\nMi código postal es: `;
     else detalle += `💵 Pago en efectivo al retirar. ¿Cuándo puedo pasar?`;
     const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(detalle)}`;
+    try {
+      const items = Object.entries(cartItems).map(([n, i]) => ({ n, c: i.cantidad, p: i.precio }));
+      fetch('/api/pedidos',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'registrar',nro:pedidoNro,items,total:totalFinal(),metodo})}).catch(()=>{});
+    } catch(e) {}
     if (waWin) waWin.location.href = waUrl; else window.open(waUrl, '_blank');
     cerrarPago();
   }
