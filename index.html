@@ -2,6 +2,30 @@
 <!-- redeploy trigger -->
 <html lang="es">
 <head>
+<script>
+/* Modo mantenimiento: se prende/apaga desde /club/admin.html */
+(function(){
+  var ID='mant-cv';
+  function mostrar(on){
+    var el=document.getElementById(ID);
+    if(on&&!el){
+      el=document.createElement('div');el.id=ID;
+      el.setAttribute('style','position:fixed;inset:0;z-index:2147483647;background:#fff0f6;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center');
+      el.innerHTML='<div style="max-width:420px"><div style="font-size:64px;line-height:1">🍬</div><h1 style="color:#e6007e;font-size:1.6rem;margin:16px 0 8px">Estamos actualizando la tienda</h1><p style="color:#444;font-size:1.05rem;margin:0 0 18px">Volvé en unos minutos para ver los productos y precios al día 💖</p><p style="color:#888;font-size:.9rem;margin:0">Candy Varela</p></div>';
+      document.documentElement.appendChild(el);
+      document.documentElement.style.overflow='hidden';
+    } else if(!on&&el){
+      el.remove();document.documentElement.style.overflow='';
+    }
+  }
+  function revisar(){
+    fetch('/api/mantenimiento',{cache:'no-store'}).then(function(r){return r.json();})
+      .then(function(j){mostrar(!!(j&&j.on));}).catch(function(){});
+  }
+  revisar(); setInterval(revisar,30000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)revisar();});
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Candy Varela — Dulce tentación 🍬🎀</title>

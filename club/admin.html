@@ -60,6 +60,13 @@ button:disabled{opacity:.45}
   <div id="app" hidden style="display:flex;flex-direction:column;gap:16px">
     <a href="/club/pedidos.html" style="display:block;text-align:center;text-decoration:none;font-weight:800;font-size:1.25rem;padding:18px;border-radius:50px;background:var(--menta);color:#fff">📦 Ver ventas de la web</a>
     <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2>🛠️ Modo mantenimiento</h2><span class="pill" id="mEstado">…</span></div>
+      <p class="note" style="margin:0">Prendelo antes de hacer cambios en la web: los clientes ven "Estamos actualizando la tienda" y no pueden comprar. Acordate de apagarlo cuando termines.</p>
+      <button class="pri big" id="bMant">…</button>
+      <div class="err" id="mErr" hidden></div>
+    </div>
+
+    <div class="card">
       <button class="pri big" id="bGen">🍬 Generar sello</button>
       <p class="note" style="margin:0">Usalo solo con compras de $5.000 o más. El cliente escanea el QR o carga el código en candyvarela.com.ar/club.</p>
       <div class="codigo" id="codBox" hidden>
@@ -119,6 +126,27 @@ async function entrar(){
 $('bLogin').onclick=()=>{cred={usuario:$('u').value.trim(),password:$('p').value};err('loginErr','');
   entrar().then(()=>{if(cred)try{localStorage.setItem('clubAdmin',JSON.stringify(cred));}catch(e){}});};
 $('bSalir').onclick=salir;
+
+let mantOn=false;
+function pintarMant(){
+  $('mEstado').textContent=mantOn?'🔴 Web cerrada':'🟢 Web abierta';
+  $('mEstado').className='pill'+(mantOn?'':' ok');
+  $('bMant').textContent=mantOn?'✅ Terminé: abrir la web':'🛠️ Cerrar la web por mantenimiento';
+}
+async function leerMant(){
+  try{const j=await fetch('/api/mantenimiento',{cache:'no-store'}).then(r=>r.json());mantOn=!!j.on;pintarMant();}catch(e){err('mErr','No se pudo leer el estado.');}
+}
+$('bMant').onclick=async()=>{
+  err('mErr','');$('bMant').disabled=true;
+  try{
+    const r=await fetch('/api/mantenimiento',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...cred,on:!mantOn})});
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.error||'No se pudo cambiar.');
+    mantOn=!!j.on;pintarMant();
+  }catch(e){err('mErr',e.message);}
+  $('bMant').disabled=false;
+};
+leerMant();
 
 function render(j){
   $('total').textContent=(j.total||0)+' clientes';
