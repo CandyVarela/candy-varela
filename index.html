@@ -1467,6 +1467,12 @@
   @keyframes balanceo { 0%,100%{transform:rotate(-6deg)} 50%{transform:rotate(6deg)} }
   @media (max-width:640px){ .nav-banner{ padding:22px 18px; } .nav-banner-txt h2{ font-size:1.45rem; } .nav-banner-deco{ font-size:3.2rem; align-self:flex-start; } }
   @media (prefers-reduced-motion:reduce){ .nav-luces i,.nav-banner-deco{ animation:none; } }
+  .papa-noel { display:none; }
+  html.navidad .papa-noel { display:block; position:fixed; left:16px; bottom:18px; z-index:998; font-size:3.4rem; line-height:1; pointer-events:none;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.25)); transform-origin:50% 90%; animation:papaNoel 3s ease-in-out infinite; }
+  @keyframes papaNoel { 0%,100%{ transform:translateY(0) rotate(-8deg); } 25%{ transform:translateY(-10px) rotate(0deg); } 50%{ transform:translateY(0) rotate(8deg); } 75%{ transform:translateY(-6px) rotate(0deg); } }
+  @media (max-width:640px){ html.navidad .papa-noel{ font-size:2.6rem; left:10px; bottom:12px; } }
+  @media (prefers-reduced-motion:reduce){ .papa-noel{ animation:none !important; } }
 </style>
 </head>
 <body>
@@ -1587,20 +1593,6 @@
   <a href="#reels"><span>📸</span> Reels</a>
 </aside>
 <main>
-
-  <!-- BANNER NAVIDAD (solo se ve en modo navidad) -->
-  <div class="nav-banner">
-    <div class="nav-banner-txt">
-      <small>🎄 NAVIDAD DULCE 2026</small>
-      <h2>Regalá algo <span>dulce</span> esta Navidad</h2>
-      <p>Boxes, letras dulces y golosinas importadas para tu mesa navideña 🎁</p>
-      <div class="nav-banner-btns">
-        <a class="b1" href="#regaleria">🎁 Ver regalos</a>
-        <a class="b2" href="https://wa.me/541176750220?text=Hola!%20Quiero%20encargar%20un%20regalo%20de%20Navidad%20%F0%9F%8E%84" target="_blank" rel="noopener">Encargar por WhatsApp</a>
-      </div>
-    </div>
-    <div class="nav-banner-deco" aria-hidden="true">🎅</div>
-  </div>
 
   <!-- CLUB CANDY BOX: inscripción membresía mensual -->
   <style>
@@ -7370,6 +7362,7 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
 })();
 </script>
 <canvas id="nieve" aria-hidden="true"></canvas>
+<div class="papa-noel" aria-hidden="true">🎅</div>
 <script>
 (function(){
   if(!document.documentElement.classList.contains('navidad')) return;
