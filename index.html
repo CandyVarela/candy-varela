@@ -6,7 +6,18 @@
 /* Modo mantenimiento: se prende/apaga desde /club/admin.html */
 (function(){
   var ID='mant-cv';
+  var esAdmin=false; try{esAdmin=!!localStorage.getItem('clubAdmin');}catch(e){}
+  function aviso(on){
+    var a=document.getElementById(ID+'-adm');
+    if(on&&!a){
+      a=document.createElement('div');a.id=ID+'-adm';
+      a.setAttribute('style','position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483647;background:#e6007e;color:#fff;font:700 13px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:8px 14px;border-radius:30px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap');
+      a.textContent='🛠️ Mantenimiento activo · los clientes no ven la web';
+      document.documentElement.appendChild(a);
+    } else if(!on&&a){ a.remove(); }
+  }
   function mostrar(on){
+    if(esAdmin){ aviso(on); return; }
     var el=document.getElementById(ID);
     if(on&&!el){
       el=document.createElement('div');el.id=ID;
