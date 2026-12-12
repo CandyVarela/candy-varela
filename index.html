@@ -1417,6 +1417,57 @@
   .promo-letras-items:has(> .promo-letras-item:only-child),.letras-cards:has(> .letras-card:only-child){justify-content:center}
   .letras-cards:has(> .letras-card:only-child){grid-template-columns:minmax(0,320px)}
 </style>
+<script>
+/* MODO NAVIDAD — para activarlo para todos, poné NAVIDAD_PARA_TODOS = true.
+   Vista previa: candyvarela.com.ar/?navidad=1  (para salir: ?navidad=0) */
+(function(){
+  var NAVIDAD_PARA_TODOS = false;
+  var on = NAVIDAD_PARA_TODOS;
+  try{
+    var q = new URLSearchParams(location.search).get('navidad');
+    if(q==='1') localStorage.setItem('cvNavidad','1');
+    if(q==='0') localStorage.removeItem('cvNavidad');
+    if(localStorage.getItem('cvNavidad')==='1') on = true;
+  }catch(e){}
+  if(on) document.documentElement.classList.add('navidad');
+})();
+</script>
+<style>
+  /* ===== MODO NAVIDAD ===== */
+  .nav-banner, .nav-luces, #nieve { display:none; }
+  html.navidad body { background:#fff5f7 radial-gradient(circle at 10% 20%, rgba(214,40,57,.05) 0 2px, transparent 3px) 0 0/34px 34px; }
+  html.navidad .top-bar { background:#8b0f24; }
+  html.navidad header { background:linear-gradient(135deg,#7a0d1f 0%,#c8102e 45%,#e91e8c 100%); padding-bottom:20px; }
+  html.navidad .logo::after { content:'🎄'; font-size:.9em; margin-left:2px; }
+  html.navidad .section-title::before { content:'❄️'; font-size:.8em; }
+  html.navidad .nav-luces { display:block; position:absolute; left:0; right:0; bottom:-6px; height:18px; pointer-events:none; overflow:hidden; }
+  html.navidad .nav-luces::before { content:''; position:absolute; left:0; right:0; top:4px; height:2px; background:repeating-linear-gradient(90deg,#1b4d2b 0 12px,#2e7d32 12px 24px); opacity:.9; }
+  .nav-luces i { position:absolute; top:4px; width:9px; height:13px; border-radius:50% 50% 50% 50%/40% 40% 60% 60%; animation:titila 1.6s ease-in-out infinite; }
+  .nav-luces i:nth-child(4n+1){ background:#ffd54f; box-shadow:0 0 8px #ffd54f; }
+  .nav-luces i:nth-child(4n+2){ background:#ff4d6d; box-shadow:0 0 8px #ff4d6d; animation-delay:.4s; }
+  .nav-luces i:nth-child(4n+3){ background:#4ade80; box-shadow:0 0 8px #4ade80; animation-delay:.8s; }
+  .nav-luces i:nth-child(4n){ background:#7dd3fc; box-shadow:0 0 8px #7dd3fc; animation-delay:1.2s; }
+  @keyframes titila { 0%,100%{opacity:1} 50%{opacity:.35} }
+  html.navidad #nieve { display:block; position:fixed; inset:0; pointer-events:none; z-index:90; }
+  html.navidad .nav-banner { display:flex; }
+  .nav-banner { position:relative; overflow:hidden; align-items:center; justify-content:space-between; gap:16px; margin:0 0 22px; padding:26px 26px; border-radius:22px; color:#fff;
+    background:linear-gradient(120deg,#9b0f26 0%,#d61f3c 55%,#e91e8c 100%); box-shadow:0 10px 30px rgba(155,15,38,.28); }
+  .nav-banner::before { content:''; position:absolute; inset:0; background:radial-gradient(circle,rgba(255,255,255,.55) 0 1.5px,transparent 2px) 0 0/26px 26px; opacity:.35; }
+  .nav-banner::after { content:''; position:absolute; left:0; right:0; top:0; height:12px; background:radial-gradient(circle at 10px -2px,#fff 9px,transparent 10px) 0 0/20px 12px repeat-x; opacity:.95; }
+  .nav-banner > * { position:relative; }
+  .nav-banner-txt small { display:inline-block; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35); padding:4px 12px; border-radius:30px; font-weight:800; font-size:.75rem; letter-spacing:.5px; }
+  .nav-banner-txt h2 { font-family:'Poppins',sans-serif; font-size:1.9rem; font-weight:800; line-height:1.1; margin:10px 0 6px; }
+  .nav-banner-txt h2 span { color:#ffd54f; }
+  .nav-banner-txt p { font-weight:600; opacity:.95; margin-bottom:14px; }
+  .nav-banner-btns { display:flex; gap:10px; flex-wrap:wrap; }
+  .nav-banner-btns a { text-decoration:none; font-weight:800; padding:11px 18px; border-radius:30px; font-size:.95rem; }
+  .nav-banner-btns .b1 { background:#ffd54f; color:#7a0d1f; box-shadow:0 4px 0 #c9a227; }
+  .nav-banner-btns .b2 { background:rgba(255,255,255,.15); color:#fff; border:1.5px solid rgba(255,255,255,.6); }
+  .nav-banner-deco { font-size:4.6rem; line-height:1; filter:drop-shadow(0 6px 10px rgba(0,0,0,.25)); animation:balanceo 3s ease-in-out infinite; }
+  @keyframes balanceo { 0%,100%{transform:rotate(-6deg)} 50%{transform:rotate(6deg)} }
+  @media (max-width:640px){ .nav-banner{ padding:22px 18px; } .nav-banner-txt h2{ font-size:1.45rem; } .nav-banner-deco{ font-size:3.2rem; align-self:flex-start; } }
+  @media (prefers-reduced-motion:reduce){ .nav-luces i,.nav-banner-deco{ animation:none; } }
+</style>
 </head>
 <body>
 
@@ -1460,6 +1511,7 @@
       <a href="#" class="btn-carrito" onclick="event.preventDefault();abrirCarrito()">🛒 Carrito <div class="carrito-count">0</div></a>
     </div>
   </div>
+  <div class="nav-luces" aria-hidden="true"></div>
 </header>
 <div id="searchPanel" style="display:none;position:fixed;top:70px;left:50%;transform:translateX(-50%);width:min(600px,94vw);background:#fff;border-radius:18px;box-shadow:0 8px 40px rgba(0,0,0,0.22);z-index:99999;max-height:400px;overflow-y:auto;scrollbar-width:thin;"></div>
 
@@ -1535,6 +1587,20 @@
   <a href="#reels"><span>📸</span> Reels</a>
 </aside>
 <main>
+
+  <!-- BANNER NAVIDAD (solo se ve en modo navidad) -->
+  <div class="nav-banner">
+    <div class="nav-banner-txt">
+      <small>🎄 NAVIDAD DULCE 2026</small>
+      <h2>Regalá algo <span>dulce</span> esta Navidad</h2>
+      <p>Boxes, letras dulces y golosinas importadas para tu mesa navideña 🎁</p>
+      <div class="nav-banner-btns">
+        <a class="b1" href="#regaleria">🎁 Ver regalos</a>
+        <a class="b2" href="https://wa.me/541176750220?text=Hola!%20Quiero%20encargar%20un%20regalo%20de%20Navidad%20%F0%9F%8E%84" target="_blank" rel="noopener">Encargar por WhatsApp</a>
+      </div>
+    </div>
+    <div class="nav-banner-deco" aria-hidden="true">🎅</div>
+  </div>
 
   <!-- CLUB CANDY BOX: inscripción membresía mensual -->
   <style>
@@ -7301,6 +7367,36 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
   }
   const go=()=>document.querySelectorAll('.pla-strip,.letras-album-strip').forEach(initCarrusel);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+})();
+</script>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<script>
+(function(){
+  if(!document.documentElement.classList.contains('navidad')) return;
+  // luces del header
+  var l=document.querySelector('.nav-luces');
+  if(l){ var n=Math.ceil(window.innerWidth/26); for(var i=0;i<n;i++){ var b=document.createElement('i'); b.style.left=(i*26+8)+'px'; l.appendChild(b);} }
+  // mensaje navideño en la barra de arriba
+  document.querySelectorAll('.top-bar-track').forEach(function(t){
+    var x=document.createElement('span'); x.className='top-bar-item'; x.innerHTML='🎄 ¡Feliz Navidad! Encargá tus regalos dulces con tiempo 🎁';
+    var y=document.createElement('span'); y.className='top-bar-sep'; y.textContent='·';
+    t.insertBefore(y,t.firstChild); t.insertBefore(x,t.firstChild);
+  });
+  // nieve
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c=document.getElementById('nieve'), g=c.getContext('2d'), W,H,F=[];
+  function tam(){ W=c.width=innerWidth; H=c.height=innerHeight; }
+  tam(); addEventListener('resize',tam);
+  var N=Math.min(70,Math.round(innerWidth/18));
+  for(var k=0;k<N;k++) F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:.4+Math.random()*1.1,d:Math.random()*6});
+  function paso(){
+    g.clearRect(0,0,W,H); g.fillStyle='rgba(255,255,255,.9)'; g.shadowColor='rgba(180,60,110,.35)'; g.shadowBlur=3;
+    for(var i=0;i<F.length;i++){ var f=F[i]; f.y+=f.v; f.d+=.012; f.x+=Math.sin(f.d)*.5;
+      if(f.y>H+5){ f.y=-5; f.x=Math.random()*W; }
+      g.beginPath(); g.arc(f.x,f.y,f.r,0,6.283); g.fill(); }
+    requestAnimationFrame(paso);
+  }
+  paso();
 })();
 </script>
 </body>
