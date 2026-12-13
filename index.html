@@ -5893,7 +5893,24 @@
 .barco-neon{border:2.5px solid #ff1a2e!important;border-radius:18px!important;box-shadow:0 0 5px #ff1a2e,0 0 14px rgba(255,26,46,.75),0 0 30px rgba(255,26,46,.4),inset 0 0 8px rgba(255,26,46,.25)!important;animation:barcoNeon 2.2s ease-in-out infinite}
 @keyframes barcoNeon{0%,100%{box-shadow:0 0 5px #ff1a2e,0 0 14px rgba(255,26,46,.75),0 0 30px rgba(255,26,46,.4),inset 0 0 8px rgba(255,26,46,.25)}50%{box-shadow:0 0 3px #ff1a2e,0 0 8px rgba(255,26,46,.5),0 0 16px rgba(255,26,46,.25),inset 0 0 5px rgba(255,26,46,.15)}}
 @media (prefers-reduced-motion:reduce){.barco-neon{animation:none}}
+.barco-neon{position:relative}
+.barco-santa{position:absolute;z-index:6;pointer-events:none;font-size:23px;line-height:1;white-space:nowrap;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 2px 3px rgba(0,0,0,.35));animation:barcoRuta 11s linear infinite}
+.barco-santa b{position:relative;display:inline-block;font-weight:400}.barco-santa b u{position:absolute;left:3px;top:-11px;font-size:15px;text-decoration:none}.barco-santa i{display:inline-block;font-style:normal;transform:scaleX(-1);font-size:16px;margin-left:-2px}
+@keyframes barcoRuta{
+0%{top:14px;left:22px;transform:translate(-50%,-50%) rotate(0deg)}
+18%{top:14px;left:calc(100% - 22px);transform:translate(-50%,-50%) rotate(0deg)}
+20%{top:22px;left:calc(100% - 14px);transform:translate(-50%,-50%) rotate(90deg)}
+48%{top:calc(100% - 22px);left:calc(100% - 14px);transform:translate(-50%,-50%) rotate(90deg)}
+50%{top:calc(100% - 14px);left:calc(100% - 22px);transform:translate(-50%,-50%) rotate(180deg)}
+68%{top:calc(100% - 14px);left:22px;transform:translate(-50%,-50%) rotate(180deg)}
+70%{top:calc(100% - 22px);left:14px;transform:translate(-50%,-50%) rotate(270deg)}
+98%{top:22px;left:14px;transform:translate(-50%,-50%) rotate(270deg)}
+100%{top:14px;left:22px;transform:translate(-50%,-50%) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.barco-santa{display:none}}
 </style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.barco-neon').forEach(function(c,i){var s=document.createElement('span');s.className='barco-santa';s.setAttribute('aria-hidden','true');s.innerHTML='<b>🛷<u>🎅</u></b><i>🦌</i>';s.style.animationDelay=(-i*2.7)+'s';c.appendChild(s);});});
+</script>
 <!-- BOTÓN FLOTANTE SUMAR SELLO -->
 <style>
 .sello-fab{position:fixed;left:14px;bottom:16px;z-index:999;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#ff5fa8,#d6006b);color:#fff;text-decoration:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:.9rem;padding:11px 16px;border-radius:50px;border:2px solid #fff;box-shadow:0 4px 0 #a3104f,0 8px 18px rgba(160,20,90,.35);animation:selloFab 2.4s ease-in-out infinite}
