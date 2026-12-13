@@ -43,20 +43,45 @@ button:disabled{opacity:.5}
 .ganaste{font-family:'Baloo 2',cursive;font-weight:800;font-size:1.4rem;color:var(--vino);text-align:center;line-height:1.2}
 .ganaste small{display:block;font-family:'Nunito';font-size:.85rem;color:var(--txt)}
 </style>
-<!-- HALLOWEEN START -->
-<style id="halloween">
-:root{--rosa:#ff7a1a;--fucsia:#ff6a00;--vino:#3b1361;--txt:#2b1240;--suave:#ffe6cc;--menta:#7b3fc4}
-body{background:radial-gradient(circle at 92% 22px,#fff6d6 0 16px,transparent 17px),linear-gradient(160deg,#1d0b33,#3b1361 55%,#5a1f86)!important}
-h1{color:#ffb347!important} h1 span{text-shadow:0 3px 0 #ff6a00!important}
-.top a,.sub{color:#efe3ff!important}
-.card{box-shadow:0 8px 0 #ff7a1a,0 14px 30px rgba(0,0,0,.3)!important}
-h1::before{content:'🎃 '}
-#hwGhost{position:fixed;left:0;top:0;width:46px;height:54px;pointer-events:none;z-index:9999;opacity:0;transition:opacity .35s}
-#hwGhost.on{opacity:.92}
-#hwGhost svg{width:100%;height:100%;animation:hwFloat 1.6s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
-@keyframes hwFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+<!-- NAVIDAD START -->
+<style id="navidad">
+:root{--rosa:#e0262f;--fucsia:#c8102e;--vino:#0f5132;--txt:#14412b;--suave:#e6f4ea;--menta:#1f8f4e}
+body{background:radial-gradient(circle at 50% -10%,rgba(255,255,255,.18) 0,transparent 45%),linear-gradient(170deg,#0b3d24,#0f5132 50%,#7a0f1c)!important;overflow-x:hidden}
+h1{color:#fff!important;text-shadow:0 3px 0 #c8102e,0 6px 16px rgba(0,0,0,.35)} h1 span{color:#ffd45e!important;text-shadow:0 3px 0 #c8102e!important}
+h1::before{content:'🎄 '}
+.top a,.sub{color:#fff!important}
+.top a{background:rgba(255,255,255,.15);padding:6px 12px;border-radius:50px;display:inline-block}
+.card{position:relative;border:3px solid #fff;box-shadow:0 8px 0 #c8102e,0 14px 30px rgba(0,0,0,.35)!important}
+.card::before{content:'';position:absolute;left:-3px;right:-3px;top:-3px;height:10px;border-radius:22px 22px 0 0;background:repeating-linear-gradient(90deg,#c8102e 0 14px,#fff 14px 28px,#1f8f4e 28px 42px,#fff 42px 56px)}
+.card .head{margin-top:4px}
+input{border-color:#cfe6d6!important;background:#f6fbf7!important} input:focus{border-color:#c8102e!important}
+button{background:linear-gradient(135deg,#e0262f,#a50d22)!important;box-shadow:0 4px 0 #6d0815!important}
+button.sec{background:#e6f4ea!important;color:#0f5132!important;box-shadow:none!important}
+.head small{background:#ffe1e4!important;color:#c8102e!important}
+.stamps span{border-color:#b9dcc5!important;background:#f6fbf7!important;color:#8fbf9f!important}
+.stamps span.on{background:#e0262f!important;border-color:#e0262f!important;color:#fff!important}
+.stamps span.gift{border-color:#1f8f4e!important;color:#1f8f4e!important}
+.stamps span.gift.on{background:#1f8f4e!important;color:#fff!important}
+.nv-snow{position:fixed;top:-20px;color:#fff;pointer-events:none;z-index:1;opacity:.85;animation:nvFall linear forwards}
+@keyframes nvFall{to{transform:translate(var(--dx),110vh) rotate(360deg)}}
+.box{position:relative;z-index:2}
+.nv-trineo{position:fixed;top:9vh;left:0;z-index:1;pointer-events:none;white-space:nowrap;font-size:2.1rem;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:nvVuelo 9s linear forwards}
+.nv-trineo span{display:inline-block;animation:nvSalto .5s ease-in-out infinite alternate}
+.nv-trineo i{display:inline-block;font-style:normal;transform:scaleX(-1)}
+.nv-trineo span:nth-child(2){animation-delay:.12s}.nv-trineo span:nth-child(3){animation-delay:.24s}
+@keyframes nvVuelo{0%{transform:translate(-260px,0) rotate(-6deg)}50%{transform:translate(45vw,-4vh) rotate(-2deg)}100%{transform:translate(calc(100vw + 40px),2vh) rotate(-6deg)}}
+@keyframes nvSalto{to{transform:translateY(-7px)}}
+.nv-papa,.nv-reno{position:fixed;bottom:10px;z-index:1;pointer-events:none;font-size:3rem;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.nv-papa{left:12px;transform-origin:50% 90%;animation:nvBaile 2.6s ease-in-out infinite}
+.nv-reno{right:12px;animation:nvReno 2s ease-in-out infinite}
+@keyframes nvBaile{0%,100%{transform:rotate(-8deg)}25%{transform:translateY(-10px) rotate(0)}50%{transform:rotate(8deg)}75%{transform:translateY(-6px) rotate(0)}}
+@keyframes nvReno{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.nv-jo{position:fixed;z-index:9999;pointer-events:none;font-family:'Baloo 2',cursive;font-weight:800;font-size:1.2rem;color:#fff;background:#c8102e;padding:2px 10px;border-radius:50px;border:2px solid #fff;animation:nvJo .9s ease-out forwards}
+@keyframes nvJo{from{opacity:1;transform:translateY(0) scale(.8)}to{opacity:0;transform:translateY(-40px) scale(1.1)}}
+@media (max-width:640px){.nv-papa,.nv-reno{font-size:2.3rem}.nv-trineo{font-size:1.7rem}}
+@media (prefers-reduced-motion:reduce){.nv-papa,.nv-reno,.nv-trineo,.nv-trineo span{animation:none!important}.nv-trineo,.nv-snow{display:none}}
 </style>
-<!-- HALLOWEEN END -->
+<!-- NAVIDAD END -->
 </head>
 <body>
 <div class="box">
@@ -198,26 +223,24 @@ let _t=null; try{_t=localStorage.getItem('clubTel');}catch(e){}
 if(params.get('c') || params.has('sello') || (_t && !params.has('alta'))) modoRegistrado(); else modoAlta();
 if($('tel').value && $('cardAlta').hidden) $('bVer').click();
 </script>
-<!-- HALLOWEEN START -->
-<div id="hwGhost" aria-hidden="true"><svg viewBox="0 0 46 54"><path d="M23 2C11 2 4 11 4 23v27l6-5 6 5 7-5 7 5 6-5 6 5V23C42 11 35 2 23 2z" fill="#fff" stroke="#2b1240" stroke-width="2" stroke-linejoin="round"/><ellipse cx="16" cy="21" rx="3" ry="4.2" fill="#2b1240"/><ellipse cx="30" cy="21" rx="3" ry="4.2" fill="#2b1240"/><ellipse cx="23" cy="31" rx="3.2" ry="4" fill="#2b1240"/><circle cx="11" cy="28" r="2.6" fill="#ffb3c7" opacity=".8"/><circle cx="35" cy="28" r="2.6" fill="#ffb3c7" opacity=".8"/></svg></div>
+<!-- NAVIDAD START -->
+<div class="nv-papa" aria-hidden="true">🎅</div>
+<div class="nv-reno" aria-hidden="true">🦌</div>
 <script>
 (function(){
-  var g=document.getElementById('hwGhost'); if(!g) return;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var tx=-100,ty=-100,x=-100,y=-100,dir=1,hide;
-  function show(){g.classList.add('on');clearTimeout(hide);hide=setTimeout(function(){g.classList.remove('on')},matchMedia('(pointer:coarse)').matches?1500:4000);}
-  function move(cx,cy){if(cx<tx-1)dir=-1;else if(cx>tx+1)dir=1;tx=cx+14;ty=cy+12;show();}
-  addEventListener('mousemove',function(e){move(e.clientX,e.clientY)},{passive:true});
-  addEventListener('touchstart',function(e){var t=e.touches[0];if(t){x=t.clientX;y=t.clientY-60;move(t.clientX,t.clientY-60)}},{passive:true});
-  addEventListener('touchmove',function(e){var t=e.touches[0];if(t)move(t.clientX,t.clientY-60)},{passive:true});
-  document.addEventListener('mouseleave',function(){g.classList.remove('on')});
-  (function loop(){var k=reduce?1:.12;x+=(tx-x)*k;y+=(ty-y)*k;var tilt=Math.max(-18,Math.min(18,(tx-x)*.25));
-    g.style.transform='translate('+x+'px,'+y+'px) rotate('+tilt+'deg) scaleX('+dir+')';requestAnimationFrame(loop);})();
-  addEventListener('click',function(e){var b=document.createElement('div');b.className='hw-boo';b.textContent='¡Buu!';b.style.left=(e.clientX+10)+'px';b.style.top=(e.clientY-24)+'px';document.body.appendChild(b);setTimeout(function(){b.remove()},950);});
-  if(!reduce){function bat(){var b=document.createElement('div');b.className='hw-bat';b.textContent='🦇';b.style.top=(8+Math.random()*50)+'vh';b.style.left='0';b.style.animationDuration=(7+Math.random()*5)+'s';document.body.appendChild(b);setTimeout(function(){b.remove()},13000);}
-    }
+  addEventListener('click',function(e){var b=document.createElement('div');b.className='nv-jo';b.textContent='¡Jo jo jo!';b.style.left=(e.clientX-40)+'px';b.style.top=(e.clientY-30)+'px';document.body.appendChild(b);setTimeout(function(){b.remove()},950);});
+  if(reduce) return;
+  function copo(){var s=document.createElement('div');s.className='nv-snow';s.textContent=Math.random()<.5?'❄':'•';
+    s.style.left=(Math.random()*100)+'vw';s.style.fontSize=(8+Math.random()*12)+'px';s.style.setProperty('--dx',(Math.random()*80-40)+'px');
+    var d=6+Math.random()*6;s.style.animationDuration=d+'s';document.body.appendChild(s);setTimeout(function(){s.remove()},d*1000);}
+  setInterval(copo,350);
+  function trineo(){var t=document.createElement('div');t.className='nv-trineo';t.setAttribute('aria-hidden','true');
+    t.innerHTML='<span>🎅🛷</span><span><i>🦌</i></span><span><i>🦌</i></span>';t.style.top=(1+Math.random()*3)+'vh';
+    document.body.appendChild(t);setTimeout(function(){t.remove()},9500);}
+  setTimeout(trineo,800);setInterval(trineo,14000);
 })();
 </script>
-<!-- HALLOWEEN END -->
+<!-- NAVIDAD END -->
 </body>
 </html>
