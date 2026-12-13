@@ -195,7 +195,7 @@ $('bAlta').onclick=async()=>{
   $('bAlta').disabled=false;
 };
 let _t=null; try{_t=localStorage.getItem('clubTel');}catch(e){}
-if(params.get('c') || (_t && !params.has('alta'))) modoRegistrado(); else modoAlta();
+if(params.get('c') || params.has('sello') || (_t && !params.has('alta'))) modoRegistrado(); else modoAlta();
 if($('tel').value && $('cardAlta').hidden) $('bVer').click();
 </script>
 <!-- HALLOWEEN START -->
