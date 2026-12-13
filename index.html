@@ -1605,8 +1605,8 @@
       <div class="rgc-arrows"><button class="rgc-arr" data-d="-1" aria-label="Anterior">‹</button><button class="rgc-arr" data-d="1" aria-label="Siguiente">›</button></div>
     </div>
     <div class="rgc-track" id="rgcTrack">
-      <div class="rg-card"><div class="rg-img"><img src="img/productos/candy-barco-chocolates.jpg" alt="Candy Barco Navidad" loading="lazy"></div><div class="rg-info"><div class="rg-nombre">Candy Barco Navidad ⛵</div><div class="rg-sub">Los productos pueden variar según stock</div><div class="rg-row"><span class="rg-precio">$30.000</span><button class="rg-btn" onclick="agregarKinder(this,'Candy Barco Navidad',30000)">+ Agregar</button></div></div></div>
-      <div class="rg-card"><div class="rg-img"><img src="img/productos/candy-barco-gomitas.jpg" alt="Candy Barco" loading="lazy"></div><div class="rg-info"><div class="rg-nombre">Candy Barco ⛵</div><div class="rg-sub">Los productos pueden variar según stock</div><div class="rg-row"><span class="rg-precio">$18.000</span><button class="rg-btn" onclick="agregarKinder(this,'Candy Barco',18000)">+ Agregar</button></div></div></div>
+      <div class="rg-card barco-neon"><div class="rg-img"><img src="img/productos/candy-barco-chocolates.jpg" alt="Candy Barco Navidad" loading="lazy"></div><div class="rg-info"><div class="rg-nombre">Candy Barco Navidad ⛵</div><div class="rg-sub">Los productos pueden variar según stock</div><div class="rg-row"><span class="rg-precio">$30.000</span><button class="rg-btn" onclick="agregarKinder(this,'Candy Barco Navidad',30000)">+ Agregar</button></div></div></div>
+      <div class="rg-card barco-neon"><div class="rg-img"><img src="img/productos/candy-barco-gomitas.jpg" alt="Candy Barco" loading="lazy"></div><div class="rg-info"><div class="rg-nombre">Candy Barco ⛵</div><div class="rg-sub">Los productos pueden variar según stock</div><div class="rg-row"><span class="rg-precio">$18.000</span><button class="rg-btn" onclick="agregarKinder(this,'Candy Barco',18000)">+ Agregar</button></div></div></div>
       <div class="rg-card"><div class="rg-img"><img src="img/productos/box-personalizado.jpg" alt="Box Regalería · Chocolates" loading="lazy"></div><div class="rg-info"><div class="rg-nombre">Box Chocolates</div><div class="rg-sub">Los productos pueden variar según stock</div><div class="rg-row"><span class="rg-precio">$20.000</span><button class="rg-btn" onclick="agregarKinder(this,'Box Regalería · Chocolates',20000)">+ Agregar</button></div></div></div>
       <div class="rg-card"><div class="rg-img"><img src="img/productos/box-dulzura-3.jpg" alt="Box Regalería · Importados" loading="lazy"></div><div class="rg-info"><div class="rg-nombre">Box Importados</div><div class="rg-sub">Los productos pueden variar según stock</div><div class="rg-row"><span class="rg-precio">$20.000</span><button class="rg-btn" onclick="agregarKinder(this,'Box Regalería · Importados',20000)">+ Agregar</button></div></div></div>
       <div class="rg-card"><div class="rg-img"><img src="img/productos/box-hotwheels-premium.jpg" alt="Box Premium 🏁" loading="lazy"></div><div class="rg-info"><div class="rg-nombre">Box Premium Hot Wheels 🏁</div><div class="rg-sub">Los productos pueden variar según stock</div><div class="rg-row"><span class="rg-precio">$30.000</span><button class="rg-btn" onclick="agregarKinder(this,'Box Premium Hot Wheels',30000)">+ Agregar</button></div></div></div>
@@ -2291,13 +2291,13 @@
         <div style="font-size:0.7rem;color:#888;font-weight:700;margin:-2px 0 6px;">⚠️ Los productos que contiene pueden variar según stock</div>
         <div class="cat-card-row"><span class="cat-card-precio" style="color:#aaa;">$20.000</span><button class="cat-card-btn btn-agotado" disabled>Agotado</button></div>
       </div>
-      <div class="cat-card" data-cat="regaleria" data-nov="1">
+      <div class="cat-card barco-neon" data-cat="regaleria" data-nov="1">
         <img class="cat-card-img" src="img/productos/candy-barco-chocolates.jpg" alt="Candy Barco Navidad" loading="lazy">
         <div class="cat-card-nombre">Candy Barco Navidad 🆕</div>
         <div style="font-size:0.7rem;color:#888;font-weight:700;margin:-2px 0 6px;">⚠️ Los productos que contiene pueden variar según stock</div>
         <div class="cat-card-row"><span class="cat-card-precio">$30.000</span><button class="cat-card-btn" onclick="agregarKinder(this,'Candy Barco Navidad',30000)">+ Agregar</button></div>
       </div>
-      <div class="cat-card" data-cat="regaleria" data-nov="1">
+      <div class="cat-card barco-neon" data-cat="regaleria" data-nov="1">
         <img class="cat-card-img" src="img/productos/candy-barco-gomitas.jpg" alt="Candy Barco" loading="lazy">
         <div class="cat-card-nombre">Candy Barco 🆕</div>
         <div style="font-size:0.7rem;color:#888;font-weight:700;margin:-2px 0 6px;">⚠️ Los productos que contiene pueden variar según stock</div>
@@ -5887,6 +5887,13 @@
 <!-- ===== FIN CALCULADORA DE ENVÍO ===== -->
 
 </main>
+
+<!-- NEÓN ROJO CANDY BARCO -->
+<style>
+.barco-neon{border:2.5px solid #ff1a2e!important;border-radius:18px!important;box-shadow:0 0 5px #ff1a2e,0 0 14px rgba(255,26,46,.75),0 0 30px rgba(255,26,46,.4),inset 0 0 8px rgba(255,26,46,.25)!important;animation:barcoNeon 2.2s ease-in-out infinite}
+@keyframes barcoNeon{0%,100%{box-shadow:0 0 5px #ff1a2e,0 0 14px rgba(255,26,46,.75),0 0 30px rgba(255,26,46,.4),inset 0 0 8px rgba(255,26,46,.25)}50%{box-shadow:0 0 3px #ff1a2e,0 0 8px rgba(255,26,46,.5),0 0 16px rgba(255,26,46,.25),inset 0 0 5px rgba(255,26,46,.15)}}
+@media (prefers-reduced-motion:reduce){.barco-neon{animation:none}}
+</style>
 <!-- BOTÓN FLOTANTE SUMAR SELLO -->
 <style>
 .sello-fab{position:fixed;left:14px;bottom:16px;z-index:999;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#ff5fa8,#d6006b);color:#fff;text-decoration:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:.9rem;padding:11px 16px;border-radius:50px;border:2px solid #fff;box-shadow:0 4px 0 #a3104f,0 8px 18px rgba(160,20,90,.35);animation:selloFab 2.4s ease-in-out infinite}
