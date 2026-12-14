@@ -41,6 +41,10 @@ button:disabled{opacity:.45}
 .cli small{display:block;font-weight:600;opacity:.75}
 .pill{font-size:.75rem;padding:3px 9px;border-radius:50px;background:var(--suave);white-space:nowrap}
 .pill.ok{background:var(--menta);color:#fff}
+.filtros{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.filtros button{padding:7px 12px;font-size:.8rem}
+.filtros button.on{background:var(--fucsia);color:#fff}
+.resumen{background:var(--bg);border:2px solid var(--rosa);border-radius:12px;padding:9px 12px;font-weight:800;margin-top:8px}
 .note{font-size:.8rem;opacity:.8}
 [hidden]{display:none!important}
 </style>
@@ -94,7 +98,9 @@ button:disabled{opacity:.45}
     </div>
 
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center"><h2>Últimos clientes</h2><span class="pill" id="total"></span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2>Clientes</h2><span class="pill" id="total"></span></div>
+      <div class="resumen" id="resumen" hidden></div>
+      <div class="filtros" id="filtros"></div>
       <div class="lista" id="lista"><div class="note">Cargando…</div></div>
       <button id="bSalir">Cerrar sesión</button>
     </div>
@@ -103,7 +109,7 @@ button:disabled{opacity:.45}
 
 <script>
 const $=id=>document.getElementById(id);
-let cred=null, meta=5, actual=null, tick=null;
+let cred=null, todos=[], filtro='todos', meta=5, actual=null, tick=null;
 try{cred=JSON.parse(localStorage.getItem('clubAdmin')||'null');}catch(e){}
 
 async function api(body){
@@ -120,7 +126,7 @@ async function entrar(){
   try{
     const st=await fetch('/api/club',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'estado'})}).then(r=>r.json()).catch(()=>({}));
     if(!st.ok){err('loginErr',st.error||'No se pudo conectar con el servidor del Club.');return;}
-    if(!st.admin){err('loginErr','Faltan ADMIN_USER y ADMIN_PASSWORD en Vercel, o falta hacer Redeploy después de crearlas.');return;}await api({action:'recientes'}).then(render);$('login').hidden=true;$('app').hidden=false;}
+    if(!st.admin){err('loginErr','Faltan ADMIN_USER y ADMIN_PASSWORD en Vercel, o falta hacer Redeploy después de crearlas.');return;}await cargar();$('login').hidden=true;$('app').hidden=false;}
   catch(e){err('loginErr',e.message);}
 }
 $('bLogin').onclick=()=>{cred={usuario:$('u').value.trim(),password:$('p').value};err('loginErr','');
@@ -148,10 +154,24 @@ $('bMant').onclick=async()=>{
 };
 leerMant();
 
-function render(j){
-  $('total').textContent=(j.total||0)+' clientes';
-  $('lista').innerHTML=j.lista.length?j.lista.map(c=>`<button class="cli" data-tel="${c.tel}"><span>${(c.nombre||'Sin nombre').replace(/</g,'&lt;')}<small>${c.tel}</small></span><span class="pill${c.premios>0?' ok':''}">${c.premios>0?'🎁 Premio listo · '+c.sellos+' / '+meta:c.sellos+' / '+meta}</span></button>`).join(''):'<div class="note">Todavía no hay clientes. Generá el primer sello.</div>';
+async function cargar(){
+  let desde=0,lista=[],total=0;
+  do{const j=await api({action:'recientes',desde,cantidad:200});total=j.total||0;lista=lista.concat(j.lista||[]);desde+=200;if(!(j.lista||[]).length)break;}while(desde<total);
+  todos=lista;render();
 }
+function render(){
+  $('total').textContent=todos.length+' clientes';
+  const n=k=>todos.filter(c=>k==='premio'?c.premios>0:c.premios<=0&&c.sellos===k).length;
+  const casi=n(meta-1);
+  $('resumen').hidden=!todos.length;
+  $('resumen').textContent='🔥 '+casi+(casi===1?' cliente tiene ':' clientes tienen ')+(meta-1)+' / '+meta+' (a un sello del regalo)';
+  const ops=[['todos','Todos',todos.length],['premio','🎁 Premio listo',n('premio')]];
+  for(let i=meta-1;i>=0;i--)ops.push([i,i+' sello'+(i===1?'':'s'),n(i)]);
+  $('filtros').innerHTML=ops.map(([k,t,c])=>`<button data-f="${k}" class="${String(k)===String(filtro)?'on':''}">${t} (${c})</button>`).join('');
+  const vis=todos.filter(c=>filtro==='todos'?true:filtro==='premio'?c.premios>0:c.premios<=0&&c.sellos===Number(filtro));
+  $('lista').innerHTML=vis.length?vis.map(c=>`<button class="cli" data-tel="${c.tel}"><span>${(c.nombre||'Sin nombre').replace(/</g,'&lt;')}<small>${c.tel}</small></span><span class="pill${c.premios>0?' ok':''}">${c.premios>0?'🎁 Premio listo · '+c.sellos+' / '+meta:c.sellos+' / '+meta}</span></button>`).join(''):'<div class="note">'+(todos.length?'No hay clientes en este filtro.':'Todavía no hay clientes. Generá el primer sello.')+'</div>';
+}
+$('filtros').onclick=e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.f;render();};
 $('lista').onclick=e=>{const b=e.target.closest('.cli');if(!b)return;$('bTel').value=b.dataset.tel;buscar();window.scrollTo({top:$('bTel').offsetTop-80,behavior:'smooth'});};
 
 $('bGen').onclick=async()=>{
@@ -181,7 +201,7 @@ function mostrar(j){
 }
 async function buscar(){try{mostrar(await api({action:'ver',tel:$('bTel').value}));}catch(e){$('cliBox').hidden=true;err('cliErr',e.message);}}
 $('bBuscar').onclick=buscar;
-async function ajustar(tipo){try{mostrar(await api({action:'ajustar',tipo,tel:actual}));render(await api({action:'recientes'}));}catch(e){err('cliErr',e.message);}}
+async function ajustar(tipo){try{mostrar(await api({action:'ajustar',tipo,tel:actual}));await cargar();}catch(e){err('cliErr',e.message);}}
 $('bCanje').onclick=()=>ajustar('canjear');
 $('bMas').onclick=()=>ajustar('mas');
 $('bMenos').onclick=()=>ajustar('menos');
