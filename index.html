@@ -1613,7 +1613,7 @@
       <div class="rg-card"><div class="rg-img"><img src="img/productos/box-dulzura-3.jpg" alt="Box Regalería · Importados" loading="lazy"></div><div class="rg-info"><div class="rg-nombre">Box Importados</div><div class="rg-sub">Los productos pueden variar según stock</div><div class="rg-row"><span class="rg-precio">$20.000</span><button class="rg-btn" onclick="agregarKinder(this,'Box Regalería · Importados',20000)">+ Agregar</button></div></div></div>
       <div class="rg-card"><div class="rg-img"><img src="img/productos/box-hotwheels-premium.jpg" alt="Box Premium 🏁" loading="lazy"><span class="ramo-tag">📅 Por encargo</span></div><div class="rg-info"><div class="rg-nombre">Box Premium Hot Wheels 🏁</div><div class="rg-sub">Solo por pedido · elegís el día de retiro</div><div class="rg-row"><span class="rg-precio">$30.000</span><button class="rg-btn" onclick="abrirRamo('Box Premium Hot Wheels 🏁',30000)">📅 Encargar</button></div></div></div>
       <div class="rg-card"><div class="rg-img"><img src="img/productos/box-hotwheels-basico.jpg" alt="Box Básico 🏎️" loading="lazy"><span class="ramo-tag">📅 Por encargo</span></div><div class="rg-info"><div class="rg-nombre">Box Básico Hot Wheels 🏎️</div><div class="rg-sub">Solo por pedido · elegís el día de retiro</div><div class="rg-row"><span class="rg-precio">$20.000</span><button class="rg-btn" onclick="abrirRamo('Box Básico Hot Wheels 🏎️',20000)">📅 Encargar</button></div></div></div>
-      <div class="rg-card"><div class="rg-img"><img src="img/productos/ramo-golosinas-bordo.jpg?v=2" alt="Ramo de Golosinas" loading="lazy"><span class="ramo-tag">📅 Por encargo</span></div><div class="rg-info"><div class="rg-nombre">Ramo de Golosinas 💐</div><div class="rg-sub">Solo por pedido · elegís el día de retiro</div><div class="rg-row"><span class="rg-precio">$20.000</span><button class="rg-btn" onclick="abrirRamo()">📅 Encargar</button></div></div></div>
+      <div class="rg-card"><div class="rg-img"><img src="img/productos/ramo-golosinas-bordo.jpg?v=2" alt="Ramo de Golosinas" loading="lazy"><span class="ramo-tag">📅 Por encargo</span></div><div class="rg-info"><div class="rg-nombre">Ramo de Golosinas 💐</div><div class="rg-sub">Solo por pedido · elegís el día de retiro</div><div class="rg-row"><span class="rg-precio">$25.000</span><button class="rg-btn" onclick="abrirRamo()">📅 Encargar</button></div></div></div>
       <div class="rg-card agotado"><div class="rg-img"><img src="img/productos/corazon-bombones-cabsha.jpg" alt="Corazón Dulce" loading="lazy" style="opacity:0.45;filter:grayscale(1);"><span class="rg-tag off">Agotado</span></div><div class="rg-info"><div class="rg-nombre">Corazón Dulce (bombones)</div><div class="rg-row"><span class="rg-precio" style="color:#aaa;">$20.000</span><button class="rg-btn" disabled>Agotado</button></div></div></div>
       <div class="rg-card agotado"><div class="rg-img"><img src="img/productos/garoto-bombones.jpg" alt="Garoto Bombones Surtidos 250g" loading="lazy" style="opacity:0.45;filter:grayscale(1);"><span class="rg-tag off">Agotado</span></div><div class="rg-info"><div class="rg-nombre">Garoto Bombones Surtidos 250g</div><div class="rg-row"><span class="rg-precio" style="color:#aaa;">$8.500</span><button class="rg-btn" disabled>Agotado</button></div></div></div>
       <div class="rg-card"><div class="rg-img"><img src="img/productos/ferrero-rocher-t3.jpg" alt="Ferrero Rocher T3" loading="lazy"></div><div class="rg-info"><div class="rg-nombre">Ferrero Rocher T3</div><div class="rg-row"><span class="rg-precio">$5.000</span><button class="rg-btn" onclick="agregarKinder(this,'Ferrero Rocher T3',5000)">+ Agregar</button></div></div></div>
@@ -2291,7 +2291,7 @@
         <div style="position:relative"><img class="cat-card-img" src="img/productos/ramo-golosinas-bordo.jpg?v=2" alt="Ramo de Golosinas" loading="lazy"><span class="ramo-tag">📅 Por encargo</span></div>
         <div class="cat-card-nombre">Ramo de Golosinas 💐</div>
         <div style="font-size:0.7rem;color:#888;font-weight:700;margin:-2px 0 6px;">Solo por pedido: elegís el día de retiro y lo señás con el 50% o lo pagás completo<br>⚠️ Los productos que contiene pueden variar según stock</div>
-        <div class="cat-card-row"><span class="cat-card-precio">$20.000</span><button class="cat-card-btn" onclick="abrirRamo()">📅 Encargar</button></div>
+        <div class="cat-card-row"><span class="cat-card-precio">$25.000</span><button class="cat-card-btn" onclick="abrirRamo()">📅 Encargar</button></div>
       </div>
       <div class="cat-card barco-neon" data-cat="regaleria" data-nov="1">
         <img class="cat-card-img" src="img/productos/kit-navidad-completo.jpg" alt="Kit Navidad Completo" loading="lazy">
@@ -7503,10 +7503,10 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
   </div>
 </div>
 <script>
-let RAMO_PRECIO = 20000, RAMO_NOMBRE = 'Ramo de Golosinas 💐'; const RAMO_DIAS_MIN = 2;
+let RAMO_PRECIO = 25000, RAMO_NOMBRE = 'Ramo de Golosinas 💐'; const RAMO_DIAS_MIN = 2;
 function _isoLocal(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function abrirRamo(nombre, precio){
-  RAMO_NOMBRE = nombre || 'Ramo de Golosinas 💐'; RAMO_PRECIO = precio || 20000;
+  RAMO_NOMBRE = nombre || 'Ramo de Golosinas 💐'; RAMO_PRECIO = precio || 25000;
   const $ = n => '$' + n.toLocaleString('es-AR'), mitad = RAMO_PRECIO/2;
   document.getElementById('rmTitulo').textContent = 'Encargá tu ' + RAMO_NOMBRE;
   document.getElementById('rmSenaTit').textContent = 'Seña 50% · ' + $(mitad);
