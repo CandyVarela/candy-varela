@@ -2,14 +2,15 @@
 // Cada vez que un cliente envía su pedido, se descuentan las unidades del carrito.
 // Usa la misma base de datos (Upstash Redis) y el mismo usuario admin que api/club.js.
 //
-// Para cargar stock nuevo: cambiá el "id" de AJUSTE del producto y poné cuántas quedan.
+// Para cargar stock nuevo: cambiá el "id" de AJUSTE del producto y poné cuántas quedan (quedan: N)
+// o cuántas restar por ventas en el local (restar: N).
 // En la próxima visita el stock se fija en ese número y después sigue descontando solo.
 
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 
 const PRODUCTOS = {
-  vaso: { nombre: 'Vaso Coca-Cola', ajuste: { id: '2026-12-16-1248-quedan17', quedan: 17 } },
+  vaso: { nombre: 'Vaso Coca-Cola', ajuste: { id: '2026-12-16-1439-restar2', restar: 2 } },
 };
 
 async function redis(...cmd) {
@@ -37,8 +38,16 @@ const K = (p) => `stock:${p}`;
 async function sincronizar(p) {
   const a = PRODUCTOS[p].ajuste;
   if ((await redis('GET', `${K(p)}:ajuste`)) === a.id) return;
-  await redis('SET', `${K(p)}:quedan`, a.quedan);
-  await redis('SET', `${K(p)}:ajuste`, a.id);
+  // Marca el ajuste primero para que se aplique una sola vez aunque entren dos visitas juntas.
+  const prev = await redis('GETSET', `${K(p)}:ajuste`, a.id);
+  if (prev === a.id) return;
+  if (typeof a.restar === 'number') {
+    // Resta unidades vendidas en el local sin pisar las ventas web.
+    const n = await redis('DECRBY', `${K(p)}:quedan`, a.restar);
+    if (n < 0) await redis('SET', `${K(p)}:quedan`, 0);
+  } else {
+    await redis('SET', `${K(p)}:quedan`, a.quedan);
+  }
 }
 async function quedan(p) {
   await sincronizar(p);
