@@ -10,7 +10,7 @@ const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 
 const PRODUCTOS = {
-  vaso: { nombre: 'Vaso Coca-Cola', ajuste: { id: '2026-12-16-1441-quedan9', quedan: 9 } },
+  vaso: { nombre: 'Vaso Coca-Cola', ajuste: { id: '2026-12-16-1442-quedan10', quedan: 10 } },
 };
 
 async function redis(...cmd) {
