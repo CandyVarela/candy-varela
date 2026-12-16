@@ -10,7 +10,10 @@ const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 
 const PRODUCTOS = {
-  vaso: { nombre: 'Vaso Coca-Cola', ajuste: { id: '2026-12-16-1746-restar2', restar: 2 } },
+  vaso: { nombre: 'Vaso Coca-Cola', ajustes: [
+    { id: '2026-12-16-1746-restar2', restar: 2 },
+    { id: '2026-12-16-1747-restar2b', restar: 2 },
+  ] },
 };
 
 async function redis(...cmd) {
@@ -35,12 +38,11 @@ const esAdmin = (b) =>
   limpio(b.password) === limpio(process.env.ADMIN_PASSWORD);
 const K = (p) => `stock:${p}`;
 
-async function sincronizar(p) {
-  const a = PRODUCTOS[p].ajuste;
+async function aplicar(p, a) {
+  // Cada ajuste se aplica una sola vez (queda registrado en un set).
+  if ((await redis('SADD', `${K(p)}:ajustes`, a.id)) !== 1) return;
+  // Compatibilidad: si ya se aplicó con el sistema viejo (un solo ajuste), no repetir.
   if ((await redis('GET', `${K(p)}:ajuste`)) === a.id) return;
-  // Marca el ajuste primero para que se aplique una sola vez aunque entren dos visitas juntas.
-  const prev = await redis('GETSET', `${K(p)}:ajuste`, a.id);
-  if (prev === a.id) return;
   if (typeof a.restar === 'number') {
     // Resta unidades vendidas en el local sin pisar las ventas web.
     const n = await redis('DECRBY', `${K(p)}:quedan`, a.restar);
@@ -48,6 +50,11 @@ async function sincronizar(p) {
   } else {
     await redis('SET', `${K(p)}:quedan`, a.quedan);
   }
+}
+async function sincronizar(p) {
+  const prod = PRODUCTOS[p];
+  const lista = prod.ajustes || (prod.ajuste ? [prod.ajuste] : []);
+  for (const a of lista) await aplicar(p, a);
 }
 async function quedan(p) {
   await sincronizar(p);

@@ -1603,15 +1603,15 @@
       <div class="vaso-sello" id="vasoSello"><span>¡VOLVIÓ!</span><b>🔥</b></div>
     </div>
     <div class="vaso-info">
-      <span class="vaso-tag" id="vasoTag">⚠️ ¡Solo 8 unidades disponibles!</span>
+      <span class="vaso-tag" id="vasoTag">⚠️ ¡Solo 6 unidades disponibles!</span>
       <div class="vaso-title">Vaso Coca-Cola</div>
-      <div class="vaso-sub">Vaso de aluminio <b>edición especial</b> 🥤 <span id="vasoQuedan">¡Quedan solo 8!</span></div>
+      <div class="vaso-sub">Vaso de aluminio <b>edición especial</b> 🥤 <span id="vasoQuedan">¡Quedan solo 6!</span></div>
       <div class="vaso-row"><span class="vaso-precio" id="vasoPrecio">$10.000</span><button class="vaso-btn" id="vasoBtn" onclick="agregarVaso(this)">🛒 ¡Lo quiero!</button></div>
     </div>
   </div>
   <script>
   // Stock compartido (api/stock.js): se descuenta cuando el cliente envía el pedido.
-  const STOCK_WEB = { 'Vaso Coca-Cola': { id:'vaso', quedan:8 } };
+  const STOCK_WEB = { 'Vaso Coca-Cola': { id:'vaso', quedan:6 } };
   function stockSinReservar(nombre){ const it = cartItems[nombre]; return it ? it.cantidad - (it.reservado || 0) : 0; }
   function stockPuedeSumar(nombre){
     const s = STOCK_WEB[nombre]; if (!s) return true;
