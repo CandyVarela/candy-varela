@@ -1594,6 +1594,60 @@
 </aside>
 <main>
 
+  <!-- MINI BANNER VASO COCA-COLA -->
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+  <div class="vaso-banner" id="vasococa" style="margin:0 0 28px;">
+    <div class="vaso-burbujas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="vaso-foto">
+      <img id="vasoImg" src="img/productos/vaso-coca-cola.jpg" alt="Vaso de aluminio Coca-Cola" loading="lazy">
+      <div class="vaso-sello" id="vasoSello"><span>¡VOLVIÓ!</span><b>🔥</b></div>
+    </div>
+    <div class="vaso-info">
+      <span class="vaso-tag" id="vasoTag">⚠️ ¡Solo 17 unidades disponibles!</span>
+      <div class="vaso-title">Vaso Coca-Cola</div>
+      <div class="vaso-sub">Vaso de aluminio <b>edición especial</b> 🥤 <span id="vasoQuedan">¡Quedan solo 17!</span></div>
+      <div class="vaso-row"><span class="vaso-precio" id="vasoPrecio">$10.000</span><button class="vaso-btn" id="vasoBtn" onclick="agregarVaso(this)">🛒 ¡Lo quiero!</button></div>
+    </div>
+  </div>
+  <script>
+  // Stock compartido (api/stock.js): se descuenta cuando el cliente envía el pedido.
+  const STOCK_WEB = { 'Vaso Coca-Cola': { id:'vaso', quedan:17 } };
+  function stockSinReservar(nombre){ const it = cartItems[nombre]; return it ? it.cantidad - (it.reservado || 0) : 0; }
+  function stockPuedeSumar(nombre){
+    const s = STOCK_WEB[nombre]; if (!s) return true;
+    if (stockSinReservar(nombre) < s.quedan) return true;
+    alert(s.quedan > 0 ? `Solo quedan ${s.quedan} unidades de ${nombre} 😮` : `¡Se agotó ${nombre}! 😢`);
+    return false;
+  }
+  function pintarVaso(){
+    const q = STOCK_WEB['Vaso Coca-Cola'].quedan, $ = id => document.getElementById(id);
+    if (!$('vasoBtn')) return;
+    if (q > 0) {
+      $('vasoTag').textContent = q === 1 ? '⚠️ ¡Última unidad disponible!' : `⚠️ ¡Solo ${q} unidades disponibles!`;
+      $('vasoQuedan').textContent = q === 1 ? '¡Queda solo 1!' : `¡Quedan solo ${q}!`;
+    } else {
+      $('vasoTag').textContent = '😱 ¡Se agotaron!';
+      $('vasoQuedan').textContent = 'Pronto vuelven';
+      $('vasoImg').style.cssText = 'filter:grayscale(1);opacity:0.6;';
+      $('vasoSello').className = 'vaso-sello vaso-sello-agotado'; $('vasoSello').innerHTML = '<span>AGO-<br>TADO</span>';
+      $('vasoPrecio').classList.add('vaso-precio-agotado');
+      $('vasoBtn').className = 'vaso-btn vaso-btn-agotado'; $('vasoBtn').disabled = true; $('vasoBtn').textContent = 'Agotado';
+    }
+  }
+  function aplicarStock(q){ for (const s of Object.values(STOCK_WEB)) if (q && typeof q[s.id] === 'number') s.quedan = q[s.id]; pintarVaso(); }
+  function cargarStock(){
+    fetch('/api/stock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'estado'})})
+      .then(r=>r.json()).then(j=>{ if (j.ok) aplicarStock(j.quedan); }).catch(()=>{});
+  }
+  function agregarVaso(btn){
+    if (!stockPuedeSumar('Vaso Coca-Cola')) return;
+    agregarKinder(btn,'Vaso Coca-Cola',10000);
+    setTimeout(()=>{ if (!btn.disabled) btn.textContent='🛒 ¡Lo quiero!'; },1450);
+  }
+  document.addEventListener('DOMContentLoaded', cargarStock);
+  </script>
+
+
   <!-- SECCIÓN REGALERÍA (carrusel) -->
   <section class="rg-section rgc" id="regalos">
     <div class="rgc-head">
@@ -1967,59 +2021,6 @@
       <div class="poke-row"><span class="poke-precio">$15.000</span><button class="poke-btn" onclick="agregarKinder(this,'Sobre Cartas Pokémon Originales',15000);setTimeout(()=>{this.textContent='⚡ ¡Lo quiero!'},1450)">⚡ ¡Lo quiero!</button></div>
     </div>
   </div>
-
-  <!-- MINI BANNER VASO COCA-COLA -->
-  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-  <div class="vaso-banner" id="vasococa" style="margin:0 0 28px;">
-    <div class="vaso-burbujas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="vaso-foto">
-      <img id="vasoImg" src="img/productos/vaso-coca-cola.jpg" alt="Vaso de aluminio Coca-Cola" loading="lazy">
-      <div class="vaso-sello" id="vasoSello"><span>¡VOLVIÓ!</span><b>🔥</b></div>
-    </div>
-    <div class="vaso-info">
-      <span class="vaso-tag" id="vasoTag">⚠️ ¡Solo 17 unidades disponibles!</span>
-      <div class="vaso-title">Vaso Coca-Cola</div>
-      <div class="vaso-sub">Vaso de aluminio <b>edición especial</b> 🥤 <span id="vasoQuedan">¡Quedan solo 17!</span></div>
-      <div class="vaso-row"><span class="vaso-precio" id="vasoPrecio">$10.000</span><button class="vaso-btn" id="vasoBtn" onclick="agregarVaso(this)">🛒 ¡Lo quiero!</button></div>
-    </div>
-  </div>
-  <script>
-  // Stock compartido (api/stock.js): se descuenta cuando el cliente envía el pedido.
-  const STOCK_WEB = { 'Vaso Coca-Cola': { id:'vaso', quedan:17 } };
-  function stockSinReservar(nombre){ const it = cartItems[nombre]; return it ? it.cantidad - (it.reservado || 0) : 0; }
-  function stockPuedeSumar(nombre){
-    const s = STOCK_WEB[nombre]; if (!s) return true;
-    if (stockSinReservar(nombre) < s.quedan) return true;
-    alert(s.quedan > 0 ? `Solo quedan ${s.quedan} unidades de ${nombre} 😮` : `¡Se agotó ${nombre}! 😢`);
-    return false;
-  }
-  function pintarVaso(){
-    const q = STOCK_WEB['Vaso Coca-Cola'].quedan, $ = id => document.getElementById(id);
-    if (!$('vasoBtn')) return;
-    if (q > 0) {
-      $('vasoTag').textContent = q === 1 ? '⚠️ ¡Última unidad disponible!' : `⚠️ ¡Solo ${q} unidades disponibles!`;
-      $('vasoQuedan').textContent = q === 1 ? '¡Queda solo 1!' : `¡Quedan solo ${q}!`;
-    } else {
-      $('vasoTag').textContent = '😱 ¡Se agotaron!';
-      $('vasoQuedan').textContent = 'Pronto vuelven';
-      $('vasoImg').style.cssText = 'filter:grayscale(1);opacity:0.6;';
-      $('vasoSello').className = 'vaso-sello vaso-sello-agotado'; $('vasoSello').innerHTML = '<span>AGO-<br>TADO</span>';
-      $('vasoPrecio').classList.add('vaso-precio-agotado');
-      $('vasoBtn').className = 'vaso-btn vaso-btn-agotado'; $('vasoBtn').disabled = true; $('vasoBtn').textContent = 'Agotado';
-    }
-  }
-  function aplicarStock(q){ for (const s of Object.values(STOCK_WEB)) if (q && typeof q[s.id] === 'number') s.quedan = q[s.id]; pintarVaso(); }
-  function cargarStock(){
-    fetch('/api/stock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'estado'})})
-      .then(r=>r.json()).then(j=>{ if (j.ok) aplicarStock(j.quedan); }).catch(()=>{});
-  }
-  function agregarVaso(btn){
-    if (!stockPuedeSumar('Vaso Coca-Cola')) return;
-    agregarKinder(btn,'Vaso Coca-Cola',10000);
-    setTimeout(()=>{ if (!btn.disabled) btn.textContent='🛒 ¡Lo quiero!'; },1450);
-  }
-  document.addEventListener('DOMContentLoaded', cargarStock);
-  </script>
 
   <!-- BANNER CLUB CANDY -->
   <div class="promo-club" id="clubcandy">
