@@ -13,6 +13,7 @@ const PRODUCTOS = {
   vaso: { nombre: 'Vaso Coca-Cola', ajustes: [
     { id: '2026-12-16-1746-restar2', restar: 2 },
     { id: '2026-12-16-1747-restar2b', restar: 2 },
+    { id: '2026-12-16-1824-quedan4', quedan: 4 },
   ] },
 };
 
