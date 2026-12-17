@@ -1611,7 +1611,7 @@
   </div>
   <script>
   // Stock compartido (api/stock.js): se descuenta cuando el cliente envía el pedido.
-  const STOCK_WEB = { 'Vaso Coca-Cola': { id:'vaso', quedan:2 } };
+  const STOCK_WEB = { 'Vaso Coca-Cola': { id:'vaso', quedan:0 } };
   function stockSinReservar(nombre){ const it = cartItems[nombre]; return it ? it.cantidad - (it.reservado || 0) : 0; }
   function stockPuedeSumar(nombre){
     const s = STOCK_WEB[nombre]; if (!s) return true;
@@ -1644,7 +1644,7 @@
     agregarKinder(btn,'Vaso Coca-Cola',10000);
     setTimeout(()=>{ if (!btn.disabled) btn.textContent='🛒 ¡Lo quiero!'; },1450);
   }
-  document.addEventListener('DOMContentLoaded', cargarStock);
+  document.addEventListener('DOMContentLoaded', ()=>{ pintarVaso(); cargarStock(); });
   </script>
 
 
