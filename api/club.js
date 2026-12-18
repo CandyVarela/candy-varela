@@ -6,6 +6,7 @@
 //   o UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN
 //   ADMIN_USER / ADMIN_PASSWORD           (las mismas del login)
 //   CLUB_META (opcional, sellos para el premio; por defecto 5)
+//   NTFY_TOPIC (opcional) canal de la app ntfy donde llega el aviso cuando alguien queda a 1 sello del regalo
 
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -50,6 +51,22 @@ const esAdmin = (b) =>
   !!limpio(process.env.ADMIN_PASSWORD) &&
   limpio(b.usuario).toLowerCase() === limpio(process.env.ADMIN_USER).toLowerCase() &&
   limpio(b.password) === limpio(process.env.ADMIN_PASSWORD);
+
+// Aviso al celular (app ntfy) cuando un cliente queda a 1 sello del regalo.
+async function avisarCasiPremio(tel) {
+  const topic = limpio(process.env.NTFY_TOPIC);
+  if (!topic || META < 2) return;
+  try {
+    const c = await cliente(tel);
+    if (!c || c.sellos !== META - 1) return;
+    // Sin datos personales: el nombre se ve en el panel (filtro de sellos).
+    await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
+      method: 'POST',
+      headers: { Title: 'Club Candy: a 1 sello del regalo', Tags: 'gift', Priority: 'high' },
+      body: `Un cliente llegó a ${c.sellos} sellos. Miralo en el panel del Club (filtro ${c.sellos} sellos).`,
+    });
+  } catch (e) {}
+}
 
 async function cliente(tel) {
   const arr = (await redis('HGETALL', `club:cli:${tel}`)) || [];
@@ -146,6 +163,7 @@ export default async function handler(req, res) {
         const total = await redis('HINCRBY', `club:cli:${tel}`, 'sellos', 1);
         await redis('ZADD', 'club:clientes', Date.now(), tel);
         const c = await cliente(tel); // si llegó a la meta, resetea la tarjeta y suma un premio
+        await avisarCasiPremio(tel);
         return res.json({ ok: true, meta: META, sellos: c.sellos, premios: c.premios, premio: total >= META });
       }
 
@@ -197,6 +215,7 @@ export default async function handler(req, res) {
         } else if (b.tipo === 'mas') {
           if (b.nombre) await redis('HSETNX', k, 'nombre', String(b.nombre).slice(0, 40));
           await redis('HINCRBY', k, 'sellos', 1);
+          await avisarCasiPremio(tel);
         } else if (b.tipo === 'menos') {
           if (!c || c.sellos <= 0) return res.status(400).json({ ok: false, error: 'No tiene sellos para quitar.' });
           await redis('HINCRBY', k, 'sellos', -1);
