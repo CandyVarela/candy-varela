@@ -1594,6 +1594,86 @@
 </aside>
 <main>
 
+  <!-- PREVENTA JAVA MONSTER (neón rosado) -->
+  <style>
+  .jmp{position:relative;overflow:hidden;background:#12020c;border:2px solid #ff3fb0;border-radius:22px;margin:0 0 28px;scroll-margin-top:120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);animation:jmpNeon 2.6s ease-in-out infinite}
+  @keyframes jmpNeon{0%,100%{box-shadow:0 0 8px #ff3fb0,0 0 26px rgba(255,63,176,.75),0 0 54px rgba(255,63,176,.4)}50%{box-shadow:0 0 4px #ff3fb0,0 0 14px rgba(255,63,176,.5),0 0 30px rgba(255,63,176,.25)}}
+  .jmp-foto{position:relative;min-height:100%}
+  .jmp-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
+  .jmp-info{padding:22px 20px;background:radial-gradient(circle at 80% 0,rgba(255,63,176,.35),transparent 60%)}
+  .jmp-tit{text-align:center;margin-bottom:14px}
+  .jmp-pre{margin:0;font-family:'Anton','Poppins',sans-serif;font-weight:400;font-size:clamp(3rem,6vw,4.2rem);line-height:1.05;letter-spacing:.04em;color:#fff;text-shadow:0 0 4px #fff,0 0 14px #ff3fb0,0 0 30px #ff3fb0,0 0 56px #ff3fb0;animation:jmpFlick 5s infinite}
+  @keyframes jmpFlick{0%,17%,21%,60%,63%,100%{opacity:1}19%,61.5%{opacity:.5}}
+  .jmp-prod{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.05rem;color:#ffd0ea;margin:2px 0 10px}
+  .jmp-valor{display:inline-flex;align-items:baseline;gap:8px;background:#ff3fb0;color:#fff;border-radius:14px;padding:6px 18px;font-family:'Poppins',sans-serif;font-weight:900;font-size:1.9rem;line-height:1.2;box-shadow:0 0 18px rgba(255,63,176,.9)}
+  .jmp-valor small{font-size:.9rem;font-weight:800}
+  .jmp-lista{display:flex;flex-direction:column;gap:9px}
+  .jmp-card{display:flex;align-items:center;gap:12px;background:#1f0716;border:1.5px solid rgba(255,63,176,.6);border-radius:14px;padding:7px 10px 7px 7px}
+  .jmp-card img{width:42px;height:71px;object-fit:cover;border-radius:8px;flex:none;box-shadow:0 0 10px color-mix(in srgb,var(--c) 60%,transparent)}
+  .jmp-dat{flex:1;min-width:0}
+  .jmp-nombre{font-family:'Nunito',sans-serif;line-height:1.2;color:#fff}
+  .jmp-nombre b{display:block;font-family:'Poppins',sans-serif;font-weight:800;font-size:1rem;color:var(--c)}
+  .jmp-nombre small{font-size:.72rem;font-weight:700;color:#ffc4e4}
+  .jmp-precio{font-family:'Poppins',sans-serif;font-weight:800;font-size:.95rem;color:#fff}
+  .jmp-btn{flex:none;min-height:44px;background:#ff3fb0;color:#fff;border:none;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.86rem;padding:0 16px;cursor:pointer;box-shadow:0 0 12px rgba(255,63,176,.8)}
+  .jmp-btn.agregado{background:#fff;color:#c4137f}
+  .jmp-btn:active{transform:scale(.96)}
+  @media(max-width:760px){.jmp{grid-template-columns:1fr}.jmp-prod{font-size:.9rem}.jmp-foto img{position:static;height:auto;aspect-ratio:1/.92}.jmp-info{padding:16px 12px 16px}}
+  @media(prefers-reduced-motion:reduce){.jmp,.jmp-pre{animation:none}}
+  </style>
+  <section class="jmp" id="preventaJava">
+    <div class="jmp-foto"><img src="img/productos/java-monster-preventa.jpg" alt="Java Monster: Irish Blend, Loca Moca, Mean Bean, Salted Caramel y Café Latte"></div>
+    <div class="jmp-info">
+      <div class="jmp-tit">
+        <h2 class="jmp-pre">PREVENTA</h2>
+        <div class="jmp-prod">Java Monster · Café + Energía · 5 sabores</div>
+        <div class="jmp-valor">$20.000 <small>cada una</small></div>
+      </div>
+      <div class="jmp-lista">
+        <div class="jmp-card" style="--c:#4be04a">
+          <img src="img/productos/java-preventa-irish-blend.jpg" alt="Java Monster Irish Blend">
+          <div class="jmp-dat">
+            <div class="jmp-nombre"><small>Java Monster</small> <b>Irish Blend</b> <small>(Preventa)</small></div>
+            <div class="jmp-precio">$20.000</div>
+          </div>
+          <button class="jmp-btn" onclick="agregarKinder(this,'Java Monster Irish Blend (Preventa)',20000)">+ Agregar</button>
+        </div>
+        <div class="jmp-card" style="--c:#e08a6a">
+          <img src="img/productos/java-preventa-loca-moca.jpg" alt="Java Monster Loca Moca">
+          <div class="jmp-dat">
+            <div class="jmp-nombre"><small>Java Monster</small> <b>Loca Moca</b> <small>(Preventa)</small></div>
+            <div class="jmp-precio">$20.000</div>
+          </div>
+          <button class="jmp-btn" onclick="agregarKinder(this,'Java Monster Loca Moca (Preventa)',20000)">+ Agregar</button>
+        </div>
+        <div class="jmp-card" style="--c:#ffe08a">
+          <img src="img/productos/java-preventa-mean-bean.jpg" alt="Java Monster Mean Bean">
+          <div class="jmp-dat">
+            <div class="jmp-nombre"><small>Java Monster</small> <b>Mean Bean</b> <small>(Preventa)</small></div>
+            <div class="jmp-precio">$20.000</div>
+          </div>
+          <button class="jmp-btn" onclick="agregarKinder(this,'Java Monster Mean Bean (Preventa)',20000)">+ Agregar</button>
+        </div>
+        <div class="jmp-card" style="--c:#ff9d2e">
+          <img src="img/productos/java-preventa-salted-caramel.jpg" alt="Java Monster Salted Caramel">
+          <div class="jmp-dat">
+            <div class="jmp-nombre"><small>Java Monster</small> <b>Salted Caramel</b> <small>(Preventa)</small></div>
+            <div class="jmp-precio">$20.000</div>
+          </div>
+          <button class="jmp-btn" onclick="agregarKinder(this,'Java Monster Salted Caramel (Preventa)',20000)">+ Agregar</button>
+        </div>
+        <div class="jmp-card" style="--c:#d9b48a">
+          <img src="img/productos/java-preventa-cafe-latte.jpg" alt="Java Monster Café Latte">
+          <div class="jmp-dat">
+            <div class="jmp-nombre"><small>Java Monster</small> <b>Café Latte</b> <small>(Preventa)</small></div>
+            <div class="jmp-precio">$20.000</div>
+          </div>
+          <button class="jmp-btn" onclick="agregarKinder(this,'Java Monster Café Latte (Preventa)',20000)">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- MINI BANNER VASO COCA-COLA -->
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
   <div class="vaso-banner" id="vasococa" style="margin:0 0 28px;">
@@ -7230,7 +7310,7 @@ html.navidad .sello-fab{bottom:84px}
   function _buildProdsFromDOM(){
     const seen = new Set();
     const out = [];
-    const cardSelectors = ['.cat-card','.beb-card','.box-card-item','.cho-card','.imp-card','.kinder-card','.letras-card','.snk-card','.viral-card','.emp-card'];
+    const cardSelectors = ['.cat-card','.beb-card','.box-card-item','.cho-card','.imp-card','.kinder-card','.letras-card','.snk-card','.viral-card','.emp-card','.jmp-card'];
     document.querySelectorAll(cardSelectors.join(',')).forEach(function(c){
       const nombreEl = c.querySelector('[class*="nombre"], [class*="title"]');
       if(!nombreEl) return;
