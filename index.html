@@ -1617,6 +1617,9 @@
   .jmp-precio{font-family:'Poppins',sans-serif;font-weight:800;font-size:.95rem;color:#fff}
   .jmp-btn{flex:none;min-height:44px;background:#ff3fb0;color:#fff;border:none;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.86rem;padding:0 16px;cursor:pointer;box-shadow:0 0 12px rgba(255,63,176,.8)}
   .jmp-btn.agregado{background:#fff;color:#c4137f}
+  .jmp-stock{font-family:'Nunito',sans-serif;font-weight:800;font-size:.76rem;color:#ff9ad4}
+  .jmp-off img{opacity:.45;filter:grayscale(1)} .jmp-off .jmp-precio,.jmp-off .jmp-stock,.jmp-off .jmp-nombre b{color:#aaa}
+  .jmp-btn:disabled{background:#4a3a44;color:#bbb;box-shadow:none;cursor:not-allowed}
   .jmp-btn:active{transform:scale(.96)}
   @media(max-width:760px){.jmp{grid-template-columns:1fr}.jmp-prod{font-size:.9rem}.jmp-foto img{position:static;height:auto;aspect-ratio:1/.92}.jmp-info{padding:16px 12px 16px}}
   @media(prefers-reduced-motion:reduce){.jmp,.jmp-pre{animation:none}}
@@ -1630,43 +1633,48 @@
         <div class="jmp-valor">$20.000 <small>cada una</small></div>
       </div>
       <div class="jmp-lista">
-        <div class="jmp-card" style="--c:#4be04a">
+        <div class="jmp-card" data-n="Java Monster Irish Blend (Preventa)" style="--c:#4be04a">
           <img src="img/productos/java-preventa-irish-blend.jpg" alt="Java Monster Irish Blend">
           <div class="jmp-dat">
             <div class="jmp-nombre"><small>Java Monster</small> <b>Irish Blend</b> <small>(Preventa)</small></div>
             <div class="jmp-precio">$20.000</div>
+            <div class="jmp-stock">⚡ Solo 2 unidades</div>
           </div>
           <button class="jmp-btn" onclick="agregarKinder(this,'Java Monster Irish Blend (Preventa)',20000)">+ Agregar</button>
         </div>
-        <div class="jmp-card" style="--c:#e08a6a">
+        <div class="jmp-card" data-n="Java Monster Loca Moca (Preventa)" style="--c:#e08a6a">
           <img src="img/productos/java-preventa-loca-moca.jpg" alt="Java Monster Loca Moca">
           <div class="jmp-dat">
             <div class="jmp-nombre"><small>Java Monster</small> <b>Loca Moca</b> <small>(Preventa)</small></div>
             <div class="jmp-precio">$20.000</div>
+            <div class="jmp-stock">⚡ Solo 2 unidades</div>
           </div>
           <button class="jmp-btn" onclick="agregarKinder(this,'Java Monster Loca Moca (Preventa)',20000)">+ Agregar</button>
         </div>
-        <div class="jmp-card" style="--c:#ffe08a">
+        <div class="jmp-card" data-n="Java Monster Mean Bean (Preventa)" style="--c:#ffe08a">
           <img src="img/productos/java-preventa-mean-bean.jpg" alt="Java Monster Mean Bean">
           <div class="jmp-dat">
             <div class="jmp-nombre"><small>Java Monster</small> <b>Mean Bean</b> <small>(Preventa)</small></div>
             <div class="jmp-precio">$20.000</div>
+            <div class="jmp-stock">⚡ Solo 2 unidades</div>
           </div>
           <button class="jmp-btn" onclick="agregarKinder(this,'Java Monster Mean Bean (Preventa)',20000)">+ Agregar</button>
         </div>
-        <div class="jmp-card" style="--c:#ff9d2e">
+        <div class="jmp-card" data-n="Java Monster Salted Caramel (Preventa)" style="--c:#ff9d2e">
           <img src="img/productos/java-preventa-salted-caramel.jpg" alt="Java Monster Salted Caramel">
           <div class="jmp-dat">
             <div class="jmp-nombre"><small>Java Monster</small> <b>Salted Caramel</b> <small>(Preventa)</small></div>
             <div class="jmp-precio">$20.000</div>
+            <div class="jmp-stock">⚡ Solo 2 unidades</div>
           </div>
           <button class="jmp-btn" onclick="agregarKinder(this,'Java Monster Salted Caramel (Preventa)',20000)">+ Agregar</button>
         </div>
-        <div class="jmp-card" style="--c:#d9b48a">
+        <div class="jmp-card" data-n="Java Monster Café Latte (Preventa)" style="--c:#d9b48a">
           <img src="img/productos/java-preventa-cafe-latte.jpg" alt="Java Monster Café Latte">
           <div class="jmp-dat">
             <div class="jmp-nombre"><small>Java Monster</small> <b>Café Latte</b> <small>(Preventa)</small></div>
             <div class="jmp-precio">$20.000</div>
+            <div class="jmp-stock">⚡ Solo 2 unidades</div>
           </div>
           <button class="jmp-btn" onclick="agregarKinder(this,'Java Monster Café Latte (Preventa)',20000)">+ Agregar</button>
         </div>
@@ -1691,7 +1699,14 @@
   </div>
   <script>
   // Stock compartido (api/stock.js): se descuenta cuando el cliente envía el pedido.
-  const STOCK_WEB = { 'Vaso Coca-Cola': { id:'vaso', quedan:0 } };
+  const STOCK_WEB = {
+    'Vaso Coca-Cola': { id:'vaso', quedan:0 },
+    'Java Monster Irish Blend (Preventa)': { id:'java-irish', quedan:2 },
+    'Java Monster Loca Moca (Preventa)': { id:'java-moca', quedan:2 },
+    'Java Monster Mean Bean (Preventa)': { id:'java-bean', quedan:2 },
+    'Java Monster Salted Caramel (Preventa)': { id:'java-caramel', quedan:2 },
+    'Java Monster Café Latte (Preventa)': { id:'java-latte', quedan:2 },
+  };
   function stockSinReservar(nombre){ const it = cartItems[nombre]; return it ? it.cantidad - (it.reservado || 0) : 0; }
   function stockPuedeSumar(nombre){
     const s = STOCK_WEB[nombre]; if (!s) return true;
@@ -1714,7 +1729,15 @@
       $('vasoBtn').className = 'vaso-btn vaso-btn-agotado'; $('vasoBtn').disabled = true; $('vasoBtn').textContent = 'Agotado';
     }
   }
-  function aplicarStock(q){ for (const s of Object.values(STOCK_WEB)) if (q && typeof q[s.id] === 'number') s.quedan = q[s.id]; pintarVaso(); }
+  function aplicarStock(q){ for (const s of Object.values(STOCK_WEB)) if (q && typeof q[s.id] === 'number') s.quedan = q[s.id]; pintarVaso(); pintarJava(); }
+  function pintarJava(){
+    document.querySelectorAll('.jmp-card[data-n]').forEach(c=>{
+      const q = STOCK_WEB[c.dataset.n].quedan, b = c.querySelector('.jmp-btn'), t = c.querySelector('.jmp-stock');
+      c.classList.toggle('jmp-off', q <= 0); b.disabled = q <= 0;
+      t.textContent = q <= 0 ? 'Sin unidades' : q === 1 ? '🔥 ¡Última unidad!' : `⚡ Solo ${q} unidades`;
+      if (q <= 0) b.textContent = 'Agotado'; else if (b.textContent === 'Agotado') b.textContent = '+ Agregar';
+    });
+  }
   function cargarStock(){
     fetch('/api/stock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'estado'})})
       .then(r=>r.json()).then(j=>{ if (j.ok) aplicarStock(j.quedan); }).catch(()=>{});
@@ -7049,6 +7072,7 @@ html.navidad .sello-fab{bottom:84px}
     setTimeout(() => { badge.textContent = 'Europa 500ml'; badge.classList.remove('agregado'); add.textContent = '+ Agregar $15.000'; }, 1400);
   }
   function agregarKinder(btn, nombre, precio) {
+    if (typeof stockPuedeSumar === 'function' && !stockPuedeSumar(nombre)) return;
     cartCount++; cartTotal += precio;
     if (!cartItems[nombre]) cartItems[nombre] = { cantidad: 0, precio };
     cartItems[nombre].cantidad++;

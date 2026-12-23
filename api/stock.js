@@ -18,6 +18,12 @@ const PRODUCTOS = {
     { id: '2026-12-16-2046-quedan2', quedan: 2 },
     { id: '2026-12-17-2018-agotado', quedan: 0 },
   ] },
+  // Preventa Java Monster: 2 unidades por sabor
+  'java-irish': { nombre: 'Java Monster Irish Blend (Preventa)', ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
+  'java-moca': { nombre: 'Java Monster Loca Moca (Preventa)', ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
+  'java-bean': { nombre: 'Java Monster Mean Bean (Preventa)', ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
+  'java-caramel': { nombre: 'Java Monster Salted Caramel (Preventa)', ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
+  'java-latte': { nombre: 'Java Monster Café Latte (Preventa)', ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
 };
 
 async function redis(...cmd) {
@@ -55,10 +61,13 @@ async function aplicar(p, a) {
     await redis('SET', `${K(p)}:quedan`, a.quedan);
   }
 }
+const sincronizados = new Set(); // evita repetir consultas mientras la función sigue activa
 async function sincronizar(p) {
+  if (sincronizados.has(p)) return;
   const prod = PRODUCTOS[p];
   const lista = prod.ajustes || (prod.ajuste ? [prod.ajuste] : []);
   for (const a of lista) await aplicar(p, a);
+  sincronizados.add(p);
 }
 async function quedan(p) {
   await sincronizar(p);
@@ -75,7 +84,7 @@ export default async function handler(req, res) {
     switch (b.action) {
       case 'estado': {
         const o = {};
-        for (const p of Object.keys(PRODUCTOS)) o[p] = await quedan(p);
+        await Promise.all(Object.keys(PRODUCTOS).map(async (p) => { o[p] = await quedan(p); }));
         return res.json({ ok: true, quedan: o });
       }
 
