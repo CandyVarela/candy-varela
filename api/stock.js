@@ -19,11 +19,11 @@ const PRODUCTOS = {
     { id: '2026-12-17-2018-agotado', quedan: 0 },
   ] },
   // Preventa Java Monster: 2 unidades por sabor
-  'java-irish': { nombre: 'Java Monster Irish Blend (Preventa)', ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
-  'java-moca': { nombre: 'Java Monster Loca Moca (Preventa)', ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
-  'java-bean': { nombre: 'Java Monster Mean Bean (Preventa)', ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
-  'java-caramel': { nombre: 'Java Monster Salted Caramel (Preventa)', ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
-  'java-latte': { nombre: 'Java Monster Café Latte (Preventa)', ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
+  'java-irish': { nombre: 'Java Monster Irish Blend (Preventa)', preventa: true, ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
+  'java-moca': { nombre: 'Java Monster Loca Moca (Preventa)', preventa: true, ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
+  'java-bean': { nombre: 'Java Monster Mean Bean (Preventa)', preventa: true, ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
+  'java-caramel': { nombre: 'Java Monster Salted Caramel (Preventa)', preventa: true, ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
+  'java-latte': { nombre: 'Java Monster Café Latte (Preventa)', preventa: true, ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
 };
 
 async function redis(...cmd) {
@@ -93,6 +93,11 @@ export default async function handler(req, res) {
         if (await limite(`stock:rl:${ip}`, 10, 600)) return res.status(429).json({ ok: false, error: 'Demasiados intentos. Probá en unos minutos.' });
         const items = b.items && typeof b.items === 'object' ? b.items : {};
         const hechos = [];
+        // Preventa: sin comprobante cargado no se reserva.
+        if (Object.keys(items).some((p) => PRODUCTOS[p] && PRODUCTOS[p].preventa)) {
+          const nro = limpio(b.pedido).slice(0, 20).replace(/[^\w-]/g, '');
+          if (!nro || !(await redis('EXISTS', `pedidos:comp:${nro}`))) return res.status(402).json({ ok: false, error: 'Falta el comprobante de pago de la preventa.' });
+        }
         for (const [p, c] of Object.entries(items)) {
           const cant = Math.floor(Number(c));
           if (!PRODUCTOS[p] || !(cant >= 1 && cant <= 50)) continue;

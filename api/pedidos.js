@@ -11,6 +11,7 @@ const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TO
 
 const K_LISTA = 'pedidos:lista';      // lista de ids, el más nuevo primero
 const K_PED = (id) => `pedidos:p:${id}`;
+const K_COMP = (id) => `pedidos:comp:${id}`; // comprobante de pago (se borra solo a los 90 días)
 const METODOS = ['transferencia', 'envio', 'efectivo'];
 const ESTADOS = ['pendiente', 'pagado', 'anulado'];
 
@@ -43,6 +44,24 @@ export default async function handler(req, res) {
 
   try {
     switch (b.action) {
+      case 'comprobante': {
+        // El cliente sube el comprobante de una preventa. Solo se ve desde el panel admin.
+        if (await limite(`pedidos:rlc:${ip}`, 8, 600)) return res.status(429).json({ ok: false, error: 'Demasiados intentos. Probá en unos minutos.' });
+        const nro = limpio(b.nro).slice(0, 20).replace(/[^\w-]/g, '');
+        const archivo = String(b.archivo || '');
+        if (!nro) return res.status(400).json({ ok: false, error: 'Falta el número de pedido.' });
+        if (archivo.length < 1000 || archivo.length > 720000 || !/^data:(image\/jpeg|application\/pdf);base64,[A-Za-z0-9+/]+={0,2}$/.test(archivo)) return res.status(400).json({ ok: false, error: 'El comprobante no es válido. Subí una captura o un PDF.' });
+        await redis('SET', K_COMP(nro), archivo, 'EX', 90 * 86400, 'NX');
+        return res.json({ ok: true });
+      }
+
+      case 'verComprobante': {
+        if (!esAdmin(b)) return res.status(401).json({ ok: false, error: 'Usuario o contraseña incorrectos' });
+        const v = await redis('GET', K_COMP(limpio(b.id).slice(0, 20)));
+        if (!v) return res.status(404).json({ ok: false, error: 'No hay comprobante guardado para ese pedido.' });
+        return res.json({ ok: true, archivo: v });
+      }
+
       case 'registrar': {
         if (await limite(`pedidos:rl:${ip}`, 8, 600)) return res.status(429).json({ ok: false, error: 'Demasiados pedidos seguidos.' });
         const nro = limpio(b.nro).slice(0, 20).replace(/[^\w-]/g, '');
@@ -58,6 +77,7 @@ export default async function handler(req, res) {
         const id = nro;
         const existe = await redis('EXISTS', K_PED(id));
         const ped = { id, fecha: Date.now(), items, total, metodo, estado: 'pendiente' };
+        if (await redis('EXISTS', K_COMP(id))) ped.comp = true;
         await redis('SET', K_PED(id), JSON.stringify(ped));
         if (!existe) await redis('LPUSH', K_LISTA, id);
         return res.json({ ok: true });

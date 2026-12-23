@@ -131,10 +131,22 @@ function pintar(){
     return `<div class="ped ${p.estado}"><div class="top"><span>#${esc(p.id)} · ${f}</span><span>${plata(p.total)}</span></div>
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="note">${METODO[p.metodo]||''}</span><span class="pill ${p.estado}">${est}</span></div>
       <ul>${p.items.map(it=>`<li>${esc(it.n)} x${it.c}</li>`).join('')}</ul>
-      <div class="acc">${p.estado!=='pagado'?`<button data-id="${esc(p.id)}" data-e="pagado">✓ Pagado</button>`:''}${p.estado!=='anulado'?`<button data-id="${esc(p.id)}" data-e="anulado">No se concretó</button>`:''}${p.estado!=='pendiente'?`<button data-id="${esc(p.id)}" data-e="pendiente">Volver a pendiente</button>`:''}</div></div>`;
+      <div class="acc">${p.comp?`<button data-comp="${esc(p.id)}">📎 Ver comprobante</button>`:''}${p.estado!=='pagado'?`<button data-id="${esc(p.id)}" data-e="pagado">✓ Pagado</button>`:''}${p.estado!=='anulado'?`<button data-id="${esc(p.id)}" data-e="anulado">No se concretó</button>`:''}${p.estado!=='pendiente'?`<button data-id="${esc(p.id)}" data-e="pendiente">Volver a pendiente</button>`:''}</div></div>`;
   }).join(''):'<p class="note">No hay pedidos en este período.</p>';
 }
 $('lista').onclick=async e=>{
+  const v=e.target.closest('button[data-comp]');
+  if(v){
+    v.disabled=true; err('appErr','');
+    try{
+      const j=await api({action:'verComprobante',id:v.dataset.comp}), pdf=j.archivo.startsWith('data:application/pdf;');
+      const bl=await (await fetch(j.archivo)).blob(), el=document.createElement(pdf?'a':'img'), u=URL.createObjectURL(bl);
+      if(pdf){el.href=u;el.target='_blank';el.rel='noopener';el.textContent='Abrir PDF del comprobante';}
+      else{el.src=u;el.alt='Comprobante';el.style.cssText='width:100%;border-radius:12px';}
+      v.closest('.ped').appendChild(el); v.remove();
+    }catch(x){err('appErr',x.message); v.disabled=false;}
+    return;
+  }
   const b=e.target.closest('button[data-id]'); if(!b) return;
   b.disabled=true; err('appErr','');
   try{const j=await api({action:'estado',id:b.dataset.id,estado:b.dataset.e}); const i=pedidos.findIndex(p=>p.id===j.pedido.id); if(i>=0) pedidos[i]=j.pedido; pintar();}

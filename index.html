@@ -1607,6 +1607,7 @@
   .jmp-prod{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.05rem;color:#ffd0ea;margin:2px 0 10px}
   .jmp-valor{display:inline-flex;align-items:baseline;gap:8px;background:#ff3fb0;color:#fff;border-radius:14px;padding:6px 18px;font-family:'Poppins',sans-serif;font-weight:900;font-size:1.9rem;line-height:1.2;box-shadow:0 0 18px rgba(255,63,176,.9)}
   .jmp-valor small{font-size:.9rem;font-weight:800}
+  .jmp-cond{font-family:'Nunito',sans-serif;font-weight:800;font-size:.82rem;color:#ffd0ea;margin-top:10px}
   .jmp-lista{display:flex;flex-direction:column;gap:9px}
   .jmp-card{display:flex;align-items:center;gap:12px;background:#1f0716;border:1.5px solid rgba(255,63,176,.6);border-radius:14px;padding:7px 10px 7px 7px}
   .jmp-card img{width:42px;height:71px;object-fit:cover;border-radius:8px;flex:none;box-shadow:0 0 10px color-mix(in srgb,var(--c) 60%,transparent)}
@@ -1631,6 +1632,7 @@
         <h2 class="jmp-pre">PREVENTA</h2>
         <div class="jmp-prod">Java Monster · Café + Energía · 5 sabores</div>
         <div class="jmp-valor">$20.000 <small>cada una</small></div>
+        <div class="jmp-cond">💳 Se paga por transferencia · se confirma con el comprobante</div>
       </div>
       <div class="jmp-lista">
         <div class="jmp-card" data-n="Java Monster Irish Blend (Preventa)" style="--c:#4be04a">
@@ -7183,7 +7185,9 @@ html.navidad .sello-fab{bottom:84px}
   let pedidoNro = '';
   function enviarPedidoWhatsApp() {
     if (cartCount === 0) return;
-    pedidoNro = 'CV-' + Date.now().toString().slice(-5);
+    const prev = hayPreventa();
+    pedidoNro = 'CV-' + Date.now().toString().slice(prev ? -8 : -5);
+    prepararPreventa(prev);
     let items = '';
     for (const [nombre, info] of Object.entries(cartItems)) items += `<li><span>${nombre} x${info.cantidad}</span></li>`;
     document.getElementById('pagoNro').textContent = '#' + pedidoNro;
@@ -7196,6 +7200,46 @@ html.navidad .sello-fab{bottom:84px}
     iniciarTimerPago();
   }
   let timerPago;
+  // ── PREVENTA: pago por transferencia y comprobante obligatorios ──
+  let compData = '', compSubido = '';
+  function hayPreventa(){ return Object.keys(cartItems).some(n => /\(Preventa\)$/.test(n)); }
+  function prepararPreventa(prev){
+    document.getElementById('modalPago').classList.toggle('pg-prev', prev);
+    compData = ''; compSubido = '';
+    document.getElementById('pgComp').value = '';
+    estadoComp('', '');
+    cambiarEntrega();
+    if (prev) cargarStock();
+  }
+  function estadoComp(txt, tipo){
+    const e = document.getElementById('pgCompEst'); e.textContent = txt; e.className = 'pg-comp-est ' + tipo;
+    document.getElementById('pgPrevBtn').disabled = !compData;
+  }
+  function leerArchivo(f){ return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(f); }); }
+  async function elegirComprobante(inp){
+    const f = inp.files[0]; compData = ''; compSubido = '';
+    if (!f) return estadoComp('', '');
+    estadoComp('Cargando…', '');
+    const MAX = 700000;
+    try {
+      let d;
+      if (f.type === 'application/pdf') {
+        if (f.size > 500000) return estadoComp('El PDF es muy pesado. Subí una captura de pantalla.', 'mal');
+        d = 'data:application/pdf;base64,' + (await leerArchivo(f)).split(',')[1];
+      } else {
+        const url = URL.createObjectURL(f), im = new Image();
+        await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = url; });
+        const k = Math.min(1, 1500 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        d = c.toDataURL('image/jpeg', 0.75); if (d.length > MAX) d = c.toDataURL('image/jpeg', 0.45);
+      }
+      if (d.length > MAX) return estadoComp('El archivo es muy pesado. Subí una captura de pantalla.', 'mal');
+      compData = d; estadoComp('✅ Comprobante cargado', 'bien');
+    } catch(e) { estadoComp('No pudimos leer ese archivo. Subí una captura o un PDF.', 'mal'); }
+  }
+  function enviarPreventa(){ enviarPedidoFinal(document.querySelector('input[name="pgEntrega"]:checked').value === 'envio' ? 'envio' : 'transferencia'); }
   function iniciarTimerPago() {
     clearInterval(timerPago);
     let seg = 30 * 60;
@@ -7205,9 +7249,11 @@ html.navidad .sello-fab{bottom:84px}
   }
   function cambiarEntrega() {
     const envio = document.querySelector('input[name="pgEntrega"]:checked').value === 'envio';
-    document.getElementById('pgPasosEnvio').style.display = envio ? '' : 'none';
-    document.getElementById('pgPasosRetiro').style.display = envio ? 'none' : '';
-    document.querySelector('#modalPago .pg-total span').textContent = envio ? 'Total productos (+ envío)' : 'Total a transferir';
+    const prev = hayPreventa();
+    document.getElementById('pgPasosEnvio').style.display = envio && !prev ? '' : 'none';
+    document.getElementById('pgPasosRetiro').style.display = envio || prev ? 'none' : '';
+    document.getElementById('pgPrevEnvio').style.display = envio ? '' : 'none';
+    document.querySelector('#modalPago .pg-total span').textContent = envio && !prev ? 'Total productos (+ envío)' : 'Total a transferir';
   }
   function cerrarPago() {
     document.getElementById('modalPago').classList.remove('open');
@@ -7221,14 +7267,22 @@ html.navidad .sello-fab{bottom:84px}
   function fallbackCopy(txt, ok) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch(e) {} ta.remove(); }
   async function enviarPedidoFinal(metodo) {
     let waWin = null;
+    const prev = hayPreventa();
+    if (prev && (metodo === 'efectivo' || !compData)) { alert('La preventa se paga por transferencia. Subí el comprobante para confirmar tu lata.'); return; }
     const reservar = {};
     for (const [nombre, s] of Object.entries(STOCK_WEB)) { const f = stockSinReservar(nombre); if (f > 0) reservar[s.id] = f; }
     if (Object.keys(reservar).length) {
       waWin = window.open('', '_blank'); // se abre ya para que el celu no bloquee la ventana
       try {
+        if (prev && compSubido !== pedidoNro) {
+          const rc = await fetch('/api/pedidos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'comprobante',nro:pedidoNro,archivo:compData})});
+          const jc = await rc.json();
+          if (!jc.ok) { if (waWin) waWin.close(); alert(jc.error || 'No pudimos subir el comprobante. Probá de nuevo.'); return; }
+          compSubido = pedidoNro;
+        }
         const r = await fetch('/api/stock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'reservar',items:reservar,pedido:pedidoNro})});
         const j = await r.json();
-        if (!j.ok) { if (waWin) waWin.close(); if (j.producto && typeof j.quedan === 'number') aplicarStock({[j.producto]: j.quedan}); alert((j.error || 'No se pudo confirmar el stock.') + ' Ajustá la cantidad en el carrito.'); cerrarPago(); abrirCarrito(); return; }
+        if (!j.ok) { if (waWin) waWin.close(); if (j.producto && typeof j.quedan === 'number') aplicarStock({[j.producto]: j.quedan}); alert((j.error || 'No se pudo confirmar el stock.') + (prev ? ' Si ya transferiste, escribinos por WhatsApp con el comprobante y lo resolvemos.' : ' Ajustá la cantidad en el carrito.')); cerrarPago(); abrirCarrito(); return; }
         for (const nombre of Object.keys(STOCK_WEB)) if (cartItems[nombre]) cartItems[nombre].reservado = cartItems[nombre].cantidad;
         aplicarStock(j.quedan);
       } catch(e) { if (waWin) waWin.close(); alert('No pudimos confirmar el stock. Probá de nuevo.'); return; }
@@ -7237,7 +7291,8 @@ html.navidad .sello-fab{bottom:84px}
     for (const [nombre, info] of Object.entries(cartItems)) detalle += `▪ ${nombre} x${info.cantidad}\n`;
     if (promoMeuDescuento()) detalle += `⚡ Promo Monster 2x$26.000: −$${promoMeuDescuento().toLocaleString('es-AR')}\n`;
     detalle += `\n💰 *Total: $${totalFinal().toLocaleString('es-AR')}*\n\n`;
-    if (metodo === 'transferencia') detalle += `🏪 Retiro en el local\n✅ Ya transferí al alias *${PAGO.alias}*. Te adjunto el comprobante 👇`;
+    if (prev) detalle += `⚡ *PREVENTA* · ${metodo === 'envio' ? '📦 Quiero envío por Correo Argentino (el envío se paga aparte)' : '🏪 Retiro en el local'}\n✅ Ya transferí al alias *${PAGO.alias}* y cargué el comprobante en la web. También te lo adjunto acá 👇${metodo === 'envio' ? '\nMi código postal es: ' : ''}`;
+    else if (metodo === 'transferencia') detalle += `🏪 Retiro en el local\n✅ Ya transferí al alias *${PAGO.alias}*. Te adjunto el comprobante 👇`;
     else if (metodo === 'envio') detalle += `📦 Quiero envío por Correo Argentino.\nMi código postal es: `;
     else detalle += `💵 Pago en efectivo al retirar. ¿Cuándo puedo pasar?`;
     const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(detalle)}`;
@@ -7522,6 +7577,16 @@ html.navidad .sello-fab{bottom:84px}
 #modalPago .pg-entrega label{flex:1;border:2px solid #f3c1dc;border-radius:12px;padding:10px 8px;font-weight:700;font-size:.85rem;cursor:pointer;display:flex;align-items:center;gap:6px}
 #modalPago .pg-entrega label:has(input:checked){border-color:#e91e8c;background:#fff0f7}
 #modalPago .pg-pasos{margin:0 0 12px;padding-left:20px;font-size:.85rem;line-height:1.6}
+#modalPago .pg-solo-prev{display:none}
+#modalPago.pg-prev .pg-solo-prev{display:block}
+#modalPago.pg-prev .pg-timer,#modalPago.pg-prev .pg-link{display:none}
+#modalPago .pg-aviso{background:#ffe3f2;border:2px solid #e91e8c;border-radius:12px;padding:10px 12px;font-size:.86rem;font-weight:700;margin-bottom:14px;line-height:1.45}
+#modalPago .pg-file{display:block;border:2px dashed #e91e8c;border-radius:12px;padding:14px;text-align:center;font-weight:800;color:#c4137f;cursor:pointer;margin-bottom:6px}
+#modalPago .pg-file input{position:absolute;opacity:0;width:1px;height:1px}
+#modalPago .pg-file:focus-within{outline:3px solid #ffb3da}
+#modalPago .pg-comp-est{min-height:1.3em;text-align:center;font-size:.84rem;font-weight:800;margin-bottom:8px}
+#modalPago .pg-comp-est.bien{color:#1f8a4c}#modalPago .pg-comp-est.mal{color:#c0182f}
+#modalPago .pg-main:disabled{background:#ddd;color:#888;cursor:not-allowed}
 #modalPago .pg-link{display:block;width:100%;background:none;border:none;color:#888;text-decoration:underline;font-size:.8rem;padding:6px;cursor:pointer}
 .cart-pago{background:#fff0f7;border:1.5px solid #f3c1dc;border-radius:14px;padding:12px 14px;margin-top:14px}
 .cart-pago-tit{font-weight:900;color:#e91e8c;margin-bottom:6px}
@@ -7543,11 +7608,19 @@ html.navidad .sello-fab{bottom:84px}
       <div class="pg-row"><div><span class="pg-lbl">Titular</span><span class="pg-val">Sosa Cristian Ezequiel</span></div></div>
       <div class="pg-row"><div><span class="pg-lbl">Billetera</span><span class="pg-val">Mercado Pago</span></div></div>
     </div>
+    <div class="pg-aviso pg-solo-prev">⚡ Tu pedido tiene productos en <b>preventa</b>: se pagan ahora por transferencia y se confirman solo con el comprobante.</div>
     <div class="pg-timer">⏳ Te reservamos el pedido por <b id="pagoTimer">30:00</b> min</div>
     <div class="pg-lbl" style="margin-bottom:6px;font-weight:800;color:#3f3d38;font-size:.85rem">¿Cómo lo recibís?</div>
     <div class="pg-entrega">
       <label><input type="radio" name="pgEntrega" value="retiro" checked onchange="cambiarEntrega()"> 🏪 Retiro en el local</label>
       <label><input type="radio" name="pgEntrega" value="envio" onchange="cambiarEntrega()"> 📦 Envío por Correo</label>
+    </div>
+    <div class="pg-solo-prev" id="pgPreventa">
+      <ol class="pg-pasos"><li>Transferí el total al alias de arriba.</li><li>Subí el comprobante (captura o PDF).</li><li>Tocá el botón verde para confirmar.</li></ol>
+      <p id="pgPrevEnvio" style="display:none;font-size:.84rem;margin:0 0 10px">📦 El envío se paga aparte: te pasamos el costo por WhatsApp.</p>
+      <label class="pg-file">📎 Subir comprobante<input type="file" id="pgComp" accept="image/*,application/pdf" onchange="elegirComprobante(this)"></label>
+      <div class="pg-comp-est" id="pgCompEst" role="status"></div>
+      <button class="pg-btn pg-main" id="pgPrevBtn" onclick="enviarPreventa()" disabled>✅ Confirmar preventa</button>
     </div>
     <div id="pgPasosRetiro">
       <ol class="pg-pasos"><li>Transferí el total al alias de arriba.</li><li>Tocá el botón verde y mandanos el comprobante.</li><li>¡Listo! Te avisamos cuando esté para retirar.</li></ol>
