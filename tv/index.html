@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<base href="/">
+<title>Candy Varela TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<!-- Escrito con JavaScript antiguo a propósito: los navegadores de las TV suelen ser viejos. -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#d6006b;color:#fff;font-family:'Baloo 2','Trebuchet MS',Arial,sans-serif;cursor:none}
+.s{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;transition:opacity .8s;background:#d6006b}
+.s.on{opacity:1}
+.foto{position:absolute;top:0;right:0;width:38%;height:100%;background:#fff center/cover no-repeat}
+.lleno img,.lleno video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain}
+.lado .med{position:absolute;top:0;right:0;width:38%;height:100%;object-fit:contain;background:#a8004f}
+.txt{position:absolute;top:0;left:0;width:62%;height:100%;padding:0 5vw;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center}
+.marca{position:absolute;top:4.5vh;left:5vw;font-size:2.6vw;font-weight:800}
+.marca b{color:#ffd21f}
+.nom{font-weight:800;font-size:5.6vw;line-height:1.05;word-wrap:break-word}
+.nom.l{font-size:4.4vw}.nom.xl{font-size:3.6vw}
+.pre{display:inline-block;margin-top:4vh;background:#ffd21f;color:#7a003d;font-weight:800;font-size:8vw;line-height:1;padding:1.4vw 2.6vw 1vw;border-radius:2vw;-webkit-align-self:flex-start;align-self:flex-start}
+.pie{position:absolute;bottom:4.5vh;left:5vw;font-size:2vw;font-weight:700}
+.tira{position:absolute;left:0;right:0;bottom:0;padding:1.4vw 4vw;background:#d6006b;font-size:3.6vw;font-weight:800;line-height:1.2}
+.tira .pre{float:right;margin:0 0 0 2vw;font-size:3.8vw;padding:.6vw 1.6vw .3vw;border-radius:1vw}
+#aviso{position:absolute;top:0;left:0;right:0;bottom:0;text-align:center;padding-top:36vh;font-size:3vw;font-weight:700}
+#aviso b{display:block;font-size:8vw;line-height:1}
+#fs{position:absolute;z-index:9;left:50%;bottom:6vh;width:44vw;margin-left:-22vw;padding:1.2vw;border:0;border-radius:4vw;background:#fff;color:#a8004f;font:800 2.2vw 'Baloo 2',Arial,sans-serif;cursor:pointer}
+@media(orientation:portrait){.foto,.lado .med{width:100%;height:62%}.txt{width:100%;top:62%;height:38%}.marca{display:none}.nom,.nom.l,.nom.xl{font-size:7vw}.pre{font-size:12vw;margin-top:2vh}.pie{display:none}}
+</style>
+</head>
+<body>
+<div id="aviso"><b>Candy Varela</b><span id="av2">Cargando…</span></div>
+<div id="esc"></div>
+<button id="fs">Tocá OK para pantalla completa</button>
+<script>
+(function(){
+var esc=document.getElementById('esc'), cfg=null, web=null, lista=[], pos=-1, actual=null, reloj=null, blobs={}, fallas={}, turno=0;
+
+function pedir(url,tipo,ok,mal){
+  var x=new XMLHttpRequest(); x.open('GET',url,true); if(tipo) x.responseType=tipo; x.timeout=60000;
+  x.onload=function(){ if(x.status>=200&&x.status<300) ok(tipo?x.response:x.responseText); else mal&&mal(); };
+  x.onerror=x.ontimeout=function(){ mal&&mal(); }; x.send();
+}
+function guardar(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function traer(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function plano(h){ var d=document.createElement('div'); d.innerHTML=h; return (d.textContent||'').replace(/\s+/g,' ').replace(/^ | $/g,''); }
+
+// Lee los productos de la web: así el precio y el "Agotado" de la tele salen siempre de ahí.
+function leerWeb(html){
+  var r={}, nov=[], p=html.split('<div class="cat-card'), i, t, m, src, pre;
+  for(i=1;i<p.length;i++){
+    t=p[i]; m=/class="cat-card-img[^"]*" src="([^"]+)"/.exec(t); if(!m||t.charAt(0)==='-') continue; src=m[1];
+    var card=[t], j=i+1; while(j<p.length && p[j].charAt(0)==='-'){ card.push('<div class="cat-card'+p[j]); j++; }
+    t=card.join('');
+    var n=/class="cat-card-nombre"[^>]*>([\s\S]*?)<\/div>/.exec(t);
+    pre=/class="cat-card-precio"[^>]*>([\s\S]*?)<\/span>/.exec(t);
+    if(!n) continue;
+    var o={src:src, txt:plano(n[1]).replace(/🆕/g,'').replace(/ $/,''), pre:pre?plano(pre[1].replace(/<s[ >][\s\S]*?<\/s>/g,'')):'', ago:/btn-agotado|>\s*Agotado\s*</.test(t)};
+    if(!r[src]||(r[src].ago&&!o.ago)) r[src]=o;
+    if(!o.ago && /data-nov="1"/.test(t) && nov.length<15) nov.push(o);
+  }
+  return {r:r,nov:nov};
+}
+function armar(){
+  if(!cfg) return;
+  var l=[], ya={}, i, it, w;
+  for(i=0;i<cfg.items.length;i++){
+    it=cfg.items[i];
+    if(it.t==='cat'){
+      w=web&&web.r[it.src]; if(w&&w.ago) continue;
+      ya[it.src]=1; l.push({k:'c'+it.src,t:'cat',src:it.src,txt:it.txt||(w?w.txt:''),pre:it.pre||(w?w.pre:'')});
+    } else l.push({k:it.id,t:it.t,id:it.id,n:it.n,mime:it.mime,w:it.w,h:it.h,txt:it.txt,pre:it.pre});
+  }
+  if(cfg.auto&&web) for(i=0;i<web.nov.length;i++){ w=web.nov[i]; if(!ya[w.src]) l.push({k:'c'+w.src,t:'cat',src:w.src,txt:w.txt,pre:w.pre}); }
+  lista=l;
+  for(var id in blobs) if(!l.some(function(x){return x.id===id;})){ URL.revokeObjectURL(blobs[id]); delete blobs[id]; }
+  document.getElementById('av2').textContent=l.length?'Cargando…':'Pronto, novedades';
+  if(!actual && !reloj && l.length) siguiente();
+}
+function el(c,p,t){ var d=document.createElement('div'); d.className=c; if(t!=null) d.textContent=t; p&&p.appendChild(d); return d; }
+function textos(s,it){
+  var x=el('txt',s), m=el('marca',x); m.innerHTML='Candy <b>Varela</b>';
+  el('nom'+(it.txt.length>46?' xl':it.txt.length>26?' l':''),x,it.txt); if(it.pre) el('pre',x,it.pre);
+  el('pie',x,'@candyvarela.ok');
+}
+function tira(s,it){ if(!it.txt&&!it.pre) return; var t=el('tira',s); if(it.pre) el('pre',t,it.pre); t.appendChild(document.createTextNode(it.txt||'\u00a0')); }
+
+// Los videos se bajan una sola vez por día de uso y después se repiten desde la memoria de la TV.
+function video(it,ok,mal){
+  if(blobs[it.id]) return ok(blobs[it.id]);
+  var p=[], k=0;
+  (function sigue(){
+    if(k>=it.n){ blobs[it.id]=URL.createObjectURL(new Blob(p,{type:it.mime==='video/quicktime'?'video/mp4':it.mime})); return ok(blobs[it.id]); }
+    pedir('/api/tv?m='+it.id+'&k='+k,'arraybuffer',function(b){ p.push(b); k++; sigue(); },mal);
+  })();
+}
+function siguiente(){
+  clearTimeout(reloj); reloj=null;
+  if(!lista.length){ if(actual){ esc.removeChild(actual); actual=null; } return; }
+  var mio=++turno, i, it=null;
+  for(i=1;i<=lista.length;i++){ var c=lista[(pos+i)%lista.length]; if(!(fallas[c.k]>Date.now())){ pos=(pos+i)%lista.length; it=c; break; } }
+  if(!it){ reloj=setTimeout(siguiente,15000); return; }
+  var seg=(cfg.seg||8)*1000, s=document.createElement('div'), listo=false;
+  function mal(){ if(mio!==turno||listo) return; listo=true; fallas[it.k]=Date.now()+600000; if(s.parentNode) esc.removeChild(s); reloj=setTimeout(siguiente,300); }
+  function mostrar(dur){
+    if(mio!==turno||listo) return; listo=true;
+    if(!s.parentNode) esc.appendChild(s);
+    var viejo=actual; actual=s; document.getElementById('aviso').style.display='none';
+    setTimeout(function(){ s.className+=' on'; },40);
+    setTimeout(function(){ if(viejo&&viejo.parentNode){ var v=viejo.querySelector('video'); if(v){ v.pause(); v.removeAttribute('src'); v.load(); } esc.removeChild(viejo); } },1000);
+    if(dur) reloj=setTimeout(siguiente,dur);
+  }
+  // Si algo no carga en 90 segundos, pasa al siguiente.
+  setTimeout(mal,90000);
+  var alto=it.h>it.w, lado=(it.txt||it.pre)&&alto;
+  if(it.t==='cat'){
+    s.className='s'; textos(s,it); var f=el('foto',s), im=new Image();
+    im.onload=function(){ f.style.backgroundImage='url("'+it.src+'")'; mostrar(seg); }; im.onerror=mal; im.src=it.src;
+  } else if(it.t==='img'){
+    s.className='s '+(lado?'lado':'lleno'); var g=document.createElement('img'); g.className='med';
+    g.onload=function(){ mostrar(seg); }; g.onerror=mal; g.src='/api/tv?m='+it.id+'&k=0'; s.appendChild(g); if(lado) textos(s,it); else tira(s,it);
+  } else {
+    video(it,function(u){
+      if(mio!==turno||listo) return;
+      s.className='s '+(lado?'lado':'lleno'); var v=document.createElement('video'); v.className='med'; v.muted=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.autoplay=true;
+      v.onplaying=function(){ if(!listo) mostrar(Math.min(180,(v.duration||30)+4)*1000); };
+      v.onended=function(){ if(actual===s) siguiente(); };
+      v.onerror=function(){ if(listo&&actual===s){ fallas[it.k]=Date.now()+600000; siguiente(); } else mal(); };
+      s.appendChild(v); if(lado) textos(s,it); else tira(s,it); esc.appendChild(s); v.src=u;
+      var p=v.play(); if(p&&p['catch']) p['catch'](function(){});
+      setTimeout(function(){ if(!listo) mal(); },12000);
+    },mal);
+  }
+}
+function verLista(){ pedir('/api/tv?t='+Math.floor(Date.now()/20000),'',function(t){ try{ var j=JSON.parse(t); if(!j.ok) return; if(!cfg||cfg.v!==j.v){ fallas={}; } cfg=j; guardar('tvCfg',t); armar(); }catch(e){} },function(){ if(!cfg) copia(); }); }
+function copia(){ try{ cfg=JSON.parse(traer('tvCfg')||'null')||{v:0,seg:8,auto:true,items:[]}; }catch(e){ cfg={v:0,seg:8,auto:true,items:[]}; } armar(); }
+function verWeb(){ pedir('/index.html','',function(t){ web=leerWeb(t); armar(); }); }
+verWeb(); verLista();
+setInterval(verLista,60000); setInterval(verWeb,900000);
+
+// Pantalla completa y que la pantalla no se apague
+var fs=document.getElementById('fs');
+function llena(){ var d=document.documentElement, f=d.requestFullscreen||d.webkitRequestFullscreen||d.mozRequestFullScreen; fs.style.display='none'; try{ var p=f&&f.call(d); if(p&&p['catch']) p['catch'](function(){}); }catch(e){} despierta(); }
+function despierta(){ try{ if(navigator.wakeLock) navigator.wakeLock.request('screen')['catch'](function(){}); }catch(e){} }
+document.onclick=llena;
+document.onkeydown=function(e){ var k=e.keyCode; if(k===39){ siguiente(); } else if(k===13||k===32){ e.preventDefault(); llena(); } };
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) despierta(); });
+despierta(); try{ fs.focus(); }catch(e){}
+setTimeout(function(){ fs.style.display='none'; },15000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>TV del kiosco · Candy Varela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#ff5fa8;--fucsia:#d6006b;--vino:#a3104f;--txt:#8a1048;--suave:#ffe3f0;--menta:#2fbf8f;--bg:#fff6f9}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--txt);background:var(--bg);padding:20px 16px 40px;display:flex;justify-content:center}
+.box{width:100%;max-width:560px;display:flex;flex-direction:column;gap:16px}
+h1{font-family:'Baloo 2',cursive;font-weight:800;color:var(--vino);font-size:1.7rem;margin:0}
+h2{font-family:'Baloo 2',cursive;font-weight:800;color:var(--vino);font-size:1.15rem;margin:0}
+.card{background:#fff;border:1px solid #f3d6e3;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+label{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+input{font:inherit;width:100%;padding:11px 13px;border:2px solid #f3c4da;border-radius:12px;color:var(--vino);background:var(--bg)}
+button{font:inherit;font-weight:800;border:0;border-radius:50px;padding:10px 14px;cursor:pointer;background:var(--suave);color:var(--fucsia)}
+button.pri{background:linear-gradient(135deg,var(--rosa),var(--fucsia));color:#fff;box-shadow:0 4px 0 var(--vino)}
+.err{background:#ffe0e6;color:#b0103f;border-radius:12px;padding:10px;font-weight:800}
+.note{font-size:.88rem;margin:0}
+a{color:var(--fucsia);font-weight:800}
+.big{padding:16px;font-size:1.1rem;text-align:center;display:block;width:100%}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;border:1px solid #f3d6e3;border-radius:14px;padding:10px}
+.it.off .th,.it.off .campos{opacity:.4}
+.th{width:64px;height:84px;border-radius:10px;object-fit:cover;background:var(--suave);display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.campos{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:6px}
+.campos{align-content:start}.campos input{padding:9px 10px;font-size:16px}
+.acc{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}.acc button{min-height:42px;font-size:.88rem;padding:7px 13px}
+.res button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border-radius:12px;margin-top:6px;padding:6px 12px 6px 6px}
+.res img{width:44px;height:52px;object-fit:cover;border-radius:8px}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.barra{height:10px;border-radius:9px;background:var(--suave);overflow:hidden}.barra i{display:block;height:100%;background:var(--menta);width:0}
+input[type=range]{padding:0;border:0;accent-color:var(--fucsia);height:40px}
+.link{font-family:'Baloo 2';font-size:1.5rem;color:var(--vino);line-height:1.2;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--vino);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>📺 TV del kiosco</h1>
+  <a href="/club/admin.html">← Volver al panel</a>
+  <div class="card" id="login">
+    <h2>Ingresá</h2>
+    <div><label for="u">Usuario</label><input id="u" autocomplete="username"></div>
+    <div><label for="p">Contraseña</label><input id="p" type="password" autocomplete="current-password"></div>
+    <button class="pri" id="bLogin">Entrar</button>
+    <div class="err" id="loginErr" hidden></div>
+  </div>
+  <div id="app" hidden style="display:flex;flex-direction:column;gap:16px">
+    <div class="card">
+      <p class="note">En el navegador de la tele entrá a:</p>
+      <div class="link">candyvarela.com.ar/tv</div>
+      <p class="note">Lo que cambies acá aparece en la tele en un minuto o dos.</p>
+    </div>
+    <div class="card">
+      <h2>Agregar</h2>
+      <button class="pri big" id="bSubir">Subir fotos o videos</button>
+      <input type="file" id="arch" accept="image/*,video/*" multiple hidden>
+      <div id="prog" hidden><p class="note" id="progT" role="status"></p><div class="barra"><i id="progB"></i></div></div>
+      <div><label for="busca">O elegí un producto de la web</label><input id="busca" type="search" placeholder="Ej: monster" autocomplete="off"></div>
+      <div class="res" id="res"></div>
+      <div class="err" id="appErr" role="alert" hidden></div>
+    </div>
+    <div class="card">
+      <div class="fila"><h2>Lo que pasa en la tele</h2><span class="pill" id="est" style="font-size:.78rem;padding:4px 10px;border-radius:50px;background:var(--suave);font-weight:800">Guardado</span></div>
+      <div id="lista" style="display:flex;flex-direction:column;gap:8px"></div>
+      <button id="undo" hidden>Deshacer borrado</button>
+      <p class="note" id="peso"></p>
+    </div>
+    <div class="card">
+      <h2>Ajustes</h2>
+      <div><label for="seg">Cada foto dura <span id="segT"></span> segundos</label><input type="range" id="seg" min="4" max="30"></div>
+      <div class="fila"><span class="note" style="flex:1"><b>Sumar las novedades de la web.</b> Pasa solas las primeras 15 que estén en stock.</span><button id="auto"></button></div>
+      <p class="note">Los productos que elegís de la web usan el precio de la web, y si los marcás agotados dejan de salir en la tele.</p>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let cred=null, S={seg:8,auto:true,items:[]}, max=0, web=[], borrado=null, subiendo=false, tm, guardando=Promise.resolve();
+try{cred=JSON.parse(localStorage.getItem('clubAdmin')||'null');}catch(e){}
+const err=(id,t)=>{$(id).textContent=t;$(id).hidden=!t;};
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8).padEnd(6,'0');
+async function api(body){
+  const r=await fetch('/api/tv',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...cred,...body})});
+  let j={}; try{j=await r.json();}catch(e){}
+  if(r.status===401){cred=null;try{localStorage.removeItem('clubAdmin');}catch(e){} $('app').hidden=true;$('login').hidden=false;throw new Error('Usuario o contraseña incorrectos.');}
+  if(!j.ok) throw new Error(j.error||'Algo salió mal. Probá de nuevo.');
+  return j;
+}
+const toma=j=>{S={seg:j.seg,auto:j.auto,items:j.items};max=j.max;};
+async function cargar(){
+  try{toma(await api({action:'lista'}));$('login').hidden=true;$('app').hidden=false;pintar();leerWeb();}
+  catch(e){err($('app').hidden?'loginErr':'appErr',e.message);if($('app').hidden)$('login').hidden=false;}
+}
+$('bLogin').onclick=()=>{cred={usuario:$('u').value.trim(),password:$('p').value};err('loginErr','');
+  cargar().then(()=>{if(cred&&!$('app').hidden)try{localStorage.setItem('clubAdmin',JSON.stringify(cred));}catch(e){}});};
+$('p').onkeydown=e=>{if(e.key==='Enter')$('bLogin').click();};
+
+function guardar(){
+  $('est').textContent='Guardando…';
+  guardando=guardando.catch(()=>{}).then(()=>api({action:'guardar',...S})).then(()=>{$('est').textContent='Guardado';err('appErr','');});
+  return guardando.catch(e=>{$('est').textContent='Sin guardar';err('appErr',e.message);throw e;});
+}
+const luego=()=>{$('est').textContent='Guardando…';clearTimeout(tm);tm=setTimeout(()=>guardar().catch(()=>{}),700);};
+
+function pintar(){
+  $('seg').value=S.seg;$('segT').textContent=S.seg;$('auto').textContent=S.auto?'Prendido':'Apagado';$('auto').className=S.auto?'pri':'';$('auto').setAttribute('aria-pressed',S.auto);
+  $('undo').hidden=!borrado;
+  const mb=S.items.reduce((a,x)=>a+(x.peso||0),0)/1048576;
+  $('peso').textContent=max?`Fotos y videos subidos: ${mb.toFixed(1).replace('.',',')} de ${Math.round(max/1048576)} MB.`:'';
+  $('lista').replaceChildren(...S.items.map((x,i)=>{
+    const d=document.createElement('div');d.className='it'+(x.off?' off':'');
+    let th;if(x.t==='vid'){th=document.createElement('div');th.textContent='🎬';}else{th=document.createElement('img');th.alt='';th.loading='lazy';th.src=x.t==='cat'?'/'+x.src:`/api/tv?m=${x.id}&k=0`;}
+    th.className='th';
+    const w=x.t==='cat'?web.find(p=>p.src===x.src):null;
+    const c=document.createElement('div');c.className='campos';
+    [['txt',w?w.txt:'Nombre (opcional)',80],['pre',w?w.pre:'Precio',24]].forEach(([k,ph,m])=>{const n=document.createElement('input');n.value=x[k]||'';n.placeholder=ph;n.maxLength=m;n.setAttribute('aria-label',k==='txt'?'Nombre':'Precio');n.oninput=()=>{x[k]=n.value;luego();};c.append(n);});
+    if(w&&w.ago){const p=document.createElement('p');p.className='note';p.textContent='Agotado en la web: no sale en la tele.';p.style.gridColumn='1/-1';c.append(p);}
+    const a=document.createElement('div');a.className='acc';
+    const bt=(t,f,off)=>{const b=document.createElement('button');b.textContent=t;b.disabled=!!off;if(off)b.style.opacity=.35;b.onclick=f;a.append(b);};
+    const mover=n=>{S.items.splice(i,1);S.items.splice(i+n,0,x);pintar();luego();};
+    bt('Subir',()=>mover(-1),!i);bt('Bajar',()=>mover(1),i===S.items.length-1);
+    bt(x.off?'Mostrar':'Pausar',()=>{x.off=!x.off;pintar();luego();});
+    // Los archivos subidos se borran de verdad al guardar, por eso solo se pueden deshacer los productos de la web.
+    bt('Borrar',()=>{if(x.t!=='cat'&&!d.dataset.ok){d.dataset.ok=1;a.lastChild.textContent='¿Seguro? Borrar';a.lastChild.className='pri';return;}
+      S.items.splice(i,1);borrado=x.t==='cat'?{x,i}:null;pintar();luego();});
+    d.append(th,c,a);return d;
+  }));
+  if(!S.items.length){const p=document.createElement('p');p.className='note';p.textContent=S.auto?'Todavía no agregaste nada. Mientras tanto pasan las novedades de la web.':'Todavía no agregaste nada, así que la tele no muestra productos.';$('lista').append(p);}
+}
+$('undo').onclick=()=>{S.items.splice(borrado.i,0,borrado.x);borrado=null;pintar();luego();};
+$('seg').oninput=e=>{S.seg=+e.target.value;$('segT').textContent=S.seg;luego();};
+$('auto').onclick=()=>{S.auto=!S.auto;pintar();luego();};
+
+/* Productos de la web */
+async function leerWeb(){
+  try{const doc=new DOMParser().parseFromString(await (await fetch('/index.html')).text(),'text/html'),ya={};
+    web=[...doc.querySelectorAll('.cat-card')].map(c=>{const im=c.querySelector('.cat-card-img'),n=c.querySelector('.cat-card-nombre'),p=c.querySelector('.cat-card-precio');if(!im||!n)return null;p&&p.querySelectorAll('s').forEach(s=>s.remove());
+      return{src:im.getAttribute('src'),txt:n.textContent.replace('🆕','').trim(),pre:p?p.textContent.trim():'',ago:!!c.querySelector('.btn-agotado')||/^\s*Agotado\s*$/m.test([...c.querySelectorAll('button')].map(b=>b.textContent).join('\n'))};}).filter(p=>p&&/^img\//.test(p.src)&&!ya[p.src]&&(ya[p.src]=1));
+    pintar();buscar();
+  }catch(e){}
+}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function buscar(){
+  const q=norm($('busca').value).trim().split(/\s+/).filter(Boolean);
+  const r=q.length?web.filter(p=>!p.ago&&q.every(w=>norm(p.txt).includes(w))).slice(0,12):[];
+  $('res').replaceChildren(...r.map(p=>{const b=document.createElement('button'),im=document.createElement('img'),t=document.createElement('span'),m=document.createElement('span');
+    const esta=S.items.some(x=>x.src===p.src);im.src='/'+p.src;im.alt='';t.textContent=p.txt+' · '+p.pre;m.textContent=esta?'Ya está':'Agregar';b.disabled=esta;b.append(im,t,m);
+    b.onclick=()=>{S.items.push({id:nid(),t:'cat',src:p.src,txt:'',pre:''});pintar();buscar();luego();};return b;}));
+  if(q.length&&!r.length){const p=document.createElement('p');p.className='note';p.textContent='No hay productos en stock con ese nombre.';$('res').append(p);}
+}
+$('busca').oninput=buscar;
+
+/* Subir archivos */
+const b64=bl=>new Promise((ok,mal)=>{const r=new FileReader();r.onload=()=>ok(r.result.slice(r.result.indexOf(',')+1));r.onerror=mal;r.readAsDataURL(bl);});
+async function foto(f){
+  const u=URL.createObjectURL(f),im=new Image();
+  try{await new Promise((ok,mal)=>{im.onload=ok;im.onerror=()=>mal(new Error('No pude abrir "'+f.name+'". Probá con una captura de esa foto.'));im.src=u;});
+    for(const lado of [1920,1600,1280,960]){const k=Math.min(1,lado/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+      for(const q of [.86,.76,.64]){const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(bl&&bl.size<=PARTE)return{bl,w:c.width,h:c.height,mime:'image/jpeg',t:'img'};}}
+    throw new Error('Esa foto es demasiado pesada.');
+  }finally{URL.revokeObjectURL(u);}
+}
+const PARTE=450000;
+async function video(f){
+  if(f.size>20*1048576)throw new Error('"'+f.name+'" pesa '+Math.round(f.size/1048576)+' MB y el máximo es 20. Truco: mandátelo por WhatsApp, guardalo y subí ese, que pesa mucho menos.');
+  const u=URL.createObjectURL(f),v=document.createElement('video');v.muted=true;v.preload='metadata';
+  const t=await new Promise(ok=>{v.onloadedmetadata=()=>ok({w:v.videoWidth||16,h:v.videoHeight||9});v.onerror=()=>ok(null);setTimeout(()=>ok({w:16,h:9}),8000);v.src=u;});URL.revokeObjectURL(u);
+  if(!t)throw new Error('No pude abrir "'+f.name+'". Tiene que ser un video MP4.');
+  return{bl:f,...t,mime:['video/mp4','video/webm','video/quicktime'].includes(f.type)?f.type:'video/mp4',t:'vid'};
+}
+$('bSubir').onclick=()=>$('arch').click();
+$('arch').onchange=async e=>{
+  const fs=[...e.target.files];e.target.value='';if(!fs.length||subiendo)return;
+  subiendo=true;$('bSubir').disabled=true;err('appErr','');$('prog').hidden=false;const fallos=[];
+  for(const[i,f]of fs.entries()){
+    try{
+      $('progT').textContent=`Preparando ${i+1} de ${fs.length}…`;$('progB').style.width='0';
+      const a=await(f.type.startsWith('video')||/\.(mp4|mov|webm)$/i.test(f.name)?video(f):foto(f)),id=nid(),n=Math.ceil(a.bl.size/PARTE);
+      for(let k=0;k<n;k++){
+        $('progT').textContent=`Subiendo ${i+1} de ${fs.length}. No cierres esta página.`;
+        const datos=await b64(a.bl.slice(k*PARTE,(k+1)*PARTE));
+        for(let z=0;;z++){try{await api({action:'parte',id,k,mime:a.mime,peso:a.bl.size,datos});break;}catch(x){if(z>1||!cred||/No entra/.test(x.message))throw x;await new Promise(r=>setTimeout(r,1500));}}
+        $('progB').style.width=(k+1)/n*100+'%';
+      }
+      const it={id,t:a.t,mime:a.mime,n,peso:a.bl.size,w:a.w,h:a.h,txt:'',pre:''};
+      S.items.unshift(it);
+      try{await guardar();}catch(x){S.items=S.items.filter(y=>y!==it);throw x;}
+      pintar();
+    }catch(x){fallos.push(x.message);}
+  }
+  subiendo=false;$('bSubir').disabled=false;$('prog').hidden=true;pintar();if(fallos.length)err('appErr',[...new Set(fallos)].join(' '));
+};
+addEventListener('beforeunload',e=>{if(subiendo)e.preventDefault();});
+if(cred)cargar();
+</script>
+</body>
+</html>
