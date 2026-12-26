@@ -57,6 +57,9 @@ input[type=range]{padding:0;border:0;accent-color:var(--fucsia);height:40px}
       <p class="note">Lo que cambies acá aparece en la tele en un minuto o dos.</p>
     </div>
     <div class="card">
+      <div class="fila"><span class="note" style="flex:1"><b>Solo el video de los panchos.</b> Se repite todo el día, sin sonido. Apagalo para que pasen también tus fotos, videos y productos.</span><button id="solo"></button></div>
+    </div>
+    <div class="card">
       <h2>Agregar</h2>
       <button class="pri big" id="bSubir">Subir fotos o videos</button>
       <input type="file" id="arch" accept="image/*,video/*" multiple hidden>
@@ -81,7 +84,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--fucsia);height:40px}
 </div>
 <script>
 const $=id=>document.getElementById(id);
-let cred=null, S={seg:8,auto:true,items:[]}, max=0, web=[], borrado=null, subiendo=false, tm, guardando=Promise.resolve();
+let cred=null, S={seg:8,auto:true,solo:true,items:[]}, max=0, web=[], borrado=null, subiendo=false, tm, guardando=Promise.resolve();
 try{cred=JSON.parse(localStorage.getItem('clubAdmin')||'null');}catch(e){}
 const err=(id,t)=>{$(id).textContent=t;$(id).hidden=!t;};
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8).padEnd(6,'0');
@@ -92,7 +95,7 @@ async function api(body){
   if(!j.ok) throw new Error(j.error||'Algo salió mal. Probá de nuevo.');
   return j;
 }
-const toma=j=>{S={seg:j.seg,auto:j.auto,items:j.items};max=j.max;};
+const toma=j=>{S={seg:j.seg,auto:j.auto,solo:j.solo,items:j.items};max=j.max;};
 async function cargar(){
   try{toma(await api({action:'lista'}));$('login').hidden=true;$('app').hidden=false;pintar();leerWeb();}
   catch(e){err($('app').hidden?'loginErr':'appErr',e.message);if($('app').hidden)$('login').hidden=false;}
@@ -110,7 +113,7 @@ const luego=()=>{$('est').textContent='Guardando…';clearTimeout(tm);tm=setTime
 
 function pintar(){
   $('seg').value=S.seg;$('segT').textContent=S.seg;$('auto').textContent=S.auto?'Prendido':'Apagado';$('auto').className=S.auto?'pri':'';$('auto').setAttribute('aria-pressed',S.auto);
-  $('undo').hidden=!borrado;
+  $('undo').hidden=!borrado;$('solo').textContent=S.solo?'Prendido':'Apagado';$('solo').className=S.solo?'pri':'';$('solo').setAttribute('aria-pressed',S.solo);
   const mb=S.items.reduce((a,x)=>a+(x.peso||0),0)/1048576;
   $('peso').textContent=max?`Fotos y videos subidos: ${mb.toFixed(1).replace('.',',')} de ${Math.round(max/1048576)} MB.`:'';
   $('lista').replaceChildren(...S.items.map((x,i)=>{
@@ -135,6 +138,7 @@ function pintar(){
 }
 $('undo').onclick=()=>{S.items.splice(borrado.i,0,borrado.x);borrado=null;pintar();luego();};
 $('seg').oninput=e=>{S.seg=+e.target.value;$('segT').textContent=S.seg;luego();};
+$('solo').onclick=()=>{S.solo=!S.solo;pintar();luego();};
 $('auto').onclick=()=>{S.auto=!S.auto;pintar();luego();};
 
 /* Productos de la web */

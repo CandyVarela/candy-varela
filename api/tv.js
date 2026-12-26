@@ -13,7 +13,7 @@ const PARTE_MAX = 620000;          // caracteres en base64 por parte (unos 450 K
 const PARTES_MAX = 46;             // unos 20 MB por archivo
 const TOTAL_MAX = 80 * 1024 * 1024; // tope total de archivos
 const MIMES = ['image/jpeg', 'video/mp4', 'video/webm', 'video/quicktime'];
-const VACIO = { v: 0, seg: 8, auto: true, items: [] };
+const VACIO = { v: 0, seg: 8, auto: true, solo: true, items: [] };
 
 async function redis(...cmd) {
   const r = await fetch(URL_, {
@@ -64,7 +64,7 @@ export default async function handler(req, res) {
       }
       const d = await leer();
       res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=20');
-      return res.json({ ok: true, v: d.v, seg: d.seg, auto: d.auto, items: d.items.filter((x) => !x.off) });
+      return res.json({ ok: true, v: d.v, seg: d.seg, auto: d.auto, solo: d.solo, items: d.items.filter((x) => !x.off) });
     }
     if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Método no permitido' });
 
@@ -96,7 +96,7 @@ export default async function handler(req, res) {
         if ((await redis('EXISTS', ...claves)) !== x.n) return res.status(400).json({ ok: false, error: 'Un archivo no terminó de subir. Probá de nuevo.' });
         for (const c of claves) await redis('PERSIST', c);
       }
-      const d = { v: Date.now(), seg: num(b.seg, 4, 60, 8), auto: b.auto !== false, items };
+      const d = { v: Date.now(), seg: num(b.seg, 4, 60, 8), auto: b.auto !== false, solo: b.solo !== false, items };
       await redis('SET', CLAVE, JSON.stringify(d));
       const quedan = new Set(items.map((x) => x.id));
       for (const x of antes.items) if (x.t !== 'cat' && !quedan.has(x.id)) await redis('DEL', ...Array.from({ length: x.n }, (_, k) => K_PARTE(x.id, k)));
