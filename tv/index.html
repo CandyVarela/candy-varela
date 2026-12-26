@@ -34,10 +34,13 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#d6006b;col
 <body>
 <div id="aviso"><b>Candy Varela</b><span id="av2">Cargando…</span></div>
 <div id="esc"></div>
-<button id="fs">Tocá OK para pantalla completa</button>
+<button id="fs">Tocá OK para activar el sonido</button>
 <script>
 (function(){
-var esc=document.getElementById('esc'), cfg=null, web=null, lista=[], pos=-1, actual=null, reloj=null, blobs={}, fallas={}, turno=0;
+var esc=document.getElementById('esc'), cfg=null, web=null, lista=[], pos=-1, actual=null, reloj=null, blobs={}, fallas={}, turno=0, cargando=false;
+
+// Videos fijos: pasan siempre, con sonido, y se cambian acá (no desde el panel). El archivo está en img/videos.
+var FIJOS=[{k:'panchos',id:'panchos',t:'vid',url:'/img/videos/panchos-tv.mp4',mime:'video/mp4',w:1920,h:1080,txt:'',pre:'',son:true}];
 
 function pedir(url,tipo,ok,mal){
   var x=new XMLHttpRequest(); x.open('GET',url,true); if(tipo) x.responseType=tipo; x.timeout=60000;
@@ -66,7 +69,7 @@ function leerWeb(html){
 }
 function armar(){
   if(!cfg) return;
-  var l=[], ya={}, i, it, w;
+  var l=FIJOS.slice(), ya={}, i, it, w;
   for(i=0;i<cfg.items.length;i++){
     it=cfg.items[i];
     if(it.t==='cat'){
@@ -78,7 +81,7 @@ function armar(){
   lista=l;
   for(var id in blobs) if(!l.some(function(x){return x.id===id;})){ URL.revokeObjectURL(blobs[id]); delete blobs[id]; }
   document.getElementById('av2').textContent=l.length?'Cargando…':'Pronto, novedades';
-  if(!actual && !reloj && l.length) siguiente();
+  if(!actual && !reloj && !cargando && l.length) siguiente();
 }
 function el(c,p,t){ var d=document.createElement('div'); d.className=c; if(t!=null) d.textContent=t; p&&p.appendChild(d); return d; }
 function textos(s,it){
@@ -91,6 +94,7 @@ function tira(s,it){ if(!it.txt&&!it.pre) return; var t=el('tira',s); if(it.pre)
 // Los videos se bajan una sola vez por día de uso y después se repiten desde la memoria de la TV.
 function video(it,ok,mal){
   if(blobs[it.id]) return ok(blobs[it.id]);
+  if(it.url) return pedir(it.url,'arraybuffer',function(b){ blobs[it.id]=URL.createObjectURL(new Blob([b],{type:it.mime})); ok(blobs[it.id]); },mal);
   var p=[], k=0;
   (function sigue(){
     if(k>=it.n){ blobs[it.id]=URL.createObjectURL(new Blob(p,{type:it.mime==='video/quicktime'?'video/mp4':it.mime})); return ok(blobs[it.id]); }
@@ -98,15 +102,15 @@ function video(it,ok,mal){
   })();
 }
 function siguiente(){
-  clearTimeout(reloj); reloj=null;
+  clearTimeout(reloj); reloj=null; cargando=false;
   if(!lista.length){ if(actual){ esc.removeChild(actual); actual=null; } return; }
   var mio=++turno, i, it=null;
   for(i=1;i<=lista.length;i++){ var c=lista[(pos+i)%lista.length]; if(!(fallas[c.k]>Date.now())){ pos=(pos+i)%lista.length; it=c; break; } }
   if(!it){ reloj=setTimeout(siguiente,15000); return; }
-  var seg=(cfg.seg||8)*1000, s=document.createElement('div'), listo=false;
-  function mal(){ if(mio!==turno||listo) return; listo=true; fallas[it.k]=Date.now()+600000; if(s.parentNode) esc.removeChild(s); reloj=setTimeout(siguiente,300); }
+  var seg=(cfg.seg||8)*1000, s=document.createElement('div'), listo=false; cargando=true;
+  function mal(){ if(mio!==turno||listo) return; listo=true; cargando=false; fallas[it.k]=Date.now()+600000; if(s.parentNode) esc.removeChild(s); reloj=setTimeout(siguiente,300); }
   function mostrar(dur){
-    if(mio!==turno||listo) return; listo=true;
+    if(mio!==turno||listo) return; listo=true; cargando=false;
     if(!s.parentNode) esc.appendChild(s);
     var viejo=actual; actual=s; document.getElementById('aviso').style.display='none';
     setTimeout(function(){ s.className+=' on'; },40);
@@ -125,12 +129,15 @@ function siguiente(){
   } else {
     video(it,function(u){
       if(mio!==turno||listo) return;
-      s.className='s '+(lado?'lado':'lleno'); var v=document.createElement('video'); v.className='med'; v.muted=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.autoplay=true;
+      s.className='s '+(lado?'lado':'lleno'); var v=document.createElement('video'); v.className='med'; v.son=it.son; if(it.son) v.muted=false; else { v.muted=true; v.setAttribute('muted',''); } v.setAttribute('playsinline',''); v.autoplay=true;
       v.onplaying=function(){ if(!listo) mostrar(Math.min(180,(v.duration||30)+4)*1000); };
       v.onended=function(){ if(actual===s) siguiente(); };
       v.onerror=function(){ if(listo&&actual===s){ fallas[it.k]=Date.now()+600000; siguiente(); } else mal(); };
       s.appendChild(v); if(lado) textos(s,it); else tira(s,it); esc.appendChild(s); v.src=u;
-      var p=v.play(); if(p&&p['catch']) p['catch'](function(){});
+      // Si el navegador no deja arrancar con sonido, arranca mudo hasta que toquen OK.
+      function mudo(){ if(!v.paused||listo&&actual!==s) return; v.muted=true; var q=v.play(); if(q&&q['catch']) q['catch'](function(){}); }
+      var p=v.play(); if(p&&p['catch']) p['catch'](mudo);
+      if(it.son) setTimeout(mudo,2500);
       setTimeout(function(){ if(!listo) mal(); },12000);
     },mal);
   }
@@ -143,13 +150,14 @@ setInterval(verLista,60000); setInterval(verWeb,900000);
 
 // Pantalla completa y que la pantalla no se apague
 var fs=document.getElementById('fs');
-function llena(){ var d=document.documentElement, f=d.requestFullscreen||d.webkitRequestFullscreen||d.mozRequestFullScreen; fs.style.display='none'; try{ var p=f&&f.call(d); if(p&&p['catch']) p['catch'](function(){}); }catch(e){} despierta(); }
+function llena(){ var d=document.documentElement, f=d.requestFullscreen||d.webkitRequestFullscreen||d.mozRequestFullScreen; fs.style.display='none'; suena(); try{ var p=f&&f.call(d); if(p&&p['catch']) p['catch'](function(){}); }catch(e){} despierta(); }
+function suena(){ var v=actual&&actual.querySelector('video'); if(v&&v.son&&v.muted){ v.muted=false; if(v.paused){ var p=v.play(); if(p&&p['catch']) p['catch'](function(){}); } } }
 function despierta(){ try{ if(navigator.wakeLock) navigator.wakeLock.request('screen')['catch'](function(){}); }catch(e){} }
 document.onclick=llena;
 document.onkeydown=function(e){ var k=e.keyCode; if(k===39){ siguiente(); } else if(k===13||k===32){ e.preventDefault(); llena(); } };
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) despierta(); });
 despierta(); try{ fs.focus(); }catch(e){}
-setTimeout(function(){ fs.style.display='none'; },15000);
+setTimeout(function(){ fs.style.display='none'; },30000);
 })();
 </script>
 </body>
