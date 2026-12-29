@@ -26,6 +26,71 @@ const PRODUCTOS = {
   'java-latte': { nombre: 'Java Monster Café Latte (Preventa)', preventa: true, ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
   bertie: { nombre: "Bertie Bott's Grageas de Todos los Sabores · Harry Potter", ajustes: [{ id: '2026-12-29-quedan1', quedan: 1 }] },
   'pringles-lasagna': { nombre: 'Pringles Meaty Cheese Lasagna (Corea)', ajustes: [{ id: '2026-12-29-quedan2', quedan: 2 }] },
+  // Stock cargado desde el Excel de Cristian (29/12/2026)
+  'sobre-cartas-pokemon-originales': { nombre: "Sobre Cartas Pokémon Originales", ajustes: [{ id: '2026-12-29-excel', quedan: 7 }] },
+  'diario-harry-potter-slytherin-candado-cl': { nombre: "Diario Harry Potter Slytherin con Candado de Clave", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'squishy-butter-manteca': { nombre: "Squishy Butter (manteca)", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'squishy-cuadrado-blanco-pintitas': { nombre: "Squishy Cuadrado Blanco con Pintitas", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'squishy-kinder-maxi': { nombre: "Squishy Kinder Maxi", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'squishy-lata-fanta-peach': { nombre: "Squishy Lata Fanta Peach", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'squishy-lata-pepsi-retro': { nombre: "Squishy Lata Pepsi Retro", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'squishy-mms': { nombre: "Squishy MMs", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'squishy-mochipan-dona-chocolate': { nombre: "Squishy MochiPan Dona de Chocolate", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'squishy-mochipan-pancito-dorado': { nombre: "Squishy MochiPan Pancito Dorado", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'squishy-takis-crunchy-fajitas': { nombre: "Squishy Takis Crunchy Fajitas", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'monster-brasil-absolutely-zero': { nombre: "Monster Brasil Absolutely Zero", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'monster-brasil-juice-rio-punch': { nombre: "Monster Brasil Juice Rio Punch", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'monster-brasil-ultra-fiesta-mango': { nombre: "Monster Brasil Ultra Fiesta Mango", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'monster-ultra-violet': { nombre: "Monster Ultra Violet", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'barbie-camara-agua-caramelo': { nombre: "Barbie Cámara de Agua con Caramelo", ajustes: [{ id: '2026-12-29-excel', quedan: 5 }] },
+  'dubai-cornet-cucurucho-pistacho': { nombre: "Dubai Cornet · Cucurucho Pistacho", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'galletitas-tortuguita-black': { nombre: "Galletitas Tortuguita Black", ajustes: [{ id: '2026-12-29-excel', quedan: 10 }] },
+  'gumy-s-acid-crunchy-wrap-mega-sour-40g': { nombre: "Gumy's Acid Crunchy Wrap · Mega Sour 40g", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'haribo-goldbears': { nombre: "Haribo Goldbears", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'hello-kitty-fibrones': { nombre: "Hello Kitty Fibrones", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'jelly-belly-bubble-gum': { nombre: "Jelly Belly Bubble Gum", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'jelly-belly-rose': { nombre: "Jelly Belly Rosé", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'lata-pokemon-unite-pikachu': { nombre: "Lata Pokémon Unite Pikachu", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'lucas-muecas-paleta-chile': { nombre: "Lucas Muecas · Paleta con Chile", ajustes: [{ id: '2026-12-29-excel', quedan: 6 }] },
+  'mazapan-de-rosa-original-21g': { nombre: "Mazapán De la Rosa Original 21g", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'mentos-coleccion-individual': { nombre: "Mentos Colección (individual)", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'mini-cookies-chips-ahoy-x-wuthering-wave': { nombre: "Mini Cookies Chips Ahoy x Wuthering Waves", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'nerds': { nombre: "Nerds", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'oreo-china-pochoclo-retro': { nombre: "Oreo China Pochoclo Retro", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'pocky-55g': { nombre: "Pocky 55g", ajustes: [{ id: '2026-12-29-excel', quedan: 3 }] },
+  'qdol-pokemon-pikachu': { nombre: "QDOL Pokémon Pikachu", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'skittles-confites': { nombre: "Skittles Confites", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'sour-beast-mega-licker-cereza-102ml': { nombre: "Sour Beast Mega Licker Cereza 102ml", ajustes: [{ id: '2026-12-29-excel', quedan: 10 }] },
+  'warheads-atomic-fizz-42g': { nombre: "Warheads Atomic Fizz 42g", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'lays-fideos-picantes-pollo': { nombre: "Lays Fideos Picantes de Pollo", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'lays-teppanyaki-calamar': { nombre: "Lays Teppanyaki de Calamar", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'orion-yegam-papas-al-horno-cebolla-salte': { nombre: "Orion Yegam Papas al Horno Cebolla Salteada 64g (Corea)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'pringles-7-layer-dip': { nombre: "Pringles 7-Layer Dip (USA)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'pringles-cheddar-sour-cream': { nombre: "Pringles Cheddar y Sour Cream (USA)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'pringles-honey-mustard': { nombre: "Pringles Honey Mustard (USA)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'baly-kids-sonic-amy-tutti-frutti': { nombre: "Baly Kids Sonic Amy Tutti-Frutti (Brasil)", ajustes: [{ id: '2026-12-29-excel', quedan: 8 }] },
+  'bts-special-package': { nombre: "BTS Special Package", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'fanta-edicion-halloween': { nombre: "Fanta Edición Halloween (Brasil)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'fanta-guarana-220-ml': { nombre: "Fanta Guaraná 220 ml (Brasil)", ajustes: [{ id: '2026-12-29-excel', quedan: 4 }] },
+  'guarana-antarctica-botellita': { nombre: "Guaraná Antarctica Botellita (Brasil)", ajustes: [{ id: '2026-12-29-excel', quedan: 6 }] },
+  'guarana-antarctica-lata-350-ml': { nombre: "Guaraná Antarctica Lata 350 ml (Brasil)", ajustes: [{ id: '2026-12-29-excel', quedan: 6 }] },
+  'pepsi-black-edicion-farroupilha': { nombre: "Pepsi Black Edición Farroupilha (Brasil)", ajustes: [{ id: '2026-12-29-excel', quedan: 3 }] },
+  'qdol-pokemon-jigglypuff': { nombre: "QDOL Pokémon Jigglypuff", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'kitkat-bortoleto-strawberry-podium': { nombre: "KitKat Bortoleto Strawberry Podium", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'kitkat-cotton-candy-41-5g': { nombre: "KitKat Cotton Candy 41,5g (Brasil)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'kitkat-latte-macchiato-41-5g': { nombre: "KitKat Latte Macchiato 41,5g (Brasil)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'snickers-caramelo-macchiato-40g': { nombre: "Snickers Caramelo Macchiato 40g (Brasil)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'snickers-chocolate-blanco-42g': { nombre: "Snickers Chocolate Blanco 42g (Brasil)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'snickers-frutilla-42g': { nombre: "Snickers Frutilla 42g (Brasil)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'snickers-mousse-maracuya-40g': { nombre: "Snickers Mousse de Maracuyá 40g (Brasil)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'gumys-acid-bubble-xtremo-acido': { nombre: "Gumys Acid Bubble Xtremo y Acido", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'gumys-freeze-dried-gummy-worms': { nombre: "Gumys Freeze Dried Gummy Worms", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'trolli-botellitas-cola': { nombre: "Trolli Botellitas de Cola (China)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'trolli-dinosaurios-acidos': { nombre: "Trolli Dinosaurios Ácidos (China)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'trolli-frutillas': { nombre: "Trolli Frutillas (China)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'trolli-gusanitos-dulces-acidos': { nombre: "Trolli Gusanitos Dulces y Ácidos (China)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
+  'monster-europea-juiced-monarch': { nombre: "Monster Europea Juiced Monarch", ajustes: [{ id: '2026-12-29-excel', quedan: 6 }] },
+  'monster-europea-ultra-rosa': { nombre: "Monster Europea Ultra Rosá", ajustes: [{ id: '2026-12-29-excel', quedan: 3 }] },
 };
 
 async function redis(...cmd) {
@@ -63,16 +128,25 @@ async function aplicar(p, a) {
     await redis('SET', `${K(p)}:quedan`, a.quedan);
   }
 }
-const sincronizados = new Set(); // evita repetir consultas mientras la función sigue activa
-async function sincronizar(p) {
-  if (sincronizados.has(p)) return;
-  const prod = PRODUCTOS[p];
-  const lista = prod.ajustes || (prod.ajuste ? [prod.ajuste] : []);
-  for (const a of lista) await aplicar(p, a);
-  sincronizados.add(p);
+// Firma de todos los ajustes: si ya se aplicaron, alcanza con 1 consulta en vez de una por producto.
+const FIRMA = Object.entries(PRODUCTOS).map(([p, d]) => `${p}:${(d.ajustes || []).map((a) => a.id).join(',')}`).join('|');
+let sincronizado = false; // evita repetir consultas mientras la función sigue activa
+async function sincronizar() {
+  if (sincronizado) return;
+  if ((await redis('GET', 'stock:firma')) !== FIRMA) {
+    await Promise.all(Object.entries(PRODUCTOS).map(async ([p, d]) => { for (const a of d.ajustes || []) await aplicar(p, a); }));
+    await redis('SET', 'stock:firma', FIRMA);
+  }
+  sincronizado = true;
+}
+async function quedanTodos() {
+  await sincronizar();
+  const ps = Object.keys(PRODUCTOS);
+  const v = await redis('MGET', ...ps.map((p) => `${K(p)}:quedan`));
+  return Object.fromEntries(ps.map((p, i) => [p, Math.max(0, parseInt(v[i] || '0', 10))]));
 }
 async function quedan(p) {
-  await sincronizar(p);
+  await sincronizar();
   return Math.max(0, parseInt((await redis('GET', `${K(p)}:quedan`)) || '0', 10));
 }
 
@@ -85,9 +159,7 @@ export default async function handler(req, res) {
   try {
     switch (b.action) {
       case 'estado': {
-        const o = {};
-        await Promise.all(Object.keys(PRODUCTOS).map(async (p) => { o[p] = await quedan(p); }));
-        return res.json({ ok: true, quedan: o });
+        return res.json({ ok: true, quedan: await quedanTodos() });
       }
 
       case 'reservar': {
@@ -103,7 +175,7 @@ export default async function handler(req, res) {
         for (const [p, c] of Object.entries(items)) {
           const cant = Math.floor(Number(c));
           if (!PRODUCTOS[p] || !(cant >= 1 && cant <= 50)) continue;
-          await sincronizar(p);
+          await sincronizar();
           const n = await redis('DECRBY', `${K(p)}:quedan`, cant);
           if (n < 0) {
             await redis('INCRBY', `${K(p)}:quedan`, cant);
@@ -114,9 +186,7 @@ export default async function handler(req, res) {
           hechos.push([p, cant]);
         }
         for (const [p, cant] of hechos) await redis('RPUSH', `${K(p)}:pedidos`, JSON.stringify({ pedido: limpio(b.pedido).slice(0, 20), cantidad: cant, fecha: Date.now() }));
-        const o = {};
-        for (const p of Object.keys(PRODUCTOS)) o[p] = await quedan(p);
-        return res.json({ ok: true, quedan: o });
+        return res.json({ ok: true, quedan: await quedanTodos() });
       }
 
       case 'lista': {
@@ -135,7 +205,7 @@ export default async function handler(req, res) {
         const p = limpio(b.producto);
         const v = Math.floor(Number(b.quedan));
         if (!PRODUCTOS[p] || !(v >= 0 && v <= 999)) return res.status(400).json({ ok: false, error: 'Dato inválido.' });
-        await sincronizar(p);
+        await sincronizar();
         await redis('SET', `${K(p)}:quedan`, v);
         return res.json({ ok: true, quedan: v });
       }
