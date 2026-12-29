@@ -24,6 +24,7 @@ const PRODUCTOS = {
   'java-bean': { nombre: 'Java Monster Mean Bean (Preventa)', preventa: true, ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
   'java-caramel': { nombre: 'Java Monster Salted Caramel (Preventa)', preventa: true, ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
   'java-latte': { nombre: 'Java Monster Café Latte (Preventa)', preventa: true, ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
+  bertie: { nombre: "Bertie Bott's Grageas de Todos los Sabores · Harry Potter", ajustes: [{ id: '2026-12-29-quedan1', quedan: 1 }] },
 };
 
 async function redis(...cmd) {

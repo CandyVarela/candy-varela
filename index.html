@@ -1352,6 +1352,7 @@
   .cat-card:hover { box-shadow:0 8px 24px rgba(0,0,0,0.08); transform:translateY(-2px); }
   .cat-card-img { border-radius:12px; margin-bottom:12px; }
   .cat-card-nombre { font-family:'Instrument Sans',sans-serif; font-weight:400; font-size:0.88rem; color:#3f3d38; margin-bottom:10px; }
+  .cat-card[data-stock]:not(:has(.btn-agotado)) .cat-card-nombre[data-q]::before { content:attr(data-q); background:#ffe9d6; color:#a84300; }
   .cat-card:not(:has(.btn-agotado)) .cat-card-nombre::before { content:"En Stock"; display:block; width:fit-content; margin-bottom:8px; background:#e7f3e5; color:#3d7a35; font-weight:700; font-size:0.66rem; padding:3px 10px; border-radius:50px; }
   .cat-card-row { flex-direction:column; align-items:stretch; gap:12px; }
   .cat-card-precio { font-family:'Instrument Sans',sans-serif; color:#1a1a1a; font-weight:700; font-size:1.05rem; }
@@ -1695,12 +1696,13 @@
     'Java Monster Mean Bean (Preventa)': { id:'java-bean', quedan:2 },
     'Java Monster Salted Caramel (Preventa)': { id:'java-caramel', quedan:2 },
     'Java Monster Café Latte (Preventa)': { id:'java-latte', quedan:2 },
+    "Bertie Bott's Grageas de Todos los Sabores · Harry Potter": { id:'bertie', quedan:1 },
   };
   function stockSinReservar(nombre){ const it = cartItems[nombre]; return it ? it.cantidad - (it.reservado || 0) : 0; }
   function stockPuedeSumar(nombre){
     const s = STOCK_WEB[nombre]; if (!s) return true;
     if (stockSinReservar(nombre) < s.quedan) return true;
-    alert(s.quedan > 0 ? `Solo quedan ${s.quedan} unidades de ${nombre} 😮` : `¡Se agotó ${nombre}! 😢`);
+    alert(s.quedan === 1 ? `Queda 1 sola unidad de ${nombre} 😮` : s.quedan > 1 ? `Solo quedan ${s.quedan} unidades de ${nombre} 😮` : `¡Se agotó ${nombre}! 😢`);
     return false;
   }
   function pintarVaso(){
@@ -1718,7 +1720,19 @@
       $('vasoBtn').className = 'vaso-btn vaso-btn-agotado'; $('vasoBtn').disabled = true; $('vasoBtn').textContent = 'Agotado';
     }
   }
-  function aplicarStock(q){ for (const s of Object.values(STOCK_WEB)) if (q && typeof q[s.id] === 'number') s.quedan = q[s.id]; pintarVaso(); pintarJava(); }
+  function aplicarStock(q){ for (const s of Object.values(STOCK_WEB)) if (q && typeof q[s.id] === 'number') s.quedan = q[s.id]; pintarVaso(); pintarJava(); pintarCatalogo(); }
+  // Tarjetas del catálogo con unidades limitadas: <div class="cat-card" data-stock="nombre en STOCK_WEB">
+  function pintarCatalogo(){
+    document.querySelectorAll('.cat-card[data-stock]').forEach(c=>{
+      const s = STOCK_WEB[c.dataset.stock]; if (!s) return;
+      const q = s.quedan, b = c.querySelector('.cat-card-btn'), img = c.querySelector('.cat-card-img');
+      c.querySelector('.cat-card-nombre').dataset.q = q === 1 ? '¡Queda 1 solo!' : `Quedan ${q}`;
+      b.disabled = q <= 0; b.classList.toggle('btn-agotado', q <= 0);
+      if (q <= 0) b.textContent = 'Agotado'; else if (b.textContent === 'Agotado') b.textContent = '+ Agregar';
+      img.style.cssText = q <= 0 ? 'opacity:0.45;filter:grayscale(1);' : '';
+      c.querySelector('.cat-card-precio').style.color = q <= 0 ? '#aaa' : '';
+    });
+  }
   function pintarJava(){
     document.querySelectorAll('.jmp-card[data-n]').forEach(c=>{
       const q = STOCK_WEB[c.dataset.n].quedan, b = c.querySelector('.jmp-btn'), t = c.querySelector('.jmp-stock');
@@ -1736,7 +1750,7 @@
     agregarKinder(btn,'Vaso Coca-Cola',10000);
     setTimeout(()=>{ if (!btn.disabled) btn.textContent='🛒 ¡Lo quiero!'; },1450);
   }
-  document.addEventListener('DOMContentLoaded', ()=>{ pintarVaso(); cargarStock(); });
+  document.addEventListener('DOMContentLoaded', ()=>{ pintarVaso(); pintarCatalogo(); cargarStock(); });
   </script>
 
 
@@ -3172,7 +3186,7 @@
         <div class="cat-card-nombre">Pocky 55g (Chocolate / Original / Frutilla) 🆕</div>
         <div class="cat-card-row"><span class="cat-card-precio">$5.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'Pocky 55g',5500)">+ Agregar</button></div>
       </div>
-      <div class="cat-card" data-cat="importados" data-nov="1">
+      <div class="cat-card" data-cat="importados" data-nov="1" data-stock="Bertie Bott's Grageas de Todos los Sabores · Harry Potter">
         <img class="cat-card-img" src="img/productos/bertie-botts-bolsa.jpg" alt="Bertie Bott's Grageas de Todos los Sabores · Harry Potter" loading="lazy">
         <div class="cat-card-nombre">Bertie Bott's Grageas de Todos los Sabores · Harry Potter 🆕</div>
         <div class="cat-card-row"><span class="cat-card-precio">$15.000</span><button class="cat-card-btn" onclick="agregarKinder(this,'Bertie Bott\'s Grageas de Todos los Sabores · Harry Potter',15000)">+ Agregar</button></div>
@@ -3188,9 +3202,9 @@
         <div class="cat-card-row"><span class="cat-card-precio" style="color:#aaa;">$6.000</span><button class="cat-card-btn btn-agotado" disabled>Agotado</button></div>
       </div>
       <div class="cat-card" data-cat="importados">
-        <img class="cat-card-img" src="img/productos/biscuit-stick.jpg" alt="Biscuit Stick" loading="lazy">
+        <img class="cat-card-img img-agotado" src="img/productos/biscuit-stick.jpg" alt="Biscuit Stick" loading="lazy" style="opacity:0.45;filter:grayscale(1);">
         <div class="cat-card-nombre">Biscuit Stick</div>
-        <div class="cat-card-row"><span class="cat-card-precio">$2.000</span><button class="cat-card-btn" onclick="agregarKinder(this,'Biscuit Stick',2000)">+ Agregar</button></div>
+        <div class="cat-card-row"><span class="cat-card-precio" style="color:#aaa;">$2.000</span><button class="cat-card-btn btn-agotado" disabled>Agotado</button></div>
       </div>
       <div class="cat-card" data-cat="importados">
         <img class="cat-card-img img-agotado" src="img/productos/feastables-cookies-creme.jpg" alt="Feastables Mr Beast Cookies & Creme" loading="lazy">
