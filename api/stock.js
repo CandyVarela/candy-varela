@@ -51,7 +51,7 @@ const PRODUCTOS = {
   'jelly-belly-bubble-gum': { nombre: "Jelly Belly Bubble Gum", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
   'jelly-belly-rose': { nombre: "Jelly Belly Rosé", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
   'lata-pokemon-unite-pikachu': { nombre: "Lata Pokémon Unite Pikachu", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
-  'lucas-muecas-paleta-chile': { nombre: "Lucas Muecas · Paleta con Chile", ajustes: [{ id: '2026-12-29-excel', quedan: 6 }] },
+  'lucas-muecas-paleta-chile': { nombre: "Lucas Muecas · Paleta con Chile", ajustes: [{ id: '2026-12-29-excel', quedan: 6 }, { id: '2026-12-29-1746-quedan5', quedan: 5 }] },
   'mazapan-de-rosa-original-21g': { nombre: "Mazapán De la Rosa Original 21g", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
   'mentos-coleccion-individual': { nombre: "Mentos Colección (individual)", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
   'mini-cookies-chips-ahoy-x-wuthering-wave': { nombre: "Mini Cookies Chips Ahoy x Wuthering Waves", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
