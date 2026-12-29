@@ -1697,6 +1697,7 @@
     'Java Monster Salted Caramel (Preventa)': { id:'java-caramel', quedan:2 },
     'Java Monster Café Latte (Preventa)': { id:'java-latte', quedan:2 },
     "Bertie Bott's Grageas de Todos los Sabores · Harry Potter": { id:'bertie', quedan:1 },
+    'Pringles Meaty Cheese Lasagna (Corea)': { id:'pringles-lasagna', quedan:2 },
   };
   function stockSinReservar(nombre){ const it = cartItems[nombre]; return it ? it.cantidad - (it.reservado || 0) : 0; }
   function stockPuedeSumar(nombre){
@@ -3356,7 +3357,7 @@
         <div class="cat-card-nombre">Pringles Korean Spicy Chicken (Corea) 🆕</div>
         <div class="cat-card-row"><span class="cat-card-precio" style="color:#aaa;">$8.500</span><button class="cat-card-btn btn-agotado" disabled>Agotado</button></div>
       </div>
-      <div class="cat-card" data-cat="snacks" data-nov="1">
+      <div class="cat-card" data-cat="snacks" data-nov="1" data-stock="Pringles Meaty Cheese Lasagna (Corea)">
         <img class="cat-card-img" src="img/productos/pringles-meat-cheese-lasagna-v2.jpg" alt="Pringles Meaty Cheese Lasagna (Corea)" loading="lazy">
         <div class="cat-card-nombre">Pringles Meaty Cheese Lasagna (Corea) 🆕</div>
         <div class="cat-card-row"><span class="cat-card-precio">$8.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'Pringles Meaty Cheese Lasagna (Corea)',8500)">+ Agregar</button></div>
