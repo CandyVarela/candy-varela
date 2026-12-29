@@ -44,7 +44,7 @@ const PRODUCTOS = {
   'monster-ultra-violet': { nombre: "Monster Ultra Violet", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
   'barbie-camara-agua-caramelo': { nombre: "Barbie Cámara de Agua con Caramelo", ajustes: [{ id: '2026-12-29-excel', quedan: 5 }] },
   'dubai-cornet-cucurucho-pistacho': { nombre: "Dubai Cornet · Cucurucho Pistacho", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
-  'galletitas-tortuguita-black': { nombre: "Galletitas Tortuguita Black", ajustes: [{ id: '2026-12-29-excel', quedan: 10 }] },
+  'galletitas-tortuguita-black': { nombre: "Galletitas Tortuguita Black", ajustes: [{ id: '2026-12-29-excel', quedan: 10 }, { id: '2026-12-29-1620-quedan1', quedan: 1 }] },
   'gumy-s-acid-crunchy-wrap-mega-sour-40g': { nombre: "Gumy's Acid Crunchy Wrap · Mega Sour 40g", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
   'haribo-goldbears': { nombre: "Haribo Goldbears", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
   'hello-kitty-fibrones': { nombre: "Hello Kitty Fibrones", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
