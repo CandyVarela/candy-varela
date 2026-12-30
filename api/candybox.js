@@ -124,6 +124,13 @@ async function quedan() {
 }
 
 export default async function handler(req, res) {
+  if (req.method === 'GET' && URL_ && TOKEN) {
+    // Control rápido: cupos y resultado del último ajuste (solo cantidades, sin datos de miembros).
+    try {
+      await sincronizar();
+      return res.json({ ok: true, quedan: await quedan(), ajuste: JSON.parse((await redis('GET', 'candybox:ajuste:res')) || 'null') });
+    } catch (e) { return res.status(500).json({ ok: false }); }
+  }
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Método no permitido' });
   if (!URL_ || !TOKEN) return res.status(500).json({ ok: false, error: 'Falta conectar la base de datos.' });
   const b = req.body || {};
