@@ -73,8 +73,8 @@ const esAdmin = (b) =>
   limpio(b.password) === limpio(process.env.ADMIN_PASSWORD);
 
 // Ajuste manual de cupos: cuando cambia "id", la próxima visita lo aplica una sola vez.
-// 2026-12-07: se dio de baja Xiomara (Oro) → se libera 1 cupo Oro en la web.
-const AJUSTE = { id: '2026-12-07-baja-xiomara', usados: { oro: 4 }, baja: { plan: 'oro', nombre: 'xiomara' } };
+// 2026-12-30: Cristian abre 2 cupos Oro y 2 cupos Plata (5 - 3 usados = 2 libres en cada plan).
+const AJUSTE = { id: '2026-12-30-2-oro-2-plata', usados: { plata: 3, oro: 3 } };
 const sinAcentos = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 async function sincronizar() {
   if ((await redis('GET', 'candybox:ajuste')) === AJUSTE.id) return;
