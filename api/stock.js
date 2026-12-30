@@ -98,6 +98,7 @@ const PRODUCTOS = {
   'kitkat-the-hero': { nombre: "KitKat The Hero Tutti-Frutti 41,5g (Brasil)", ajustes: [{ id: '2026-12-30-quedan2', quedan: 2 }] },
   'kitkat-the-villain': { nombre: "KitKat The Villain Menta y Chocolate Dark (Brasil)", ajustes: [{ id: '2026-12-30-quedan2', quedan: 2 }] },
   'pringles-spicy-texas-bbq': { nombre: "Pringles Spicy Texas BBQ (Corea)", ajustes: [{ id: '2026-12-30-quedan1', quedan: 1 }] },
+  'charge-nestle-mani': { nombre: "Charge Nestlé Maní Caramelizado (Brasil)", ajustes: [{ id: '2026-12-30-quedan4', quedan: 4 }] },
   'qdol-pokemon-charmander': { nombre: "QDOL Pokémon Charmander", ajustes: [{ id: '2026-12-30-quedan1', quedan: 1 }] },
   'sour-slime-mr-acido': { nombre: "Sour Slime Candy Mr. Ácido Naranja", ajustes: [{ id: '2026-12-30-quedan5', quedan: 5 }] },
   'pringles-nacho-pop-citrico': { nombre: "Pringles Nacho Pop Cítrico 100g (Brasil)", ajustes: [{ id: '2026-12-30-quedan1', quedan: 1 }] },
