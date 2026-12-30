@@ -3,6 +3,8 @@
 //
 // Para cambiar cupos o fecha de apertura, editá CUPOS y APERTURA acá abajo.
 
+import { createHash } from 'node:crypto';
+
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 
@@ -72,23 +74,44 @@ const esAdmin = (b) =>
   limpio(b.usuario).toLowerCase() === limpio(process.env.ADMIN_USER).toLowerCase() &&
   limpio(b.password) === limpio(process.env.ADMIN_PASSWORD);
 
-// Ajuste manual de cupos: cuando cambia "id", la próxima visita lo aplica una sola vez.
-// 2026-12-30: Cristian abre 2 cupos Oro y 2 cupos Plata (5 - 3 usados = 2 libres en cada plan).
-const AJUSTE = { id: '2026-12-30-2-oro-2-plata', usados: { plata: 3, oro: 3 } };
-const sinAcentos = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+// Ajuste manual: cuando cambia "id", la próxima visita lo aplica una sola vez.
+// "usados" (opcional) fija los cupos ocupados. "bajas" saca miembros de la lista sin tocar los cupos.
+// El repo es público: los nombres van como sha256 de cada palabra (minúscula, sin acentos), nunca en texto.
+// 2026-12-30: 2 bajas; sus lugares ya están contados en los 2 cupos Oro y 2 Plata abiertos ese día.
+const AJUSTE = {
+  id: '2026-12-30-bajas-2',
+  usados: {},
+  bajas: [
+    [
+      '2c9d3f2f7958a59c1d7f5adbe342e2035bb4e6acebbdeefc68eb72bac23191d4',
+      'dcd49b1c48dd28a97cd84ec4598b1de9b0827000c39b1b7de7ea828d785d0f2d'
+    ],
+    [
+      '1001f085ab6fecdf636c50b29535df5f9eb0c77c5bdbbf036a433dfad40f75ad',
+      '970ec274ca867815174ebe4eff19282000f9495a6c7254e94991d1fb4dc3df30'
+    ]
+  ],
+};
+const sha = (s) => createHash('sha256').update(s).digest('hex');
+function huellas(nombre) {
+  const w = String(nombre || '').normalize('NFD').replace(/[\u0300-\u036f'’´`.]/g, '').toLowerCase().split(/[^a-zñ]+/).filter(Boolean);
+  return new Set([...w, ...w.slice(1).map((x, i) => w[i] + x)].map(sha));
+}
 async function sincronizar() {
   if ((await redis('GET', 'candybox:ajuste')) === AJUSTE.id) return;
   for (const [p, n] of Object.entries(AJUSTE.usados)) await redis('SET', `candybox:n:${p}`, n);
-  if (AJUSTE.baja) {
+  const encontrados = [];
+  for (const b of AJUSTE.bajas) {
     const lista = (await redis('LRANGE', 'candybox:lista', 0, -1)) || [];
-    const hits = lista.filter((s) => { const m = JSON.parse(s); return m.plan === AJUSTE.baja.plan && sinAcentos(m.nombre).includes(AJUSTE.baja.nombre); });
-    if (hits.length === 1) {
-      const m = JSON.parse(hits[0]);
-      await redis('LREM', 'candybox:lista', 1, hits[0]);
-      if (m.tel) await redis('DEL', `candybox:tel:${m.tel}`);
-      await redis('RPUSH', 'candybox:bajas', JSON.stringify({ ...m, baja: Date.now() }));
-    }
+    const hits = lista.filter((s) => { const h = huellas(JSON.parse(s).nombre); return b.every((x) => h.has(x)); });
+    encontrados.push(hits.length);
+    if (hits.length !== 1) continue; // sin coincidencia única no se borra a nadie
+    const m = JSON.parse(hits[0]);
+    if ((await redis('LREM', 'candybox:lista', 1, hits[0])) !== 1) continue;
+    if (m.tel) await redis('DEL', `candybox:tel:${m.tel}`);
+    await redis('RPUSH', 'candybox:bajas', JSON.stringify({ ...m, baja: Date.now() }));
   }
+  await redis('SET', 'candybox:ajuste:res', JSON.stringify({ id: AJUSTE.id, encontrados }));
   await redis('SET', 'candybox:ajuste', AJUSTE.id);
 }
 
@@ -110,7 +133,7 @@ export default async function handler(req, res) {
     await sincronizar();
     switch (b.action) {
       case 'estado':
-        return res.json({ ok: true, apertura: APERTURA, ahora: Date.now(), abierto: Date.now() >= APERTURA, cupos: CUPOS, quedan: await quedan() });
+        return res.json({ ok: true, apertura: APERTURA, ahora: Date.now(), abierto: Date.now() >= APERTURA, cupos: CUPOS, quedan: await quedan(), ajuste: JSON.parse((await redis('GET', 'candybox:ajuste:res')) || 'null') });
 
       case 'anotar': {
         if (await limite(`candybox:rl:${ip}`, 8, 600)) return res.status(429).json({ ok: false, error: 'Demasiados intentos. Probá en unos minutos.' });
