@@ -92,6 +92,7 @@ const PRODUCTOS = {
   'trolli-gusanitos-dulces-acidos': { nombre: "Trolli Gusanitos Dulces y Ácidos (China)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
   'monster-europea-juiced-monarch': { nombre: "Monster Europea Juiced Monarch", ajustes: [{ id: '2026-12-29-excel', quedan: 6 }] },
   'monster-europea-ultra-rosa': { nombre: "Monster Europea Ultra Rosá", ajustes: [{ id: '2026-12-29-excel', quedan: 3 }] },
+  'rope-launcher': { nombre: "Rope Launcher · Lanzador de Cuerda con Luz", ajustes: [{ id: '2026-12-30-quedan15', quedan: 15 }] },
 };
 
 async function redis(...cmd) {
