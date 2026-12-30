@@ -59,7 +59,7 @@ const PRODUCTOS = {
   'nerds': { nombre: "Nerds", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }, { id: '2026-12-30-1047-quedan1', quedan: 1 }] },
   'oreo-china-pochoclo-retro': { nombre: "Oreo China Pochoclo Retro", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
   'pocky-chocolate-55g': { nombre: "Pocky Chocolate 55g", ajustes: [{ id: '2026-12-30-quedan2', quedan: 2 }, { id: '2026-12-30-1520-agotado', quedan: 0 }] },
-  'pocky-original-55g': { nombre: "Pocky Original 55g", ajustes: [{ id: '2026-12-30-quedan1', quedan: 1 }] },
+  'pocky-original-55g': { nombre: "Pocky Original 55g", ajustes: [{ id: '2026-12-30-quedan1', quedan: 1 }, { id: '2026-12-30-1619-agotado', quedan: 0 }] },
   'tortuguita-leite-surtida': { nombre: "Tortuguita Leite Surtida", ajustes: [{ id: '2026-12-30-quedan10', quedan: 10 }] },
   'qdol-pokemon-pikachu': { nombre: "QDOL Pokémon Pikachu", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
   'skittles-confites': { nombre: "Skittles Confites", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
