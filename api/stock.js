@@ -76,7 +76,7 @@ const PRODUCTOS = {
   'guarana-antarctica-botellita': { nombre: "Guaraná Antarctica Botellita (Brasil)", ajustes: [{ id: '2026-12-29-excel', quedan: 6 }] },
   'guarana-antarctica-lata-350-ml': { nombre: "Guaraná Antarctica Lata 350 ml (Brasil)", ajustes: [{ id: '2026-12-29-excel', quedan: 6 }] },
   'pepsi-black-edicion-farroupilha': { nombre: "Pepsi Black Edición Farroupilha (Brasil)", ajustes: [{ id: '2026-12-29-excel', quedan: 3 }] },
-  'qdol-pokemon-jigglypuff': { nombre: "QDOL Pokémon Jigglypuff", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }] },
+  'qdol-pokemon-jigglypuff': { nombre: "QDOL Pokémon Jigglypuff", ajustes: [{ id: '2026-12-29-excel', quedan: 1 }, { id: '2026-12-30-1037-quedan1', quedan: 1 }] },
   'kitkat-bortoleto-strawberry-podium': { nombre: "KitKat Bortoleto Strawberry Podium", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
   'kitkat-cotton-candy-41-5g': { nombre: "KitKat Cotton Candy 41,5g (Brasil)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
   'kitkat-latte-macchiato-41-5g': { nombre: "KitKat Latte Macchiato 41,5g (Brasil)", ajustes: [{ id: '2026-12-29-excel', quedan: 2 }] },
@@ -93,6 +93,10 @@ const PRODUCTOS = {
   'monster-europea-juiced-monarch': { nombre: "Monster Europea Juiced Monarch", ajustes: [{ id: '2026-12-29-excel', quedan: 6 }] },
   'monster-europea-ultra-rosa': { nombre: "Monster Europea Ultra Rosá", ajustes: [{ id: '2026-12-29-excel', quedan: 3 }] },
   'rope-launcher': { nombre: "Rope Launcher · Lanzador de Cuerda con Luz", ajustes: [{ id: '2026-12-30-quedan15', quedan: 15 }] },
+  'pringles-spicy-texas-bbq': { nombre: "Pringles Spicy Texas BBQ (Corea)", ajustes: [{ id: '2026-12-30-quedan1', quedan: 1 }] },
+  'qdol-pokemon-charmander': { nombre: "QDOL Pokémon Charmander", ajustes: [{ id: '2026-12-30-quedan1', quedan: 1 }] },
+  'sour-slime-mr-acido': { nombre: "Sour Slime Candy Mr. Ácido Naranja", ajustes: [{ id: '2026-12-30-quedan5', quedan: 5 }] },
+  'pringles-nacho-pop-citrico': { nombre: "Pringles Nacho Pop Cítrico 100g (Brasil)", ajustes: [{ id: '2026-12-30-quedan1', quedan: 1 }] },
 };
 
 async function redis(...cmd) {

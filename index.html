@@ -2004,6 +2004,10 @@
     "Monster Europea Juiced Monarch": { id:'monster-europea-juiced-monarch', quedan:6 },
     "Monster Europea Ultra Rosá": { id:'monster-europea-ultra-rosa', quedan:3 },
     "Rope Launcher · Lanzador de Cuerda con Luz": { id:'rope-launcher', quedan:15 },
+    "Pringles Spicy Texas BBQ (Corea)": { id:'pringles-spicy-texas-bbq', quedan:1 },
+    "QDOL Pokémon Charmander": { id:'qdol-pokemon-charmander', quedan:1 },
+    "Sour Slime Candy Mr. Ácido Naranja": { id:'sour-slime-mr-acido', quedan:5 },
+    "Pringles Nacho Pop Cítrico 100g (Brasil)": { id:'pringles-nacho-pop-citrico', quedan:1 },
   };
   function stockSinReservar(nombre){ const it = cartItems[nombre]; return it ? it.cantidad - (it.reservado || 0) : 0; }
   function stockPuedeSumar(nombre){
@@ -2226,6 +2230,10 @@
   const PROMO_IMP_FIN = new Date('2026-12-31T23:59:59-03:00').getTime();
   const PROMO_IMP_NIVELES = [[40000, 10], [20000, 5]]; // [monto mínimo, % off]
   const PROMO_IMP = new Set([
+    "Pringles Spicy Texas BBQ (Corea)",
+    "QDOL Pokémon Charmander",
+    "Sour Slime Candy Mr. Ácido Naranja",
+    "Pringles Nacho Pop Cítrico 100g (Brasil)",
     "Charge Nestlé Maní Caramelizado (Brasil)",
     "Snickers Chocolate Blanco 42g (Brasil)",
     "Snickers Frutilla 42g (Brasil)",
@@ -2620,6 +2628,31 @@
 
 
     <div class="catalog-grid">
+      <div class="cat-card" data-cat="snacks" data-nov="1">
+        <img class="cat-card-img" src="img/productos/pringles-spicy-texas-bbq-2.jpg" alt="Pringles Spicy Texas BBQ (Corea)" loading="lazy">
+        <div class="cat-card-nombre">Pringles Spicy Texas BBQ (Corea) 🆕</div>
+        <div class="cat-card-row"><span class="cat-card-precio">$8.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'Pringles Spicy Texas BBQ (Corea)',8500)">+ Agregar</button></div>
+      </div>
+      <div class="cat-card" data-cat="bebidasImportadas" data-nov="1">
+        <img class="cat-card-img" src="img/productos/qdol-jigglypuff-2.jpg" alt="QDOL Pokémon Jigglypuff" loading="lazy">
+        <div class="cat-card-nombre">QDOL Pokémon Jigglypuff 🆕</div>
+        <div class="cat-card-row"><span class="cat-card-precio">$8.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'QDOL Pokémon Jigglypuff',8500)">+ Agregar</button></div>
+      </div>
+      <div class="cat-card" data-cat="bebidasImportadas" data-nov="1">
+        <img class="cat-card-img" src="img/productos/qdol-charmander.jpg" alt="QDOL Pokémon Charmander" loading="lazy">
+        <div class="cat-card-nombre">QDOL Pokémon Charmander 🆕</div>
+        <div class="cat-card-row"><span class="cat-card-precio">$8.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'QDOL Pokémon Charmander',8500)">+ Agregar</button></div>
+      </div>
+      <div class="cat-card" data-cat="importados" data-nov="1">
+        <img class="cat-card-img" src="img/productos/sour-slime-mr-acido.jpg" alt="Sour Slime Candy Mr. Ácido Naranja" loading="lazy">
+        <div class="cat-card-nombre">Sour Slime Candy Mr. Ácido Naranja 🆕</div>
+        <div class="cat-card-row"><span class="cat-card-precio">$5.000</span><button class="cat-card-btn" onclick="agregarKinder(this,'Sour Slime Candy Mr. Ácido Naranja',5000)">+ Agregar</button></div>
+      </div>
+      <div class="cat-card" data-cat="snacks" data-nov="1">
+        <img class="cat-card-img" src="img/productos/pringles-nacho-pop-citrico.jpg" alt="Pringles Nacho Pop Cítrico 100g (Brasil)" loading="lazy">
+        <div class="cat-card-nombre">Pringles Nacho Pop Cítrico 100g (Brasil) 🆕</div>
+        <div class="cat-card-row"><span class="cat-card-precio">$8.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'Pringles Nacho Pop Cítrico 100g (Brasil)',8500)">+ Agregar</button></div>
+      </div>
       <div class="cat-card" data-cat="chocolates" data-nov="1">
         <img class="cat-card-img" src="img/productos/charge-nestle.jpg" alt="Charge Nestlé Maní Caramelizado (Brasil)" loading="lazy">
         <div class="cat-card-nombre">Charge Nestlé Maní Caramelizado (Brasil) 🆕</div>
@@ -2794,11 +2827,6 @@
         <img class="cat-card-img" src="img/productos/pokemon-unite-lata-pikachu.jpg" alt="Lata Pokémon Unite Pikachu" loading="lazy">
         <div class="cat-card-nombre">Lata Pokémon Unite Pikachu 🆕</div>
         <div class="cat-card-row"><span class="cat-card-precio">$8.000</span><button class="cat-card-btn" onclick="agregarKinder(this,'Lata Pokémon Unite Pikachu',8000)">+ Agregar</button></div>
-      </div>
-      <div class="cat-card" data-cat="bebidasImportadas" data-nov="1">
-        <img class="cat-card-img" src="img/productos/qdol-jigglypuff.jpg" alt="QDOL Pokémon Jigglypuff" loading="lazy">
-        <div class="cat-card-nombre">QDOL Pokémon Jigglypuff 🆕</div>
-        <div class="cat-card-row"><span class="cat-card-precio">$8.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'QDOL Pokémon Jigglypuff',8500)">+ Agregar</button></div>
       </div>
       <div class="cat-card" data-cat="importados" data-nov="1">
         <img class="cat-card-img" src="img/productos/warheads-atomic-fizz.jpg" alt="Warheads Atomic Fizz 42g" loading="lazy">
@@ -3591,11 +3619,6 @@
         <img class="cat-card-img" src="img/productos/pringles-meat-cheese-lasagna-v2.jpg" alt="Pringles Meaty Cheese Lasagna (Corea)" loading="lazy">
         <div class="cat-card-nombre">Pringles Meaty Cheese Lasagna (Corea) 🆕</div>
         <div class="cat-card-row"><span class="cat-card-precio">$8.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'Pringles Meaty Cheese Lasagna (Corea)',8500)">+ Agregar</button></div>
-      </div>
-      <div class="cat-card" data-cat="snacks" data-nov="1">
-        <img class="cat-card-img img-agotado" src="img/productos/pringles-spicy-texas-bbq.jpg" alt="Pringles Spicy Texas BBQ (Corea)" loading="lazy" style="opacity:0.45;filter:grayscale(1);">
-        <div class="cat-card-nombre">Pringles Spicy Texas BBQ (Corea) 🆕</div>
-        <div class="cat-card-row"><span class="cat-card-precio" style="color:#aaa;">$8.500</span><button class="cat-card-btn btn-agotado" disabled>Agotado</button></div>
       </div>
       <div class="cat-card" data-cat="snacks">
         <img class="cat-card-img img-agotado" src="img/productos/pringles-arg-futbol.jpg" alt="Pringles Argentina Edición Limitada" loading="lazy" style="opacity:0.45;filter:grayscale(1);">
