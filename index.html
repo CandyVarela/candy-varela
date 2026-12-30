@@ -1779,6 +1779,52 @@
   </script>
 
 
+  <!-- PROMO IMPORTADOS 5% / 10% (se oculta sola al terminar) -->
+  <style>
+  .pimp{max-width:1100px;margin:18px auto;padding:0 14px}
+  .pimp[hidden]{display:none}
+  .pimp-box{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,#c2126f,#e91e8c 60%,#ff5fa8);border-radius:22px;padding:22px 24px;color:#fff;font-family:'Poppins','Nunito',sans-serif}
+  .pimp-txt{flex:1 1 230px}
+  .pimp h2{margin:0;font-weight:900;font-size:clamp(1.4rem,4.4vw,2rem);line-height:1.1;color:#fff}
+  .pimp p{margin:6px 0 0;font-size:.88rem;font-weight:600;line-height:1.4}
+  .pimp-niv{display:flex;gap:10px;flex:1 1 270px}
+  .pimp-n{flex:1;background:#fff;color:#c2126f;border-radius:16px;padding:12px 8px;text-align:center}
+  .pimp-n b{display:block;font-weight:900;font-size:1.75rem;line-height:1.1;white-space:nowrap}
+  .pimp-n span{display:block;margin-top:3px;font-size:.8rem;font-weight:700;color:#4a1a38}
+  .pimp-btn{background:#fff;color:#c2126f;border:none;border-radius:50px;padding:13px 22px;font:800 .95rem 'Poppins','Nunito',sans-serif;cursor:pointer;flex:0 1 auto}
+  .pimp-aviso{margin-top:16px;background:#fff0f7;color:#8a1155;border-radius:12px;padding:11px 14px;font-size:.88rem;font-weight:700;text-align:center}
+  .pimp-chip{width:fit-content;background:#ffe3f2;color:#b0125f;font-weight:800;font-size:.68rem;padding:3px 8px;border-radius:50px;margin:0 0 8px}
+  @media(max-width:640px){.pimp-box{padding:20px 16px;gap:14px}.pimp-btn{flex:1 1 100%}}
+  </style>
+  <section class="pimp" id="promoImportados" hidden>
+    <div class="pimp-box">
+      <div class="pimp-txt"><h2>Promo importados 🌎</h2><p>En los productos marcados 🌎. Se descuenta solo en el carrito. Hasta el domingo 3 de enero.</p></div>
+      <div class="pimp-niv">
+        <div class="pimp-n"><b>5% OFF</b><span>desde $20.000</span></div>
+        <div class="pimp-n"><b>10% OFF</b><span>desde $40.000</span></div>
+      </div>
+      <button class="pimp-btn" type="button" onclick="verPromoImp()">Ver productos</button>
+    </div>
+  </section>
+  <script>
+  function verPromoImp(){
+    document.querySelectorAll('.cat-card').forEach(c => { c.style.display = c.dataset.promo ? '' : 'none'; });
+    document.querySelectorAll('.cat-filter-link').forEach(l => l.classList.remove('active'));
+    document.getElementById('catalogoGrid').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!promoImpActiva()) return;
+    document.getElementById('promoImportados').hidden = false;
+    document.querySelectorAll('.cat-card button[onclick*="agregar"]').forEach(b => {
+      const m = b.getAttribute('onclick').match(/\(this,'((?:[^'\\]|\\.)*)'/), c = b.closest('.cat-card');
+      if (!m || !PROMO_IMP.has(m[1].replace(/\\'/g, "'"))) return;
+      c.dataset.promo = '1';
+      const t = document.createElement('div'); t.className = 'pimp-chip'; t.textContent = '🌎 Suma para la promo';
+      c.insertBefore(t, c.querySelector('.cat-card-row'));
+    });
+  });
+  </script>
+
   <!-- PREVENTA JAVA MONSTER (neón rosado) -->
   <style>
   .jmp{position:relative;overflow:hidden;background:#12020c;border:2px solid #ff3fb0;border-radius:22px;margin:0 0 28px;scroll-margin-top:120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);animation:jmpNeon 2.6s ease-in-out infinite}
@@ -2165,7 +2211,94 @@
   function meuLatas(){ return MEU_PROMO.reduce((a,n) => a + (cartItems[n] ? cartItems[n].cantidad : 0), 0); }
   function meuPacks(){ return Math.floor(meuLatas() / 2); }
   function promoMeuDescuento(){ return meuPacks() * (MEU_PRECIO * 2 - MEU_PRECIO_2); }
-  function totalFinal(){ return cartTotal - promoMeuDescuento(); }
+  // ── PROMO IMPORTADOS: 5% desde $20.000 y 10% desde $40.000 (suma solo importados) ──
+  // Se apaga sola en PROMO_IMP_FIN. No suma: preventa, Monster europeas (tienen 2x$26.000), box armados ni nacionales.
+  const PROMO_IMP_FIN = new Date('2027-01-03T23:59:59-03:00').getTime();
+  const PROMO_IMP_NIVELES = [[40000, 10], [20000, 5]]; // [monto mínimo, % off]
+  const PROMO_IMP = new Set([
+    "Charge Nestlé Maní Caramelizado (Brasil)",
+    "Snickers Chocolate Blanco 42g (Brasil)",
+    "Snickers Frutilla 42g (Brasil)",
+    "Snickers Mousse de Maracuyá 40g (Brasil)",
+    "Snickers Caramelo Macchiato 40g (Brasil)",
+    "Rope Launcher · Lanzador de Cuerda con Luz",
+    "Diario Harry Potter Slytherin con Candado de Clave",
+    "Squishy Takis Crunchy Fajitas",
+    "Squishy Lata Fanta Peach",
+    "Squishy MMs",
+    "Squishy Butter (manteca)",
+    "Squishy Cuadrado Blanco con Pintitas",
+    "Squishy MochiPan Dona de Chocolate",
+    "Squishy MochiPan Pancito Dorado",
+    "Squishy Kinder Maxi",
+    "Squishy Lata Pepsi Retro",
+    "Trolli Gusanitos Dulces y Ácidos (China)",
+    "Trolli Dinosaurios Ácidos (China)",
+    "Trolli Botellitas de Cola (China)",
+    "Trolli Frutillas (China)",
+    "KitKat Cotton Candy 41,5g (Brasil)",
+    "KitKat Latte Macchiato 41,5g (Brasil)",
+    "KitKat Bortoleto Strawberry Podium",
+    "Pringles 7-Layer Dip (USA)",
+    "Pringles Cheddar y Sour Cream (USA)",
+    "Pringles Honey Mustard (USA)",
+    "Pringles Meaty Cheese Lasagna (Corea)",
+    "Guaraná Antarctica Botellita (Brasil)",
+    "Guaraná Antarctica Lata 350 ml (Brasil)",
+    "Baly Kids Sonic Amy Tutti-Frutti (Brasil)",
+    "Fanta Edición Halloween (Brasil)",
+    "Fanta Guaraná 220 ml (Brasil)",
+    "Pepsi Black Edición Farroupilha (Brasil)",
+    "QDOL Pokémon Jigglypuff",
+    "QDOL Pokémon Pikachu",
+    "BTS Special Package",
+    "Mazapán De la Rosa Original 21g",
+    "Orion Yegam Papas al Horno Cebolla Salteada 64g (Corea)",
+    "Oreo China Pochoclo Retro",
+    "Lata Pokémon Unite Pikachu",
+    "Warheads Atomic Fizz 42g",
+    "Sour Beast Mega Licker Cereza 102ml",
+    "Gumys Acid Bubble Xtremo y Acido",
+    "Gumys Freeze Dried Gummy Worms",
+    "Pelón Pelonetta (México) · Mango / Chamoy",
+    "Sobre Cartas Pokémon Originales",
+    "Galletitas Tortuguita Black",
+    "Lucas Muecas · Paleta con Chile",
+    "Gumy's Acid Crunchy Wrap · Mega Sour 40g",
+    "Dubai Cornet · Cucurucho Pistacho",
+    "Barbie Cámara de Agua con Caramelo",
+    "Pocky 55g",
+    "Bertie Bott's Grageas de Todos los Sabores · Harry Potter",
+    "Jelly Belly Bubble Gum",
+    "Jelly Belly Rosé",
+    "Haribo Goldbears",
+    "Skittles Confites",
+    "Nerds",
+    "Hello Kitty Fibrones",
+    "Mentos Colección (individual)",
+    "Mini Cookies Chips Ahoy x Wuthering Waves",
+    "Lays Fideos Picantes de Pollo",
+    "Lays Teppanyaki de Calamar",
+    "Takis Original",
+    "Takis Buckin Ranch",
+    "Monster Brasil Absolutely Zero",
+    "Monster Brasil Juice Rio Punch",
+    "Monster Brasil Ultra Fiesta Mango",
+    "Monster Ultra Violet",
+  ]);
+  function promoImpActiva(){ return Date.now() <= PROMO_IMP_FIN; }
+  function promoImpBase(){ let t = 0; for (const [n, i] of Object.entries(cartItems)) if (PROMO_IMP.has(n)) t += i.precio * i.cantidad; return t; }
+  function promoImpPct(){ if (!promoImpActiva()) return 0; const b = promoImpBase(), n = PROMO_IMP_NIVELES.find(x => b >= x[0]); return n ? n[1] : 0; }
+  function promoImpDescuento(){ return Math.round(promoImpBase() * promoImpPct() / 100); }
+  function promoImpLinea(){ return `🌎 Promo importados ${promoImpPct()}% OFF: −$${promoImpDescuento().toLocaleString('es-AR')}`; }
+  function promoImpAviso(){
+    if (!promoImpActiva()) return '';
+    const b = promoImpBase(), p = promoImpPct();
+    if (!b || p === 10) return '';
+    const meta = p ? PROMO_IMP_NIVELES[0] : PROMO_IMP_NIVELES[1];
+    return `<div class="pimp-aviso">🌎 Sumá <b>$${(meta[0] - b).toLocaleString('es-AR')}</b> más en importados y tenés <b>${meta[1]}% OFF</b></div>`;
+  }
+  function totalFinal(){ return cartTotal - promoMeuDescuento() - promoImpDescuento(); }
   function meuActualizar(){
     const prog = document.getElementById('meuProg'); if (!prog) return;
     const n = meuLatas(), packs = Math.floor(n / 2), c = packs ? 2 : n % 2;
@@ -7362,8 +7495,9 @@ html.navidad .sello-fab{bottom:84px}
       html += '</div>';
     }
 
+    html += promoImpAviso();
     html += `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid rgba(0,0,0,0.08);">
-      <span>${promoMeuDescuento()?`<span style="display:block;color:#16a34a;font-weight:800;font-size:.85rem;margin-bottom:3px;">⚡ Promo Monster 2x$26.000: −$${promoMeuDescuento().toLocaleString('es-AR')}</span>`:''}<strong style="font-size:1.05rem;">Total: $${totalFinal().toLocaleString('es-AR')}</strong></span>
+      <span>${promoImpDescuento()?`<span style="display:block;color:#16a34a;font-weight:800;font-size:.85rem;margin-bottom:3px;">${promoImpLinea()}</span>`:''}${promoMeuDescuento()?`<span style="display:block;color:#16a34a;font-weight:800;font-size:.85rem;margin-bottom:3px;">⚡ Promo Monster 2x$26.000: −$${promoMeuDescuento().toLocaleString('es-AR')}</span>`:''}<strong style="font-size:1.05rem;">Total: $${totalFinal().toLocaleString('es-AR')}</strong></span>
     </div>
     <div class="cart-pago">
       <div class="cart-pago-tit">💳 Pagá ahora por transferencia</div>
@@ -7400,8 +7534,9 @@ html.navidad .sello-fab{bottom:84px}
     let items = '';
     for (const [nombre, info] of Object.entries(cartItems)) items += `<li><span>${nombre} x${info.cantidad}</span></li>`;
     document.getElementById('pagoNro').textContent = '#' + pedidoNro;
-    document.getElementById('pagoItems').innerHTML = items;
     if (promoMeuDescuento()) items += `<li><span>⚡ Promo Monster 2x$26.000 −$${promoMeuDescuento().toLocaleString('es-AR')}</span></li>`;
+    if (promoImpDescuento()) items += `<li><span>${promoImpLinea()}</span></li>`;
+    document.getElementById('pagoItems').innerHTML = items;
     document.getElementById('pagoTotal').textContent = '$' + totalFinal().toLocaleString('es-AR');
     try { cerrarCarrito(); } catch(e) {}
     document.getElementById('modalPago').classList.add('open');
@@ -7499,6 +7634,7 @@ html.navidad .sello-fab{bottom:84px}
     let detalle = `🛒 *Pedido #${pedidoNro}*\n\n`;
     for (const [nombre, info] of Object.entries(cartItems)) detalle += `▪ ${nombre} x${info.cantidad}\n`;
     if (promoMeuDescuento()) detalle += `⚡ Promo Monster 2x$26.000: −$${promoMeuDescuento().toLocaleString('es-AR')}\n`;
+    if (promoImpDescuento()) detalle += promoImpLinea() + '\n';
     detalle += `\n💰 *Total: $${totalFinal().toLocaleString('es-AR')}*\n\n`;
     if (prev) detalle += `⚡ *PREVENTA* · ${metodo === 'envio' ? '📦 Quiero envío por Correo Argentino (el envío se paga aparte)' : '🏪 Retiro en el local'}\n✅ Ya transferí al alias *${PAGO.alias}* y cargué el comprobante en la web. También te lo adjunto acá 👇${metodo === 'envio' ? '\nMi código postal es: ' : ''}`;
     else if (metodo === 'transferencia') detalle += `🏪 Retiro en el local\n✅ Ya transferí al alias *${PAGO.alias}*. Te adjunto el comprobante 👇`;
