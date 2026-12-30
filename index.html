@@ -2035,7 +2035,7 @@
       $('vasoBtn').className = 'vaso-btn vaso-btn-agotado'; $('vasoBtn').disabled = true; $('vasoBtn').textContent = 'Agotado';
     }
   }
-  function aplicarStock(q){ for (const s of Object.values(STOCK_WEB)) if (q && typeof q[s.id] === 'number') s.quedan = q[s.id]; pintarVaso(); pintarJava(); pintarCatalogo(); }
+  function aplicarStock(q){ for (const s of Object.values(STOCK_WEB)) if (q && typeof q[s.id] === 'number') s.quedan = q[s.id]; pintarVaso(); pintarJava(); pintarCatalogo(); pintarNeon(); }
   // Une cada botón de compra con su producto de STOCK_WEB (catálogo, Monster, Pokémon, importados, etc.).
   let stockBotones = null;
   function buscarBotonesStock(){
@@ -2061,6 +2061,16 @@
       b.disabled = no;
       if (img) { img.style.opacity = no ? '0.45' : ''; img.style.filter = no ? 'grayscale(1)' : ''; }
     }
+  }
+  function pintarNeon(){
+    document.querySelectorAll('.neon-frame[onclick*="agregarMonsterNeon"]').forEach(f=>{
+      const img = f.querySelector('img'), s = img && STOCK_WEB[img.alt]; if (!s) return;
+      const add = f.querySelector('.neon-add'), no = s.quedan <= 0;
+      if (!f.dataset.txt) f.dataset.txt = add.textContent;
+      if (no) add.textContent = 'Agotado'; else if (add.textContent === 'Agotado') add.textContent = f.dataset.txt;
+      f.querySelector('.neon-badge').textContent = no ? 'Agotado' : 'Limited';
+      f.style.cursor = no ? 'not-allowed' : ''; img.style.opacity = no ? '0.45' : ''; img.style.filter = no ? 'grayscale(1)' : '';
+    });
   }
   function pintarJava(){
     document.querySelectorAll('.jmp-card[data-n]').forEach(c=>{
@@ -7425,6 +7435,7 @@ html.navidad .sello-fab{bottom:84px}
   function agregarMonsterNeon(frame) {
     const nombre = (frame.querySelector('img')||{}).alt || 'Monster Brasil';
     const precio = parseInt(frame.dataset.precio, 10) || 7000;
+    if (typeof stockPuedeSumar === 'function' && !stockPuedeSumar(nombre)) return;
     cartCount++; cartTotal += precio;
     if (!cartItems[nombre]) cartItems[nombre] = { cantidad: 0, precio };
     cartItems[nombre].cantidad++;
@@ -7793,7 +7804,11 @@ html.navidad .sello-fab{bottom:84px}
       const img = imgEl ? imgEl.getAttribute('src') : '';
       const btn = c.querySelector('button[class*="btn"]');
       const agotado = !!(btn && btn.disabled);
-      out.push({n:nombre, p:precio, img:img, ag:agotado, el:c});
+      // Nombre y precio reales del carrito (los del botón de la tarjeta): así descuenta stock igual que el catálogo.
+      const bAg = c.querySelector('button[onclick*="agregar"]');
+      const mAg = bAg && bAg.getAttribute('onclick').match(/agregar(?:Kinder|Modal|Meu)\(this,'((?:[^'\\]|\\.)*)'(?:,\s*(\d+))?/);
+      const cart = mAg ? mAg[1].replace(/\\'/g,"'") : (c.dataset.n || nombre);
+      out.push({n:nombre, cart:cart, p:mAg && mAg[2] ? parseInt(mAg[2],10) : precio, img:img, btn:btn, ag:agotado, el:c});
     });
     return out;
   }
@@ -7819,9 +7834,10 @@ html.navidad .sello-fab{bottom:84px}
       _sp.innerHTML = hits.map(p=>{
         const pr = '$'+p.p.toLocaleString('es-AR');
         const im = p.img ? `<img class="search-result-img" src="${p.img}" onerror="this.style.display='none'">` : '<div class="search-result-img"></div>';
-        if(p.ag) return `<div class="search-result-item" data-i="${p.i}">${im}<div style="flex:1;min-width:0"><div class="search-result-nombre">${p.n}</div><div class="search-result-agotado">❌ Agotado</div></div><button class="search-btn-add" disabled>Agotado</button></div>`;
-        const ne = p.n.replace(/'/g,"\\'");
-        return `<div class="search-result-item" data-i="${p.i}">${im}<div style="flex:1;min-width:0"><div class="search-result-nombre">${p.n}</div><div class="search-result-precio">${pr}</div></div><button class="search-btn-add" onclick="agregarKinder(this,'${ne}',${p.p});this.textContent='✓';this.style.background='#22c55e';setTimeout(()=>{this.textContent='+ Agregar';this.style.background='';},1400)">+ Agregar</button></div>`;
+        const s = STOCK_WEB[p.cart];
+        if((s && s.quedan <= 0) || (p.btn ? p.btn.disabled : p.ag)) return `<div class="search-result-item" data-i="${p.i}">${im}<div style="flex:1;min-width:0"><div class="search-result-nombre">${p.n}</div><div class="search-result-agotado">❌ Agotado</div></div><button class="search-btn-add" disabled>Agotado</button></div>`;
+        const ne = p.cart.replace(/'/g,"\\'");
+        return `<div class="search-result-item" data-i="${p.i}">${im}<div style="flex:1;min-width:0"><div class="search-result-nombre">${p.n}</div><div class="search-result-precio">${pr}</div></div><button class="search-btn-add" onclick="if(!stockPuedeSumar('${ne}'))return;agregarKinder(this,'${ne}',${p.p});this.textContent='✓';this.style.background='#22c55e';setTimeout(()=>{this.textContent='+ Agregar';this.style.background='';},1400)">+ Agregar</button></div>`;
       }).join('');
     }
     _sp.style.display='block';
