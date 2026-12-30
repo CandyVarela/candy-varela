@@ -1798,7 +1798,7 @@
   </style>
   <section class="pimp" id="promoImportados" hidden>
     <div class="pimp-box">
-      <div class="pimp-txt"><h2>Promo importados 🌎</h2><p>En los productos marcados 🌎. Se descuenta solo en el carrito. Hasta el domingo 3 de enero.</p></div>
+      <div class="pimp-txt"><h2>Promo importados 🌎</h2><p>En los productos marcados 🌎. Se descuenta solo en el carrito. Hasta el jueves 31 de diciembre a las 23:59.</p></div>
       <div class="pimp-niv">
         <div class="pimp-n"><b>5% OFF</b><span>desde $20.000</span></div>
         <div class="pimp-n"><b>10% OFF</b><span>desde $40.000</span></div>
@@ -2213,7 +2213,7 @@
   function promoMeuDescuento(){ return meuPacks() * (MEU_PRECIO * 2 - MEU_PRECIO_2); }
   // ── PROMO IMPORTADOS: 5% desde $20.000 y 10% desde $40.000 (suma solo importados) ──
   // Se apaga sola en PROMO_IMP_FIN. No suma: preventa, Monster europeas (tienen 2x$26.000), box armados ni nacionales.
-  const PROMO_IMP_FIN = new Date('2027-01-03T23:59:59-03:00').getTime();
+  const PROMO_IMP_FIN = new Date('2026-12-31T23:59:59-03:00').getTime();
   const PROMO_IMP_NIVELES = [[40000, 10], [20000, 5]]; // [monto mínimo, % off]
   const PROMO_IMP = new Set([
     "Charge Nestlé Maní Caramelizado (Brasil)",
