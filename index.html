@@ -2004,6 +2004,8 @@
     "Monster Europea Juiced Monarch": { id:'monster-europea-juiced-monarch', quedan:6 },
     "Monster Europea Ultra Rosá": { id:'monster-europea-ultra-rosa', quedan:3 },
     "Rope Launcher · Lanzador de Cuerda con Luz": { id:'rope-launcher', quedan:15 },
+    "KitKat The Hero Tutti-Frutti 41,5g (Brasil)": { id:'kitkat-the-hero', quedan:2 },
+    "KitKat The Villain Menta y Chocolate Dark (Brasil)": { id:'kitkat-the-villain', quedan:2 },
     "Pringles Spicy Texas BBQ (Corea)": { id:'pringles-spicy-texas-bbq', quedan:1 },
     "QDOL Pokémon Charmander": { id:'qdol-pokemon-charmander', quedan:1 },
     "Sour Slime Candy Mr. Ácido Naranja": { id:'sour-slime-mr-acido', quedan:5 },
@@ -2230,6 +2232,8 @@
   const PROMO_IMP_FIN = new Date('2026-12-31T23:59:59-03:00').getTime();
   const PROMO_IMP_NIVELES = [[40000, 10], [20000, 5]]; // [monto mínimo, % off]
   const PROMO_IMP = new Set([
+    "KitKat The Hero Tutti-Frutti 41,5g (Brasil)",
+    "KitKat The Villain Menta y Chocolate Dark (Brasil)",
     "Pringles Spicy Texas BBQ (Corea)",
     "QDOL Pokémon Charmander",
     "Sour Slime Candy Mr. Ácido Naranja",
@@ -2628,6 +2632,26 @@
 
 
     <div class="catalog-grid">
+      <div class="cat-card" data-cat="chocolates" data-nov="1">
+        <img class="cat-card-img" src="img/productos/kitkat-cotton-candy-2.jpg" alt="KitKat Cotton Candy 41,5g (Brasil)" loading="lazy">
+        <div class="cat-card-nombre">KitKat Cotton Candy 41,5g (Brasil) 🆕</div>
+        <div class="cat-card-row"><span class="cat-card-precio">$4.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'KitKat Cotton Candy 41,5g (Brasil)',4500)">+ Agregar</button></div>
+      </div>
+      <div class="cat-card" data-cat="chocolates" data-nov="1">
+        <img class="cat-card-img" src="img/productos/kitkat-latte-macchiato-2.jpg" alt="KitKat Latte Macchiato 41,5g (Brasil)" loading="lazy">
+        <div class="cat-card-nombre">KitKat Latte Macchiato 41,5g (Brasil) 🆕</div>
+        <div class="cat-card-row"><span class="cat-card-precio">$4.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'KitKat Latte Macchiato 41,5g (Brasil)',4500)">+ Agregar</button></div>
+      </div>
+      <div class="cat-card" data-cat="chocolates" data-nov="1">
+        <img class="cat-card-img" src="img/productos/kitkat-the-hero.jpg" alt="KitKat The Hero Tutti-Frutti 41,5g (Brasil)" loading="lazy">
+        <div class="cat-card-nombre">KitKat The Hero Tutti-Frutti 41,5g (Brasil) 🆕</div>
+        <div class="cat-card-row"><span class="cat-card-precio">$4.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'KitKat The Hero Tutti-Frutti 41,5g (Brasil)',4500)">+ Agregar</button></div>
+      </div>
+      <div class="cat-card" data-cat="chocolates" data-nov="1">
+        <img class="cat-card-img" src="img/productos/kitkat-the-villain.jpg" alt="KitKat The Villain Menta y Chocolate Dark (Brasil)" loading="lazy">
+        <div class="cat-card-nombre">KitKat The Villain Menta y Chocolate Dark (Brasil) 🆕</div>
+        <div class="cat-card-row"><span class="cat-card-precio">$4.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'KitKat The Villain Menta y Chocolate Dark (Brasil)',4500)">+ Agregar</button></div>
+      </div>
       <div class="cat-card" data-cat="snacks" data-nov="1">
         <img class="cat-card-img" src="img/productos/pringles-spicy-texas-bbq-2.jpg" alt="Pringles Spicy Texas BBQ (Corea)" loading="lazy">
         <div class="cat-card-nombre">Pringles Spicy Texas BBQ (Corea) 🆕</div>
@@ -2752,16 +2776,6 @@
         <img class="cat-card-img" src="img/productos/trolli-frutillas.jpg" alt="Trolli Frutillas (China)" loading="lazy">
         <div class="cat-card-nombre">Trolli Frutillas (China) 🆕</div>
         <div class="cat-card-row"><span class="cat-card-precio">$3.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'Trolli Frutillas (China)',3500)">+ Agregar</button></div>
-      </div>
-      <div class="cat-card" data-cat="chocolates" data-nov="1">
-        <img class="cat-card-img" src="img/productos/kitkat-cotton-candy.jpg" alt="KitKat Cotton Candy 41,5g (Brasil)" loading="lazy">
-        <div class="cat-card-nombre">KitKat Cotton Candy 41,5g (Brasil) 🆕</div>
-        <div class="cat-card-row"><span class="cat-card-precio">$4.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'KitKat Cotton Candy 41,5g (Brasil)',4500)">+ Agregar</button></div>
-      </div>
-      <div class="cat-card" data-cat="chocolates" data-nov="1">
-        <img class="cat-card-img" src="img/productos/kitkat-latte-macchiato.jpg" alt="KitKat Latte Macchiato 41,5g (Brasil)" loading="lazy">
-        <div class="cat-card-nombre">KitKat Latte Macchiato 41,5g (Brasil) 🆕</div>
-        <div class="cat-card-row"><span class="cat-card-precio">$4.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'KitKat Latte Macchiato 41,5g (Brasil)',4500)">+ Agregar</button></div>
       </div>
       <div class="cat-card" data-cat="snacks" data-nov="1">
         <img class="cat-card-img" src="img/productos/pringles-7-layer-dip.jpg" alt="Pringles 7-Layer Dip (USA)" loading="lazy">
