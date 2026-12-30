@@ -1969,7 +1969,9 @@
     "Mini Cookies Chips Ahoy x Wuthering Waves": { id:'mini-cookies-chips-ahoy-x-wuthering-wave', quedan:1 },
     "Nerds": { id:'nerds', quedan:2 },
     "Oreo China Pochoclo Retro": { id:'oreo-china-pochoclo-retro', quedan:1 },
-    "Pocky 55g": { id:'pocky-55g', quedan:3 },
+    "Pocky Chocolate 55g": { id:'pocky-chocolate-55g', quedan:2 },
+    "Pocky Original 55g": { id:'pocky-original-55g', quedan:1 },
+    "Tortuguita Leite Surtida": { id:'tortuguita-leite-surtida', quedan:10 },
     "QDOL Pokémon Pikachu": { id:'qdol-pokemon-pikachu', quedan:1 },
     "Skittles Confites": { id:'skittles-confites', quedan:1 },
     "Sour Beast Mega Licker Cereza 102ml": { id:'sour-beast-mega-licker-cereza-102ml', quedan:10 },
@@ -1984,7 +1986,7 @@
     "BTS Special Package": { id:'bts-special-package', quedan:2 },
     "Fanta Edición Halloween (Brasil)": { id:'fanta-edicion-halloween', quedan:2 },
     "Fanta Guaraná 220 ml (Brasil)": { id:'fanta-guarana-220-ml', quedan:4 },
-    "Guaraná Antarctica Botellita (Brasil)": { id:'guarana-antarctica-botellita', quedan:6 },
+    "Guaraná Antarctica Botellita (Brasil)": { id:'guarana-antarctica-botellita', quedan:5 },
     "Guaraná Antarctica Lata 350 ml (Brasil)": { id:'guarana-antarctica-lata-350-ml', quedan:6 },
     "Pepsi Black Edición Farroupilha (Brasil)": { id:'pepsi-black-edicion-farroupilha', quedan:3 },
     "QDOL Pokémon Jigglypuff": { id:'qdol-pokemon-jigglypuff', quedan:1 },
@@ -2289,7 +2291,9 @@
     "Gumy's Acid Crunchy Wrap · Mega Sour 40g",
     "Dubai Cornet · Cucurucho Pistacho",
     "Barbie Cámara de Agua con Caramelo",
-    "Pocky 55g",
+    "Pocky Chocolate 55g",
+    "Pocky Original 55g",
+    "Tortuguita Leite Surtida",
     "Bertie Bott's Grageas de Todos los Sabores · Harry Potter",
     "Jelly Belly Bubble Gum",
     "Jelly Belly Rosé",
@@ -3064,10 +3068,10 @@
         <div class="cat-card-nombre">Pringles Costela na Brasa 🆕</div>
         <div class="cat-card-row"><span class="cat-card-precio" style="color:#aaa;">$8.500</span><button class="cat-card-btn btn-agotado" disabled>Agotado</button></div>
       </div>
-      <div class="cat-card" data-cat="novedades">
-        <img class="cat-card-img img-agotado" src="img/productos/tortuguita-leite-aerado.jpg" alt="Tortuguita Leite Aerado" loading="lazy" style="opacity:0.45;filter:grayscale(1);">
-        <div class="cat-card-nombre">Tortuguita Leite Aerado 🆕</div>
-        <div class="cat-card-row"><span class="cat-card-precio" style="color:#aaa;">$2.000</span><button class="cat-card-btn btn-agotado" disabled>Agotado</button></div>
+      <div class="cat-card" data-cat="novedades" data-nov="1">
+        <img class="cat-card-img" src="img/productos/tortuguita-surtida.jpg" alt="Tortuguita Leite Surtida" loading="lazy">
+        <div class="cat-card-nombre">Tortuguita Leite Surtida · gusto sujeto a stock 🆕</div>
+        <div class="cat-card-row"><span class="cat-card-precio">$2.000</span><button class="cat-card-btn" onclick="agregarKinder(this,'Tortuguita Leite Surtida',2000)">+ Agregar</button></div>
       </div>
       <div class="cat-card" data-cat="novedades">
         <img class="cat-card-img" src="img/productos/alfajor-atr-damas-gratis.jpg" alt="Alfajor ATR de Pablo Lescano" loading="lazy">
@@ -3125,16 +3129,6 @@
         <div class="cat-card-row"><span class="cat-card-precio" style="color:#aaa;">$1.500</span><button class="cat-card-btn btn-agotado" disabled>Agotado</button></div>
       </div>
       <div class="cat-card" data-cat="novedades">
-        <img class="cat-card-img img-agotado" src="img/productos/tortuguita_brigadeiro.jpg" alt="Tortuguita Leite Brigadeiro" loading="lazy" style="opacity:0.45;filter:grayscale(1);">
-        <div class="cat-card-nombre">Tortuguita Leite Brigadeiro 🆕</div>
-        <div class="cat-card-row"><span class="cat-card-precio" style="color:#aaa;">$2.000</span><button class="cat-card-btn btn-agotado" disabled>Agotado</button></div>
-      </div>
-      <div class="cat-card" data-cat="novedades">
-        <img class="cat-card-img img-agotado" src="img/productos/tortuguita_chocolate_blanco.jpg" alt="Tortuguita Leite Blanco Chocolate" loading="lazy">
-        <div class="cat-card-nombre">Tortuguita Leite Blanco Chocolate 🆕</div>
-        <div class="cat-card-row"><span class="cat-card-precio" style="color:#aaa;">$2.000</span><button class="cat-card-btn btn-agotado" disabled>Agotado</button></div>
-      </div>
-      <div class="cat-card" data-cat="novedades">
         <img class="cat-card-img img-agotado" src="img/productos/kinder_joy_stranger_things.jpg" alt="Kinder Joy Stranger Things" loading="lazy">
         <div class="cat-card-nombre">Kinder Joy Stranger Things 🆕</div>
         <div class="cat-card-row"><span class="cat-card-precio" style="color:#aaa;">$10.000</span><button class="cat-card-btn btn-agotado" disabled>Agotado</button></div>
@@ -3148,11 +3142,6 @@
         <img class="cat-card-img" src="img/productos/chocolinas-mundial-lata.jpg" alt="Chocolinas Mundial Lata Chocotorta" loading="lazy">
         <div class="cat-card-nombre">Chocolinas Mundial Lata Chocotorta 🆕</div>
         <div class="cat-card-row"><span class="cat-card-precio">$25.000</span><button class="cat-card-btn" onclick="agregarKinder(this,'Chocolinas Mundial Lata Chocotorta',25000)">+ Agregar</button></div>
-      </div>
-      <div class="cat-card" data-cat="novedades">
-        <img class="cat-card-img img-agotado" src="img/productos/tortuguita-leite-morango.jpg" alt="Tortuguita Leite Morango" loading="lazy">
-        <div class="cat-card-nombre">Tortuguita Leite Morango 🆕</div>
-        <div class="cat-card-row"><span class="cat-card-precio" style="color:#aaa;">$2.000</span><button class="cat-card-btn btn-agotado" disabled>Agotado</button></div>
       </div>
       <div class="cat-card" data-cat="ofertas">
         <img class="cat-card-img" src="img/productos/gomitas-surtidas.jpg" alt="Gomitas Surtidas 300g" loading="lazy">
@@ -3455,9 +3444,14 @@
         <div class="cat-card-row"><span class="cat-card-precio" style="color:#aaa;">$6.000</span><button class="cat-card-btn btn-agotado" disabled>Agotado</button></div>
       </div>
       <div class="cat-card" data-cat="importados" data-nov="1">
-        <img class="cat-card-img" src="img/productos/pocky-surtidos.jpg" alt="Pocky 55g (Chocolate / Original / Frutilla)" loading="lazy">
-        <div class="cat-card-nombre">Pocky 55g (Chocolate / Original / Frutilla) 🆕</div>
-        <div class="cat-card-row"><span class="cat-card-precio">$5.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'Pocky 55g',5500)">+ Agregar</button></div>
+        <img class="cat-card-img" src="img/productos/pocky-chocolate-original.jpg" alt="Pocky Chocolate 55g" loading="lazy">
+        <div class="cat-card-nombre">Pocky Chocolate 55g 🆕</div>
+        <div class="cat-card-row"><span class="cat-card-precio">$5.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'Pocky Chocolate 55g',5500)">+ Agregar</button></div>
+      </div>
+      <div class="cat-card" data-cat="importados" data-nov="1">
+        <img class="cat-card-img" src="img/productos/pocky-chocolate-original.jpg" alt="Pocky Original 55g" loading="lazy">
+        <div class="cat-card-nombre">Pocky Original 55g 🆕</div>
+        <div class="cat-card-row"><span class="cat-card-precio">$5.500</span><button class="cat-card-btn" onclick="agregarKinder(this,'Pocky Original 55g',5500)">+ Agregar</button></div>
       </div>
       <div class="cat-card" data-cat="importados" data-nov="1" data-stock="Bertie Bott's Grageas de Todos los Sabores · Harry Potter">
         <img class="cat-card-img" src="img/productos/bertie-botts-bolsa.jpg" alt="Bertie Bott's Grageas de Todos los Sabores · Harry Potter" loading="lazy">
