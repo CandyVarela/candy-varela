@@ -1636,16 +1636,17 @@
   .cbx-msg.err{background:#ffeef0;color:#b3261e}
   .cbx-msg.ok{background:#e8f8ef;color:#1e7a46}
   .cbx-pagar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff0f7;border-radius:14px;padding:12px 14px;margin-bottom:16px}
-  .cbx-pagar span{font-weight:800;font-size:.9rem;color:#3f3d38}
-  .cbx-pagar a{background:#e91e8c;color:#fff;text-decoration:none;font-weight:900;border-radius:50px;padding:12px 20px;white-space:nowrap}
+  .cbx-pagar span{font-weight:700;font-size:.88rem;line-height:1.4;color:#3f3d38}
+  .cbx-pagar b{font-family:'Poppins',sans-serif;font-weight:900;font-size:1.08rem;color:#c4137f}
+  .cbx-pagar a{background:#e91e8c;color:#fff;text-decoration:none;font-weight:900;border-radius:50px;padding:14px 20px;white-space:nowrap;text-align:center}
+  @media(max-width:640px){.cbx-pagar a{flex:1 1 100%}}
   </style>
   <section class="cbx" id="candybox">
     <div class="cbx-box">
+      <div class="cbx-pagar"><span>💖 ¿Ya sos miembro del Club Candy Box?<br><b id="cbxCuotaTxt">Ya podés pagar la cuota de este mes</b></span><a href="/club/cuota.html" id="cbxCuotaBtn">💸 Pagá tu cuota</a></div>
       <span class="cbx-tag">🎁 Nuevo · Membresía mensual · Solo 10 cupos</span>
       <h2>Club <span>Candy Box</span></h2>
       <p class="cbx-sub">Todos los meses, una caja con golosinas virales e importadas en la puerta de tu casa. Elegí tu membresía y reservá tu lugar.</p>
-
-      <div class="cbx-pagar"><span>¿Ya sos miembro? Pagá tu cuota del mes acá 👉</span><a href="/club/cuota.html">💸 Pagá tu cuota</a></div>
 
       <div class="cbx-cd" id="cbxCd">
         <div class="cbx-cd-lbl" id="cbxCdLbl">⏳ La inscripción abre el lunes 16 de noviembre a las 17 hs</div>
@@ -1693,6 +1694,9 @@
     };
     let apertura = Date.UTC(2026,10,16,20,0,0), offset = 0, plan = null, quedan = {plata:5,oro:5}, cupos = {plata:5,oro:5}, listo = false;
     const $ = id => document.getElementById(id);
+    // El mes de la cuota cambia solo (hora Argentina), igual que en api/candybox.js
+    const mesCuota = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][new Date(Date.now() - 3*3600*1000).getUTCMonth()];
+    $('cbxCuotaTxt').textContent = `Ya podés pagar la cuota de ${mesCuota}`; $('cbxCuotaBtn').textContent = `💸 Pagar cuota de ${mesCuota}`;
     const cap = s => s[0].toUpperCase()+s.slice(1);
     ['plata','oro'].forEach(p => { $('cbxDesc'+cap(p)).textContent = CBX_PLANES[p].desc; const pr = $('cbxPrecio'+cap(p)); pr.textContent = CBX_PLANES[p].precio; pr.hidden = !CBX_PLANES[p].precio; });
     function pintarCupos(){
@@ -1770,7 +1774,7 @@
       actualizarBtn();
     }
     try { if (localStorage.getItem('cbxEspera')) { enEspera = true; } } catch(e) {}
-    try { if (localStorage.getItem('cbxAnotado')) { listo = true; msg('✅ Ya reservaste tu lugar en Club Candy Box. Pagá tu cuota con el botón 💸 Pagá tu cuota.', 'ok'); } } catch(e) {}
+    try { if (localStorage.getItem('cbxAnotado')) { listo = true; msg('✅ Ya reservaste tu lugar en Club Candy Box. Pagá tu cuota con el botón 💸 de arriba.', 'ok'); } } catch(e) {}
     pintarCupos(); tick(); setInterval(tick, 1000);
     fetch('/api/candybox', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action:'estado'})})
       .then(r => r.json()).then(j => { if (!j.ok) return; apertura = j.apertura; offset = j.ahora - Date.now(); quedan = j.quedan; cupos = j.cupos; pintarCupos(); tick(); })
