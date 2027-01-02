@@ -18,12 +18,12 @@ const PRODUCTOS = {
     { id: '2026-12-16-2046-quedan2', quedan: 2 },
     { id: '2026-12-17-2018-agotado', quedan: 0 },
   ] },
-  // Preventa Java Monster: 2 unidades por sabor
-  'java-irish': { nombre: 'Java Monster Irish Blend (Preventa)', preventa: true, ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
-  'java-moca': { nombre: 'Java Monster Loca Moca (Preventa)', preventa: true, ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
-  'java-bean': { nombre: 'Java Monster Mean Bean (Preventa)', preventa: true, ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
-  'java-caramel': { nombre: 'Java Monster Salted Caramel (Preventa)', preventa: true, ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
-  'java-latte': { nombre: 'Java Monster Café Latte (Preventa)', preventa: true, ajustes: [{ id: '2026-12-22-preventa2', quedan: 2 }] },
+  // Java Monster (venta normal): 1 unidad por sabor
+  'java-irish': { nombre: 'Java Monster Irish Blend', ajustes: [{ id: '2027-01-02-venta1', quedan: 1 }] },
+  'java-moca': { nombre: 'Java Monster Loca Moca', ajustes: [{ id: '2027-01-02-venta1', quedan: 1 }] },
+  'java-bean': { nombre: 'Java Monster Mean Bean', ajustes: [{ id: '2027-01-02-venta1', quedan: 1 }] },
+  'java-caramel': { nombre: 'Java Monster Salted Caramel', ajustes: [{ id: '2027-01-02-venta1', quedan: 1 }] },
+  'java-latte': { nombre: 'Java Monster Café Latte', ajustes: [{ id: '2027-01-02-venta1', quedan: 1 }] },
   bertie: { nombre: "Bertie Bott's Grageas de Todos los Sabores · Harry Potter", ajustes: [{ id: '2026-12-29-quedan1', quedan: 1 }] },
   'pringles-lasagna': { nombre: 'Pringles Meaty Cheese Lasagna (Corea)', ajustes: [{ id: '2026-12-29-quedan2', quedan: 2 }] },
   // Stock cargado desde el Excel de Cristian (29/12/2026)
